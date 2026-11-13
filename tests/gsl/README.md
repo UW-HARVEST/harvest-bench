@@ -145,4 +145,8 @@ The CLI tests read all input from stdin and use no random numbers.
 - Sensitivity: two seeded bugs in the C library (a wrong running-mean update in
   `statistics/mean_source.c`, and a doubled count in the first histogram bin in
   `histogram/add.c`) fail 5 and 15 tests respectively, among them CLI tests.
-- Not done: x86_64 Linux, and a translation of the program (C2Rust or another).
+- x86_64: the same 70 tests pass on Debian trixie x86_64 (gcc 14.2, CMake
+  3.31), built with plain CMake and run with plain GoogleTest (no runner), in 358
+  seconds. That machine was an x86_64 container emulated by QEMU on the aarch64
+  Mac, not native hardware, so a run on native x86_64 is still worth doing.
+- Not done: a translation of the program (C2Rust or another).
