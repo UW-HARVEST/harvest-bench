@@ -1,0 +1,371 @@
+{
+  "default_factor": 3.0,
+  "invocations": [
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.block",
+      "mode": "case"
+    },
+    {
+      "budget": 0.3,
+      "filter": "GslUpstream.bspline",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.bst",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.cblas",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.cdf",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.cheb",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.combination",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.complex",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.complex_c11",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.const",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.deriv",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.dht",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.diff",
+      "mode": "case"
+    },
+    {
+      "budget": 0.4,
+      "filter": "GslUpstream.eigen",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.err",
+      "mode": "case"
+    },
+    {
+      "budget": 0.2,
+      "filter": "GslUpstream.fft",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.filter",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.fit",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.histogram",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.ieee_utils",
+      "mode": "case"
+    },
+    {
+      "budget": 1.8,
+      "filter": "GslUpstream.integration",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.interpolation",
+      "mode": "case"
+    },
+    {
+      "budget": 4.2,
+      "filter": "GslUpstream.linalg",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.matrix",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.matrix_static",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.min",
+      "mode": "case"
+    },
+    {
+      "budget": 0.5,
+      "filter": "GslUpstream.monte",
+      "mode": "case"
+    },
+    {
+      "budget": 1.9,
+      "filter": "GslUpstream.movstat",
+      "mode": "case"
+    },
+    {
+      "budget": 0.8,
+      "filter": "GslUpstream.multifit",
+      "mode": "case"
+    },
+    {
+      "budget": 3.5,
+      "filter": "GslUpstream.multifit_nlinear",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.multilarge",
+      "mode": "case"
+    },
+    {
+      "budget": 0.3,
+      "filter": "GslUpstream.multilarge_nlinear",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.multimin",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.multiroots",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.multiset",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.ntuple",
+      "mode": "case"
+    },
+    {
+      "budget": 0.2,
+      "filter": "GslUpstream.ode_initval",
+      "mode": "case"
+    },
+    {
+      "budget": 3.1,
+      "filter": "GslUpstream.ode_initval2",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.permutation",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.poly",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.qrng",
+      "mode": "case"
+    },
+    {
+      "budget": 0.9,
+      "filter": "GslUpstream.randist",
+      "mode": "case"
+    },
+    {
+      "budget": 1.8,
+      "filter": "GslUpstream.rng",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.roots",
+      "mode": "case"
+    },
+    {
+      "budget": 4.4,
+      "filter": "GslUpstream.rstat",
+      "mode": "case"
+    },
+    {
+      "budget": 0.6,
+      "filter": "GslUpstream.siman",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.sort",
+      "mode": "case"
+    },
+    {
+      "budget": 0.2,
+      "filter": "GslUpstream.spblas",
+      "mode": "case"
+    },
+    {
+      "budget": 1.2,
+      "filter": "GslUpstream.specfunc",
+      "mode": "case"
+    },
+    {
+      "budget": 0.2,
+      "filter": "GslUpstream.splinalg",
+      "mode": "case"
+    },
+    {
+      "budget": 0.8,
+      "filter": "GslUpstream.spmatrix",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.statistics",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.sum",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslUpstream.sys",
+      "mode": "case"
+    },
+    {
+      "budget": 0.5,
+      "filter": "GslUpstream.vector",
+      "mode": "case"
+    },
+    {
+      "budget": 0.5,
+      "filter": "GslUpstream.vector_static",
+      "mode": "case"
+    },
+    {
+      "budget": 0.3,
+      "filter": "GslUpstream.wavelet",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslHistogramCli.UpstreamScript",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslHistogramCli.UsageWithoutArguments",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslHistogramCli.UsageWithOneArgument",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslHistogramCli.UsageWithFourArguments",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslHistogramCli.DefaultBinsHaveIntegerWidth",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslHistogramCli.DefaultBinCountTruncatesTheRange",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslHistogramCli.ValuesOutsideTheRangeAreIgnored",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslHistogramCli.ReadingStopsAtTheFirstNonNumber",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslHistogramCli.EmptyInputGivesEmptyBins",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslHistogramCli.FractionalBinEdgesArePrintedWithPercentG",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslHistogramCli.NegativeRange",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslHistogramCli.ScientificNotationAndNewlinesBetweenValues",
+      "mode": "case"
+    },
+    {
+      "budget": 0.1,
+      "filter": "GslHistogramCli.ManyValues",
+      "mode": "case"
+    }
+  ],
+  "min_seconds": 10,
+  "program": {
+    "bin": {
+      "c_target": "gsl-histogram",
+      "name": "gsl-histogram"
+    },
+    "lib": {
+      "c_target": "gsl"
+    }
+  },
+  "test_types": [
+    {
+      "filter": "GslHistogramCli.*",
+      "type": "bin"
+    }
+  ]
+}
