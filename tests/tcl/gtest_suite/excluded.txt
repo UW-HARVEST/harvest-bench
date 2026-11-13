@@ -1,0 +1,23 @@
+# Upstream test files in upstream/tests/*.test that the suite does not run.
+bigdata.test	all 113 tests are skipped by their constraints in this build, none can pass
+clock-no-tzdata.test	runs tests only under a constraint that no upstream invocation sets (reports no results)
+http11.test	localhost HTTP server and client sockets (86 failures on the stock build too)
+httpPipeline.test	all 3992 tests are skipped by their constraints in this build, none can pass
+httpcookie.test	all 60 tests are skipped by their constraints in this build, none can pass
+icu.test	all 58 tests are skipped by their constraints in this build, none can pass
+macOSXFCmd.test	macOS only: all 14 tests are skipped on Linux
+macOSXLoad.test	macOS only: runs no tests on Linux
+registry.test	Windows only: all 126 tests are skipped on Linux
+safe-stock86.test	runs tests only under a constraint that no upstream invocation sets (reports no results)
+socket.test	local TCP sockets (8 failures on the stock build too)
+thread.test	all 52 tests are skipped by their constraints in this build, none can pass
+unixFCmd.test	all 49 tests are skipped by their constraints in this build, none can pass
+unixForkEvent.test	all 1 tests are skipped by their constraints in this build, none can pass
+unixNotfy.test	all 4 tests are skipped by their constraints in this build, none can pass
+winConsole.test	Windows only: all 47 tests are skipped on Linux
+winDde.test	Windows only: all 50 tests are skipped on Linux
+winFCmd.test	Windows only: all 234 tests are skipped on Linux
+winFile.test	Windows only: all 11 tests are skipped on Linux
+winNotify.test	Windows only: all 14 tests are skipped on Linux
+winPipe.test	Windows only: all 56 tests are skipped on Linux
+winTime.test	Windows only: all 3 tests are skipped on Linux

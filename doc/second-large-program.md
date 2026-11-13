@@ -12,10 +12,10 @@ size decided first. Measured with `tokei` (code lines, no blanks or comments; `C
 | Mbed TLS | 4.2.0 | about 100k for `library` + `tf-psa-crypto` | below 200k |
 | OpenSSL | not measured | far above 500k | too big |
 | Lua + extensions | not measured | well below 100k | too small |
-| **Tcl** | 9.1.0 | about 218k C (`generic` 163k, `unix` 12k, `libtommath` 6k, `utf8proc` 18k, `compat/zlib` 18k), plus 30k+ in headers | **chosen** |
+| **Tcl** | 9.1.0 | estimate from the source tree: about 218k C. Measured on the compiled set after the build: 199k C, 226k with headers (see `tests/tcl/README.md`) | **chosen** |
 
-One paragraph: Tcl is C, it is the only candidate that I measured above 200k without being too
-big, and it has the same shape as GSL (a library, `libtcl`, and a command-line program, `tclsh`),
+One paragraph: Tcl is C, it is the only candidate that reaches the target size without being too big
+(about 199k lines of C and 226k with headers in the compiled set; the others are 100k to 178k), and it has the same shape as GSL (a library, `libtcl`, and a command-line program, `tclsh`),
 so the library and CLI dimensions both exist. Its license (`license.terms`) is a plain permissive
 BSD-style grant, with no copyleft and no linking exception to read around. The build needs only
 libc and libm: zlib is bundled in `compat/zlib`, `libtommath` and `utf8proc` are in the tarball, and
@@ -26,8 +26,7 @@ sockets, threads, `exec` of other programs or a terminal are guarded by `tcltest
 can be excluded as the brief asks. libgit2 and curl were rejected on size (and curl's tests also
 need Perl and local servers), Mbed TLS on size, OpenSSL on size and build weight, and Lua on size.
 
-Known risks to check while building it (not yet done; sizes above are source counts, not the
-compiled set):
+Risks that were checked while building it (resolved in `tests/tcl/README.md`):
 
 - Many `tests/*.test` files use the `test*` commands that only the test-enabled shell has
   (`tclTest*.c`, built into `tcltest` by `make test`), so the program under test may need to be that
