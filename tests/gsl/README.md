@@ -129,10 +129,19 @@ The CLI tests read all input from stdin and use no random numbers.
 ## Validation
 
 - `harvest-bench verify tests/gsl`: 70 of 70 tests pass on the C build (57
-  library, 13 CLI), in about 40 seconds on one machine, on Debian trixie
-  (aarch64, gcc 14.2, CMake 3.31). The upstream `make check` passes all of its
-  59 tests (57 programs, `test_gsl_histogram.sh`, `pkgconfig.test`) in the same
-  environment.
+  library, 13 CLI), on Debian trixie (aarch64, gcc 14.2, CMake 3.31, 6 cores in
+  a Linux VM on an M-series Mac). The whole run, build included, took 39
+  seconds on an idle machine and 66 seconds while another build was running.
+  The upstream `make check` passes all of its 59 tests (57 programs,
+  `test_gsl_histogram.sh`, `pkgconfig.test`) in the same environment.
+- Budgets: `manifest.json` was written by `harvest-bench gen-manifest` from one
+  run against the C build, and not edited. The baselines add up to 33 seconds
+  for the 70 tests. The slowest are `rstat` (4.4 s), `linalg` (4.2 s),
+  `multifit_nlinear` (3.5 s), and `ode_initval2` (3.1 s); 47 tests take 0.1 s
+  or less. With the manifest defaults (`default_factor` 3, `min_seconds` 10),
+  every test gets at least 10 seconds. The baselines come from the aarch64
+  machine above, so an emulated or much slower machine may need larger
+  budgets.
 - Sensitivity: two seeded bugs in the C library (a wrong running-mean update in
   `statistics/mean_source.c`, and a doubled count in the first histogram bin in
   `histogram/add.c`) fail 5 and 15 tests respectively, among them CLI tests.
