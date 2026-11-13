@@ -123,6 +123,24 @@ by their `tcltest` constraints and count as passed for the case (the files repor
 - Environment note: as for the PHP test, the scratch directory must be on a normal file system: on
   the virtiofs mount that colima uses for the repository, `std::filesystem::copy` produces unreadable
   files and every case fails.
-- Not done: x86_64 run (the flags carry no CPU-specific definition, because `__CHAR_UNSIGNED__` is
-  left to the compiler, but this is untested); mutation checks of the C build; a translation of the
-  program (C2Rust or another).
+- x86_64: the same 153 tests pass on Debian trixie x86_64 (gcc 14.2, CMake 3.31): `test_case/` built
+  with plain CMake, the suite built with plain CMake and GoogleTest, and run without the runner
+  (`HARVEST_TEST_SOFT_TIMEOUT_SECS=900`), in 8 min 45 s. That machine was an x86_64 container **emulated
+  by QEMU** on the aarch64 Mac, not native hardware, so a run on native x86_64 is still worth doing.
+  Five `make` invocations during the emulated build ended in a compiler (`cc1`) segmentation fault (the same
+  QEMU flake as for GSL; a retry of `make` continued each time); the build
+  that was used completed without a source change. The flags carry no CPU-specific definition
+  (`__CHAR_UNSIGNED__` is left to the compiler: unsigned on aarch64, signed on x86_64), and both CPUs pass.
+- Sensitivity: three seeded bugs in the C library, each applied alone to a copy of `test_case/`,
+  built, and run against the whole suite (the unmutated build passes all 153 in 3 further passes):
+
+  | Mutation | Tests that fail |
+  |---|---|
+  | `generic/tclExecute.c`, `INST_MOD`: `(w1 < 0 && w2 > 0)` becomes `(w1 < 0 && w2 < 0)` in the rule that gives `%` Tcl's sign convention | 2: `expr`, `mathop` |
+  | `generic/tclCmdIL.c`, `lreverse`: returns its argument unchanged | 6: `abstractlist`, `cmdIL`, `grapheme`, `listTypes`, `lseq`, `safe` |
+  | `generic/tclDictObj.c`, `Tcl_DictObjRemove`: no longer invalidates the string representation | 1: `dict` |
+
+  The mutations were chosen before running, in three areas (expression engine, list commands,
+  dict), and all three were caught. Three mutations are a small sample: this shows that the suite
+  detects faults of these kinds, not how many faults it would miss.
+- Not done: a translation of the program (C2Rust or another).
