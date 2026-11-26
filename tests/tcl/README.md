@@ -18,8 +18,7 @@ system (TclOO), namespaces, coroutines, channels and I/O, `clock`, `regexp`, `st
 
 `test_case/` has about 226,000 lines of code (199,000 in `.c` files, 26,000 in headers; blank
 lines and comments not counted, `tokei`): the files that the build compiles plus the files they
-include. The C code alone is just under 200,000 lines; with headers, as for the other programs,
-it is above. By directory (C lines): `generic/` 163k, `unix/` 10k, `libtommath/` 2k, `utf8proc/` 18k,
+include. By directory (C lines): `generic/` 163k, `unix/` 10k, `libtommath/` 2k, `utf8proc/` 18k,
 `compat/` (bundled zlib and small replacements) 5k. The parts:
 
 - `libtcl9.1.so` (188 sources: `generic/` 163k lines, `unix/`, libtommath, utf8proc, bundled zlib);
@@ -54,12 +53,12 @@ Each case (`tests.cc`) copies `upstream/tests` to a scratch directory, runs
 `tcltest <file>.test -tmpdir <scratch>/tmp` there through `glue/harvest_bin.h`, and passes when
 
 - the process exits with status 0,
-- `tcltest` prints its summary line `<file>: Total N Passed N Skipped N Failed 0` with N > 0,
+- `tcltest` prints its summary line `<file>: Total T Passed P Skipped S Failed F` with T > 0 and
+  F = 0 (T includes skipped tests, so a skipped test counts as passed),
 - no `==== ... FAILED` block and no `Test file error` is in the output.
 
-The upstream files make about 526,000 test results in total (passed + skipped + failed, counted
-per file with the stock build), so a case is a whole file, not one `test`; there is no per-`test`
-verdict yet. A failing case prints the first failed tests as `tcltest` shows them.
+The upstream files make about 526,000 test results (passed, skipped and failed). A case is a whole
+file, not one `test`. A failing case prints the first failed tests as `tcltest` shows them.
 
 Environment of each run: `LC_ALL=C.UTF-8` (upstream tests need a UTF-8 system encoding: without
 it `cmdAH.test` and `main.test` stop with an error), `TCL_LIBRARY=upstream/library`, `HOME` and
@@ -68,10 +67,13 @@ The last one matters: `harvest_bin.h` starts the program with the bare name `tcl
 `argv[0]`, and Tcl derives `info nameofexecutable` from `argv[0]` through `PATH`; the `exec`
 tests (which start the shell again) and the `dltest` lookup need it.
 
+The program under test is `tcltest`, not `tclsh`. Many tests use the `test*` commands that only
+`tcltest` has. With plain `tclsh`, these tests are skipped.
+
 ### Excluded (`excluded.txt`, 22 of 175 files)
 
-- `http11.test` and `socket.test`: local servers and sockets (they also fail 86 and 8 tests
-  on the stock build);
+- `http11.test` and `socket.test`: local servers and sockets (they fail on the upstream build
+  too);
 - 2 files that report no results (`clock-no-tzdata.test`, `safe-stock86.test`: they run tests only
   under a constraint that no upstream invocation sets);
 - 18 files in which every test is skipped on Linux in this build (Windows-only, macOS-only, or
@@ -89,58 +91,28 @@ by their `tcltest` constraints and count as passed for the case (the files repor
 | `-O2` (Release) | Upstream's default; the flags in `CMakeLists.txt` are the upstream ones except warnings. |
 | No `-D__CHAR_UNSIGNED__` | `configure` sets it on aarch64; the compiler predefines it where `char` is unsigned, so it is left to the compiler (x86_64 has signed `char`). |
 | `-I compat/zlib` for all files | Upstream adds it only for `tclZlib.c`; `tclEvent.c` also includes `zlib.h`, so the stock Makefile does not build with the bundled zlib unless the flag is given by hand. |
-| No zip archive attached to `libtcl9.1.so` | The upstream shared build appends a zip file with the script library (zipfs) to the library. Here the library is a plain shared object and the shell reads the script library from `TCL_LIBRARY`. |
+| No zip archive attached to `libtcl9.1.so` | The upstream shared build appends a zip file with the script library (zipfs) to the library. Here the library is a plain shared object and the shell reads the script library from `TCL_LIBRARY`. With the archive attached, as in the upstream shared build, 25 tests of `zipfs.test` fail. |
 | `tcltest` and the `dltest` libraries are built by the same CMake project | The tests need the test-support commands and look for `dltest/` next to the executable. |
 
-## Validation
+Budgets are measured C times with a factor of 3 and a 10-second minimum.
 
-- `harvest-bench verify tests/tcl`: **153 of 153 tests pass** on the C build, on Debian trixie
-  (aarch64, gcc 14.2, CMake 3.31, 6 cores in a Linux VM on an M-series Mac). The whole run, build
-  included, took 3 min 34 s. The suite is run from a directory on a local file system (see below).
-- Stability: 3 further full passes of the suite on the CMake build, 153 of 153 each time. The
-  case runs are sequential; the whole suite takes about 3 min 10 s.
-- Budgets: `manifest.json` was written by `harvest-bench gen-manifest` from one run against the C
-  build and not edited. The baselines add up to 200 s for the 153 tests. The slowest are `io`
-  (36 s), `main` (24 s), `chanio` (19 s), `timer` (18 s) and `unicodeNormalize` (17 s); most files
-  take less than a second. With the manifest defaults (`default_factor` 3, `min_seconds` 10), `io`
-  gets 108 s and every file at least 10 s. Several of the slow files wait on timers and `after`
-  (their wall time is much larger than their CPU time), so a loaded machine mostly changes the
-  slow files less than the others, but budgets come from this machine.
-- CMake build vs the upstream build: the same 966 exported symbols in `libtcl9.1.so`. Running every
-  `tests/*.test` file in its own process (175 files, 526,251 results) gives 519,527 passed, 6,630
-  skipped and 94 failed on the CMake build, against 519,541 passed, 6,591 skipped and 119 failed on
-  the upstream shared build. All failures are in the excluded files `http11.test` (86) and
-  `socket.test` (8), except 25 in `zipfs.test` that the upstream shared build fails and the CMake
-  build passes (the upstream library has the zip archive attached; the cause of the difference was
-  not investigated). The skip count differs by the `dltest` libraries: the first CMake build without them
-  skipped 17 tests in `load.test`, 20 in `unload.test` and 2 in `pkgMkIndex.test`; with them, those
-  files match the upstream results (30, 27 and 27 passed).
-- Plain `tclsh` cannot run the suite: all 175 files give 201,130 results with 101 failures, because
-  the tests use the `test*` commands that only `tcltest` has. That is why the program under test is
-  `tcltest` and the test-support sources are part of `test_case/`.
-- The suite does not pass on the upstream shared build in one case: `zipfs.test` (see above); the
-  other 152 files pass on it.
-- Environment note: as for the PHP test, the scratch directory must be on a normal file system: on
-  the virtiofs mount that colima uses for the repository, `std::filesystem::copy` produces unreadable
-  files and every case fails.
-- x86_64: the same 153 tests pass on Debian trixie x86_64 (gcc 14.2, CMake 3.31): `test_case/` built
-  with plain CMake, the suite built with plain CMake and GoogleTest, and run without the runner
-  (`HARVEST_TEST_SOFT_TIMEOUT_SECS=900`), in 8 min 45 s. That machine was an x86_64 container **emulated
-  by QEMU** on the aarch64 Mac, not native hardware, so a run on native x86_64 is still worth doing.
-  Five `make` invocations during the emulated build ended in a compiler (`cc1`) segmentation fault (the same
-  QEMU flake as for GSL; a retry of `make` continued each time); the build
-  that was used completed without a source change. The flags carry no CPU-specific definition
-  (`__CHAR_UNSIGNED__` is left to the compiler: unsigned on aarch64, signed on x86_64), and both CPUs pass.
-- Sensitivity: three seeded bugs in the C library, each applied alone to a copy of `test_case/`,
-  built, and run against the whole suite (the unmutated build passes all 153 in 3 further passes):
+## Build and run
 
-  | Mutation | Tests that fail |
-  |---|---|
-  | `generic/tclExecute.c`, `INST_MOD`: `(w1 < 0 && w2 > 0)` becomes `(w1 < 0 && w2 < 0)` in the rule that gives `%` Tcl's sign convention | 2: `expr`, `mathop` |
-  | `generic/tclCmdIL.c`, `lreverse`: returns its argument unchanged | 6: `abstractlist`, `cmdIL`, `grapheme`, `listTypes`, `lseq`, `safe` |
-  | `generic/tclDictObj.c`, `Tcl_DictObjRemove`: no longer invalidates the string representation | 1: `dict` |
+Requirements: Linux, C/C++17 compilers, CMake, GoogleTest 1.17.0 (fetched at configure time).
 
-  The mutations were chosen before running, in three areas (expression engine, list commands,
-  dict), and all three were caught. Three mutations are a small sample: this shows that the suite
-  detects faults of these kinds, not how many faults it would miss.
-- Not done: a translation of the program (C2Rust or another).
+```sh
+cargo build --release
+./target/release/harvest-bench verify tests/tcl
+./target/release/harvest-bench run --suite tests/tcl/gtest_suite --bin /abs/path/to/tcltest
+```
+
+The program under test has no library dimension, so the run takes only `--bin`. With plain CMake:
+
+```sh
+cmake -S tests/tcl/test_case -B tests/tcl/build/c -DCMAKE_BUILD_TYPE=Release
+cmake --build tests/tcl/build/c -j8
+cmake -S tests/tcl/gtest_suite -B tests/tcl/build/gtest -DCMAKE_BUILD_TYPE=Release \
+  -DTEST_BIN_PATH="$PWD/tests/tcl/build/c/tcltest" -DTEST_BIN_NAME=tcltest
+cmake --build tests/tcl/build/gtest -j8
+./tests/tcl/build/gtest/harvest_gtest
+```

@@ -69,12 +69,9 @@ and so on).
   test does not decide what passes: the executable's own definitions take
   precedence over the library's.
 
-The programs make about 117 million assertions in total (counted with
-`GSL_TEST_VERBOSE=1`, which prints a `PASS:` line for each). Every test passes
-or fails as a whole program: there is no per-assertion verdict yet. The
-verbose mode is not used by the suite: printing 117 million lines makes the
-three largest programs (`specfunc`, `linalg`, `bspline`) 20 to 90 times
-slower. The default mode prints only failures.
+The programs make about 117 million assertions. A test passes or fails as a
+whole program. The suite uses the default mode of the programs, which prints
+only failures.
 
 All the library symbols that the programs use are declared in the public
 headers (`upstream/include/gsl/`). The programs use 3,592 of the 5,683
@@ -110,6 +107,8 @@ the test program itself, and they are in `upstream/` as upstream has them.
 | Static `config.h` | The output of upstream `./configure` on Linux (glibc, aarch64). The two CPU-dependent macros, `HAVE_GNUX86_IEEE_INTERFACE` and `HAVE_FPU_X86_SSE`, are chosen by compiler macros (`__x86_64__`, `__SSE__`), so one file serves x86_64 and aarch64. |
 | `gtest_suite/upstream/include/gsl/*.h` | Copies of the 266 public headers (the suite must build without `test_case/`). They are the `gsl/` header directory that upstream builds out of symlinks; `gsl_version.h` and `gsl_types.h` are the ones in the release tarball. |
 
+Budgets are measured C times with a factor of 3 and a 10-second minimum.
+
 ## Excluded
 
 - `pkgconfig.test`: checks installed `pkg-config` files, not the library.
@@ -126,27 +125,29 @@ unsets both (and `GSL_TEST_VERBOSE`) and sets `LC_ALL=C`, so they use the
 default generator and seed. Floating point tolerances are the upstream ones.
 The CLI tests read all input from stdin and use no random numbers.
 
-## Validation
+## Build and run
 
-- `harvest-bench verify tests/gsl`: 70 of 70 tests pass on the C build (57
-  library, 13 CLI), on Debian trixie (aarch64, gcc 14.2, CMake 3.31, 6 cores in
-  a Linux VM on an M-series Mac). The whole run, build included, took 39
-  seconds on an idle machine and 66 seconds while another build was running.
-  The upstream `make check` passes all of its 59 tests (57 programs,
-  `test_gsl_histogram.sh`, `pkgconfig.test`) in the same environment.
-- Budgets: `manifest.json` was written by `harvest-bench gen-manifest` from one
-  run against the C build, and not edited. The baselines add up to 33 seconds
-  for the 70 tests. The slowest are `rstat` (4.4 s), `linalg` (4.2 s),
-  `multifit_nlinear` (3.5 s), and `ode_initval2` (3.1 s); 47 tests take 0.1 s
-  or less. With the manifest defaults (`default_factor` 3, `min_seconds` 10),
-  every test gets at least 10 seconds. The baselines come from the aarch64
-  machine above, so an emulated or much slower machine may need larger
-  budgets.
-- Sensitivity: two seeded bugs in the C library (a wrong running-mean update in
-  `statistics/mean_source.c`, and a doubled count in the first histogram bin in
-  `histogram/add.c`) fail 5 and 15 tests respectively, among them CLI tests.
-- x86_64: the same 70 tests pass on Debian trixie x86_64 (gcc 14.2, CMake
-  3.31), built with plain CMake and run with plain GoogleTest (no runner), in 358
-  seconds. That machine was an x86_64 container emulated by QEMU on the aarch64
-  Mac, not native hardware, so a run on native x86_64 is still worth doing.
-- Not done: a translation of the program (C2Rust or another).
+Requirements: Linux, C/C++17 compilers, CMake, GoogleTest 1.17.0 (fetched at
+configure time).
+
+```sh
+cargo build --release
+./target/release/harvest-bench verify tests/gsl
+./target/release/harvest-bench run --suite tests/gsl/gtest_suite \
+  --lib /abs/path/to/libgsl.so --bin /abs/path/to/gsl-histogram
+```
+
+Without `--bin`, the CLI tests fail as `missing_artifact`. The suite links
+the library at build time, so it needs `--lib`. With plain CMake:
+
+```sh
+cmake -S tests/gsl/test_case -B tests/gsl/build/c -DCMAKE_BUILD_TYPE=Release
+cmake --build tests/gsl/build/c -j8
+cmake -S tests/gsl/gtest_suite -B tests/gsl/build/gtest \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DTEST_LIB_PATH="$PWD/tests/gsl/build/c/libgsl.so" \
+  -DTEST_BIN_PATH="$PWD/tests/gsl/build/c/gsl-histogram" \
+  -DTEST_BIN_NAME=gsl-histogram
+cmake --build tests/gsl/build/gtest -j8
+./tests/gsl/build/gtest/harvest_gtest
+```
