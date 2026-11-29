@@ -1,777 +1,783 @@
 {
-  "default_factor": 3.0,
-  "invocations": [
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/aaa_exit",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/abstractlist",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/append",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/appendComp",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/apply",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/assemble",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/assocd",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/async",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/autoMkindex",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/basic",
-      "mode": "case"
-    },
-    {
-      "budget": 2.2,
-      "filter": "Upstream/Tcl_Test.Run/binary",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/brodnik",
-      "mode": "case"
-    },
-    {
-      "budget": 0.2,
-      "filter": "Upstream/Tcl_Test.Run/chan",
-      "mode": "case"
-    },
-    {
-      "budget": 18.6,
-      "filter": "Upstream/Tcl_Test.Run/chanio",
-      "mode": "case"
-    },
-    {
-      "budget": 0.5,
-      "filter": "Upstream/Tcl_Test.Run/clock_ivm",
-      "mode": "case"
-    },
-    {
-      "budget": 0.8,
-      "filter": "Upstream/Tcl_Test.Run/clock",
-      "mode": "case"
-    },
-    {
-      "budget": 6.0,
-      "filter": "Upstream/Tcl_Test.Run/cmdAH",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/cmdIL",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/cmdInfo",
-      "mode": "case"
-    },
-    {
-      "budget": 0.3,
-      "filter": "Upstream/Tcl_Test.Run/cmdMZ",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/compExpr_old",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/compExpr",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/compile",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/concat",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/config",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/coroutine",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/dcall",
-      "mode": "case"
-    },
-    {
-      "budget": 0.2,
-      "filter": "Upstream/Tcl_Test.Run/dict",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/dstring",
-      "mode": "case"
-    },
-    {
-      "budget": 0.8,
-      "filter": "Upstream/Tcl_Test.Run/encoding",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/env",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/error",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/eval",
-      "mode": "case"
-    },
-    {
-      "budget": 8.5,
-      "filter": "Upstream/Tcl_Test.Run/event",
-      "mode": "case"
-    },
-    {
-      "budget": 8.4,
-      "filter": "Upstream/Tcl_Test.Run/exec",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/execute",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/expr_old",
-      "mode": "case"
-    },
-    {
-      "budget": 0.4,
-      "filter": "Upstream/Tcl_Test.Run/expr",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/fCmd",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/fileName",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/fileSystem",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/fileSystemEncoding",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/for_old",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/for",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/foreach",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/format",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/get",
-      "mode": "case"
-    },
-    {
-      "budget": 1.1,
-      "filter": "Upstream/Tcl_Test.Run/grapheme",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/history",
-      "mode": "case"
-    },
-    {
-      "budget": 0.2,
-      "filter": "Upstream/Tcl_Test.Run/http",
-      "mode": "case"
-    },
-    {
-      "budget": 2.3,
-      "filter": "Upstream/Tcl_Test.Run/httpProxy",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/idna",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/if_old",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/if",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/incr_old",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/incr",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/indexObj",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/info",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/init",
-      "mode": "case"
-    },
-    {
-      "budget": 1.1,
-      "filter": "Upstream/Tcl_Test.Run/interp",
-      "mode": "case"
-    },
-    {
-      "budget": 36.0,
-      "filter": "Upstream/Tcl_Test.Run/io",
-      "mode": "case"
-    },
-    {
-      "budget": 4.8,
-      "filter": "Upstream/Tcl_Test.Run/ioCmd",
-      "mode": "case"
-    },
-    {
-      "budget": 0.2,
-      "filter": "Upstream/Tcl_Test.Run/ioTrans",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/iogt",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/join",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/lfilter",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/lindex",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/link",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/linsert",
-      "mode": "case"
-    },
-    {
-      "budget": 0.2,
-      "filter": "Upstream/Tcl_Test.Run/list",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/listObj",
-      "mode": "case"
-    },
-    {
-      "budget": 0.2,
-      "filter": "Upstream/Tcl_Test.Run/listRep",
-      "mode": "case"
-    },
-    {
-      "budget": 2.3,
-      "filter": "Upstream/Tcl_Test.Run/listTypes",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/llength",
-      "mode": "case"
-    },
-    {
-      "budget": 0.8,
-      "filter": "Upstream/Tcl_Test.Run/lmap",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/load",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/lpop",
-      "mode": "case"
-    },
-    {
-      "budget": 0.4,
-      "filter": "Upstream/Tcl_Test.Run/lrange",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/lrepeat",
-      "mode": "case"
-    },
-    {
-      "budget": 0.4,
-      "filter": "Upstream/Tcl_Test.Run/lreplace",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/lsearch",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/lseq",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/lset",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/lsetComp",
-      "mode": "case"
-    },
-    {
-      "budget": 24.2,
-      "filter": "Upstream/Tcl_Test.Run/main",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/mathfunc",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/mathop",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/misc",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/msgcat",
-      "mode": "case"
-    },
-    {
-      "budget": 14.3,
-      "filter": "Upstream/Tcl_Test.Run/mutex",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/namespace_old",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/namespace",
-      "mode": "case"
-    },
-    {
-      "budget": 0.4,
-      "filter": "Upstream/Tcl_Test.Run/notify",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/nre",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/obj",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/oo",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/ooNext2",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/ooProp",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/ooUtil",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/opt",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/package",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/parse",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/parseExpr",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/parseOld",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/pid",
-      "mode": "case"
-    },
-    {
-      "budget": 0.2,
-      "filter": "Upstream/Tcl_Test.Run/pkgMkIndex",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/platform",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/proc_old",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/proc",
-      "mode": "case"
-    },
-    {
-      "budget": 0.2,
-      "filter": "Upstream/Tcl_Test.Run/process",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/pwd",
-      "mode": "case"
-    },
-    {
-      "budget": 3.2,
-      "filter": "Upstream/Tcl_Test.Run/reg",
-      "mode": "case"
-    },
-    {
-      "budget": 12.4,
-      "filter": "Upstream/Tcl_Test.Run/regexp",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/regexpComp",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/rename",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/resolver",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/result",
-      "mode": "case"
-    },
-    {
-      "budget": 0.2,
-      "filter": "Upstream/Tcl_Test.Run/safe_stock",
-      "mode": "case"
-    },
-    {
-      "budget": 0.2,
-      "filter": "Upstream/Tcl_Test.Run/safe_zipfs",
-      "mode": "case"
-    },
-    {
-      "budget": 0.5,
-      "filter": "Upstream/Tcl_Test.Run/safe",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/scan",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/security",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/set_old",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/set",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/source",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/split",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/stack",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/string",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/stringObj",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/subst",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/switch",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/tailcall",
-      "mode": "case"
-    },
-    {
-      "budget": 1.0,
-      "filter": "Upstream/Tcl_Test.Run/tcltest",
-      "mode": "case"
-    },
-    {
-      "budget": 17.8,
-      "filter": "Upstream/Tcl_Test.Run/timer",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/tm",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/trace",
-      "mode": "case"
-    },
-    {
-      "budget": 16.6,
-      "filter": "Upstream/Tcl_Test.Run/unicodeNormalize",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/unicodeProperties",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/unixFile",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/unixInit",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/unknown",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/unload",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/uplevel",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/upvar",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/utf",
-      "mode": "case"
-    },
-    {
-      "budget": 0.2,
-      "filter": "Upstream/Tcl_Test.Run/utfext",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/util",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/var",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/while_old",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/while",
-      "mode": "case"
-    },
-    {
-      "budget": 0.1,
-      "filter": "Upstream/Tcl_Test.Run/word",
-      "mode": "case"
-    },
-    {
-      "budget": 0.3,
-      "filter": "Upstream/Tcl_Test.Run/zipfs",
-      "mode": "case"
-    },
-    {
-      "budget": 0.7,
-      "filter": "Upstream/Tcl_Test.Run/zlib",
-      "mode": "case"
-    }
-  ],
+  "default_factor": 10,
   "min_seconds": 10,
   "program": {
     "bin": {
       "c_target": "tcltest",
       "name": "tcltest"
     }
-  }
+  },
+  "note": "one suite invocation per test file: one run of the file (budget: the longest of 3 C runs), whose record all cases of the file read",
+  "invocations": [
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/aaa_exit:Upstream/TclSubTest.Passes/aaa_exit__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/abstractlist:Upstream/TclSubTest.Passes/abstractlist__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/append:Upstream/TclSubTest.Passes/append__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/appendComp:Upstream/TclSubTest.Passes/appendComp__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/apply:Upstream/TclSubTest.Passes/apply__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/assemble:Upstream/TclSubTest.Passes/assemble__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/assocd:Upstream/TclSubTest.Passes/assocd__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/async:Upstream/TclSubTest.Passes/async__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/autoMkindex:Upstream/TclSubTest.Passes/autoMkindex__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/basic:Upstream/TclSubTest.Passes/basic__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/binary:Upstream/TclSubTest.Passes/binary__*",
+      "budget": 2.8
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/brodnik:Upstream/TclSubTest.Passes/brodnik__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/chan:Upstream/TclSubTest.Passes/chan__*",
+      "budget": 0.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/chanio:Upstream/TclSubTest.Passes/chanio__*",
+      "budget": 17.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/clock_ivm:Upstream/TclSubTest.Passes/clock_ivm__*",
+      "budget": 1.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/clock:Upstream/TclSubTest.Passes/clock__*",
+      "budget": 1.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/cmdAH",
+      "budget": 6.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/cmdIL:Upstream/TclSubTest.Passes/cmdIL__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/cmdInfo:Upstream/TclSubTest.Passes/cmdInfo__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/cmdMZ:Upstream/TclSubTest.Passes/cmdMZ__*",
+      "budget": 0.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/compExpr_old:Upstream/TclSubTest.Passes/compExpr_old__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/compExpr:Upstream/TclSubTest.Passes/compExpr__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/compile:Upstream/TclSubTest.Passes/compile__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/concat:Upstream/TclSubTest.Passes/concat__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/config:Upstream/TclSubTest.Passes/config__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/coroutine:Upstream/TclSubTest.Passes/coroutine__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/dcall:Upstream/TclSubTest.Passes/dcall__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/dict:Upstream/TclSubTest.Passes/dict__*",
+      "budget": 0.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/dstring:Upstream/TclSubTest.Passes/dstring__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/encoding:Upstream/TclSubTest.Passes/encoding__*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/env:Upstream/TclSubTest.Passes/env__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/error:Upstream/TclSubTest.Passes/error__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/eval:Upstream/TclSubTest.Passes/eval__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/event:Upstream/TclSubTest.Passes/event__*",
+      "budget": 8.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/exec:Upstream/TclSubTest.Passes/exec__*",
+      "budget": 8.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/execute:Upstream/TclSubTest.Passes/execute__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/expr_old:Upstream/TclSubTest.Passes/expr_old__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/expr:Upstream/TclSubTest.Passes/expr__*",
+      "budget": 0.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/fCmd:Upstream/TclSubTest.Passes/fCmd__*",
+      "budget": 0.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/fileName:Upstream/TclSubTest.Passes/fileName__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/fileSystem:Upstream/TclSubTest.Passes/fileSystem__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/fileSystemEncoding:Upstream/TclSubTest.Passes/fileSystemEncoding__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/for_old:Upstream/TclSubTest.Passes/for_old__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/for:Upstream/TclSubTest.Passes/for__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/foreach:Upstream/TclSubTest.Passes/foreach__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/format:Upstream/TclSubTest.Passes/format__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/get:Upstream/TclSubTest.Passes/get__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/grapheme",
+      "budget": 2.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/history:Upstream/TclSubTest.Passes/history__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/http:Upstream/TclSubTest.Passes/http__*",
+      "budget": 0.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/httpProxy:Upstream/TclSubTest.Passes/httpProxy__*",
+      "budget": 2.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/idna:Upstream/TclSubTest.Passes/idna__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/if_old:Upstream/TclSubTest.Passes/if_old__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/if:Upstream/TclSubTest.Passes/if__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/incr_old:Upstream/TclSubTest.Passes/incr_old__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/incr:Upstream/TclSubTest.Passes/incr__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/indexObj:Upstream/TclSubTest.Passes/indexObj__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/info:Upstream/TclSubTest.Passes/info__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/init:Upstream/TclSubTest.Passes/init__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/interp:Upstream/TclSubTest.Passes/interp__*",
+      "budget": 1.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/io:Upstream/TclSubTest.Passes/io__*",
+      "budget": 34.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/ioCmd:Upstream/TclSubTest.Passes/ioCmd__*",
+      "budget": 4.8
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/ioTrans:Upstream/TclSubTest.Passes/ioTrans__*",
+      "budget": 0.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/iogt:Upstream/TclSubTest.Passes/iogt__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/join:Upstream/TclSubTest.Passes/join__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/lfilter:Upstream/TclSubTest.Passes/lfilter__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/lindex:Upstream/TclSubTest.Passes/lindex__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/link:Upstream/TclSubTest.Passes/link__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/linsert:Upstream/TclSubTest.Passes/linsert__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/list:Upstream/TclSubTest.Passes/list__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/listObj:Upstream/TclSubTest.Passes/listObj__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/listRep:Upstream/TclSubTest.Passes/listRep__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/listTypes",
+      "budget": 1.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/llength:Upstream/TclSubTest.Passes/llength__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/lmap:Upstream/TclSubTest.Passes/lmap__*",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/load:Upstream/TclSubTest.Passes/load__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/lpop:Upstream/TclSubTest.Passes/lpop__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/lrange:Upstream/TclSubTest.Passes/lrange__*",
+      "budget": 0.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/lrepeat:Upstream/TclSubTest.Passes/lrepeat__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/lreplace:Upstream/TclSubTest.Passes/lreplace__*",
+      "budget": 0.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/lsearch:Upstream/TclSubTest.Passes/lsearch__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/lseq:Upstream/TclSubTest.Passes/lseq__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/lset:Upstream/TclSubTest.Passes/lset__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/lsetComp:Upstream/TclSubTest.Passes/lsetComp__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/main:Upstream/TclSubTest.Passes/main__*",
+      "budget": 23.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/mathfunc:Upstream/TclSubTest.Passes/mathfunc__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/mathop:Upstream/TclSubTest.Passes/mathop__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/misc:Upstream/TclSubTest.Passes/misc__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/msgcat:Upstream/TclSubTest.Passes/msgcat__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/mutex:Upstream/TclSubTest.Passes/mutex__*",
+      "budget": 11.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/namespace_old:Upstream/TclSubTest.Passes/namespace_old__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/namespace:Upstream/TclSubTest.Passes/namespace__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/notify:Upstream/TclSubTest.Passes/notify__*",
+      "budget": 0.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/nre:Upstream/TclSubTest.Passes/nre__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/obj:Upstream/TclSubTest.Passes/obj__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/oo:Upstream/TclSubTest.Passes/oo__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/ooNext2:Upstream/TclSubTest.Passes/ooNext2__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/ooProp:Upstream/TclSubTest.Passes/ooProp__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/ooUtil:Upstream/TclSubTest.Passes/ooUtil__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/opt:Upstream/TclSubTest.Passes/opt__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/package:Upstream/TclSubTest.Passes/package__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/parse:Upstream/TclSubTest.Passes/parse__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/parseExpr:Upstream/TclSubTest.Passes/parseExpr__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/parseOld:Upstream/TclSubTest.Passes/parseOld__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/pid:Upstream/TclSubTest.Passes/pid__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/pkgMkIndex:Upstream/TclSubTest.Passes/pkgMkIndex__*",
+      "budget": 0.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/platform:Upstream/TclSubTest.Passes/platform__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/proc_old:Upstream/TclSubTest.Passes/proc_old__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/proc:Upstream/TclSubTest.Passes/proc__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/process:Upstream/TclSubTest.Passes/process__*",
+      "budget": 0.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/pwd:Upstream/TclSubTest.Passes/pwd__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/reg:Upstream/TclSubTest.Passes/reg__*",
+      "budget": 3.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/regexp:Upstream/TclSubTest.Passes/regexp__*",
+      "budget": 8.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/regexpComp:Upstream/TclSubTest.Passes/regexpComp__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/rename:Upstream/TclSubTest.Passes/rename__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/resolver:Upstream/TclSubTest.Passes/resolver__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/result:Upstream/TclSubTest.Passes/result__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/safe_stock:Upstream/TclSubTest.Passes/safe_stock__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/safe_zipfs:Upstream/TclSubTest.Passes/safe_zipfs__*",
+      "budget": 0.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/safe:Upstream/TclSubTest.Passes/safe__*",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/scan:Upstream/TclSubTest.Passes/scan__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/security:Upstream/TclSubTest.Passes/security__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/set_old:Upstream/TclSubTest.Passes/set_old__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/set:Upstream/TclSubTest.Passes/set__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/source:Upstream/TclSubTest.Passes/source__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/split:Upstream/TclSubTest.Passes/split__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/stack:Upstream/TclSubTest.Passes/stack__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/string:Upstream/TclSubTest.Passes/string__*",
+      "budget": 0.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/stringObj:Upstream/TclSubTest.Passes/stringObj__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/subst:Upstream/TclSubTest.Passes/subst__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/switch:Upstream/TclSubTest.Passes/switch__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/tailcall:Upstream/TclSubTest.Passes/tailcall__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/tcltest:Upstream/TclSubTest.Passes/tcltest__*",
+      "budget": 0.8
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/timer:Upstream/TclSubTest.Passes/timer__*",
+      "budget": 17.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/tm:Upstream/TclSubTest.Passes/tm__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/trace:Upstream/TclSubTest.Passes/trace__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/unicodeNormalize",
+      "budget": 30.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/unicodeProperties:Upstream/TclSubTest.Passes/unicodeProperties__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/unixFCmd:Upstream/TclSubTest.Passes/unixFCmd__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/unixFile:Upstream/TclSubTest.Passes/unixFile__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/unixInit:Upstream/TclSubTest.Passes/unixInit__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/unknown:Upstream/TclSubTest.Passes/unknown__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/unload:Upstream/TclSubTest.Passes/unload__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/uplevel:Upstream/TclSubTest.Passes/uplevel__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/upvar:Upstream/TclSubTest.Passes/upvar__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/utf:Upstream/TclSubTest.Passes/utf__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/utfext:Upstream/TclSubTest.Passes/utfext__*",
+      "budget": 0.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/util:Upstream/TclSubTest.Passes/util__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/var:Upstream/TclSubTest.Passes/var__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/while_old:Upstream/TclSubTest.Passes/while_old__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/while:Upstream/TclSubTest.Passes/while__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/word:Upstream/TclSubTest.Passes/word__*",
+      "budget": 0.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/zipfs:Upstream/TclSubTest.Passes/zipfs__*",
+      "budget": 0.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/TclFile.Run/zlib:Upstream/TclSubTest.Passes/zlib__*",
+      "budget": 0.7
+    }
+  ]
 }

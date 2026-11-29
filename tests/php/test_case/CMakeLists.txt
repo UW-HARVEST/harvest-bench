@@ -2,9 +2,9 @@ cmake_minimum_required(VERSION 3.14)
 project(php C ASM)
 
 # PHP 8.4.27, the CLI SAPI with the extensions that `./configure --disable-all
-# --disable-cgi --disable-phpdbg --without-pear` builds: Core, date, hash,
-# json, pcre (bundled PCRE2), random, Reflection, SPL, standard. NTS (no
-# threads), no external libraries.
+# --disable-cgi --disable-phpdbg --without-pear --without-pcre-jit` builds:
+# Core, date, hash, json, pcre (bundled PCRE2, no JIT), random, Reflection,
+# SPL, standard. NTS (no threads), no external libraries.
 #
 # The source list and the flags below are what that upstream build uses,
 # read from `make -n -B`: one object library per compile group (a directory

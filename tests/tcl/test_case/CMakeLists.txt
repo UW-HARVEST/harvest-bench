@@ -371,19 +371,3 @@ endforeach()
 target_compile_definitions(tcltest_init PRIVATE TCL_TEST TCL_BUILDTIME_LIBRARY=\"\")
 target_link_libraries(tcltest PRIVATE tcl tclstub Threads::Threads ${CMAKE_DL_LIBS} rt m)
 target_link_options(tcltest PRIVATE -Wl,--export-dynamic)
-
-
-# ---- dltest: shared libraries that the upstream load/unload/pkgMkIndex tests
-# load; the tests look for them in the dltest directory next to the executable.
-set(TCL_DLTEST_LIBS)
-foreach(n pkga pkgb pkgc pkgd pkge pkgt pkgua pkgooa)
-  add_library(tcl9${n} MODULE unix/dltest/${n}.c)
-  set_target_properties(tcl9${n} PROPERTIES PREFIX "" OUTPUT_NAME tcl9${n}
-      LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/dltest)
-  target_compile_definitions(tcl9${n} PRIVATE ${TCL_COMMON_DEFS} USE_TCL_STUBS TCL_NO_DEPRECATED=1)
-  target_compile_options(tcl9${n} PRIVATE ${TCL_COMMON_OPTS})
-  target_include_directories(tcl9${n} PRIVATE ${TCL_INCLUDES})
-  target_link_libraries(tcl9${n} PRIVATE tclstub)
-  list(APPEND TCL_DLTEST_LIBS tcl9${n})
-endforeach()
-add_dependencies(tcltest ${TCL_DLTEST_LIBS})

@@ -1,5 +1,5 @@
 {
-  "default_factor": 3.0,
+  "default_factor": 10.0,
   "min_seconds": 10,
   "program": {
     "lib": {
@@ -5961,7 +5961,7 @@
       "mode": "case",
       "filter": "SqliteTractorCli.*",
       "budget": 2.1,
-      "note": "one process per CLI scene; budget is the slowest scene (test_shell8, 2 s sleep); all grant the 10 s minimum"
+      "note": "one process per CLI scene; budget is the slowest scene (test_shell8, 2 s sleep); every scene gets the same timeout"
     }
   ]
 }

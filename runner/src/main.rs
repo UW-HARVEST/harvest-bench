@@ -265,8 +265,8 @@ fn cmd_gen_manifest(
     );
 
     let mut manifest = serde_json::json!({
-        "default_factor": 3.0,
-        "min_seconds": 10,
+        "default_factor": harvest_bench::DEFAULT_FACTOR,
+        "min_seconds": harvest_bench::DEFAULT_MIN_SECONDS,
         "invocations": entries,
     });
     if let Some(program) = declared {

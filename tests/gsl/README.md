@@ -107,7 +107,8 @@ the test program itself, and they are in `upstream/` as upstream has them.
 | Static `config.h` | The output of upstream `./configure` on Linux (glibc, aarch64). The two CPU-dependent macros, `HAVE_GNUX86_IEEE_INTERFACE` and `HAVE_FPU_X86_SSE`, are chosen by compiler macros (`__x86_64__`, `__SSE__`), so one file serves x86_64 and aarch64. |
 | `gtest_suite/upstream/include/gsl/*.h` | Copies of the 266 public headers (the suite must build without `test_case/`). They are the `gsl/` header directory that upstream builds out of symlinks; `gsl_version.h` and `gsl_types.h` are the ones in the release tarball. |
 
-Budgets are measured C times with a factor of 3 and a 10-second minimum.
+Budgets are measured C times, scaled by the manifest's `default_factor`, with a
+10-second floor.
 
 ## Excluded
 

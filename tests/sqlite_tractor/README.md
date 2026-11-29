@@ -82,8 +82,8 @@ as upstream testfixture does. `shellB`'s `do_clitest` trusts the test count
 that the shell prints, so its traces also record the C reference's count and
 the suite requires it.
 
-Budgets are measured C times with a factor of 3 and a 10-second minimum; one
-`case` entry covers all CLI scenes.
+Budgets are measured C times, scaled by the manifest's `default_factor`, with a
+10-second floor; one `case` entry covers all CLI scenes.
 
 ## Build and run
 

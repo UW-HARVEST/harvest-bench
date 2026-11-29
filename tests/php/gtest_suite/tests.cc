@@ -16,8 +16,12 @@
 //     --EXPECT-- (exact) or --EXPECTF-- (with the % wildcards of run-tests.php).
 //   * --SKIPIF-- is run first. The suite selects only tests that the reference
 //     build runs, so a skip request from the executable under test is a failure.
+//   * Each test has its own time limit (see TestLimit()), so a hung test fails
+//     alone and the other tests of the same process still run.
 //
-// The test list is tests.txt (gtest name, tab, path relative to upstream/).
+// The test list is tests.txt: gtest name, path relative to upstream/, and the
+// seconds that the test's php runs take on the reference C build, separated
+// by tabs.
 #include <gtest/gtest.h>
 
 #include <fcntl.h>
@@ -31,6 +35,7 @@
 #include <cctype>
 #include <cerrno>
 #include <chrono>
+#include <cmath>
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
@@ -387,19 +392,22 @@ struct ProcResult {
   bool timed_out = false;
 };
 
-double TimeoutSecs() {
-  const char* soft = std::getenv("HARVEST_TEST_SOFT_TIMEOUT_SECS");
-  double t = 60;  // run-tests.php: 60 seconds per test
-  if (soft && *soft) t = std::min(t, std::max(1.0, std::atof(soft)));
-  return t;
+using Clock = std::chrono::steady_clock;
+
+double SecsUntil(Clock::time_point t) {
+  return std::chrono::duration<double>(t - Clock::now()).count();
 }
 
 // Runs `sh -c cmd` in `cwd` with the given environment; stdout and stderr go
-// to one pipe, as with 2>&1.
+// to one pipe, as with 2>&1. The process group is killed at `deadline`.
 ProcResult RunShell(const std::string& cmd, const std::string& cwd,
                     const std::map<std::string, std::string>& env,
-                    const std::string* stdin_data) {
+                    const std::string* stdin_data, Clock::time_point deadline) {
   ProcResult r;
+  if (SecsUntil(deadline) <= 0) {
+    r.timed_out = true;
+    return r;
+  }
   int outp[2], inp[2];
   if (pipe(outp) != 0 || pipe(inp) != 0) return r;
   pid_t pid = fork();
@@ -428,19 +436,16 @@ ProcResult RunShell(const std::string& cmd, const std::string& cwd,
     }
   }
   close(inp[1]);
-  auto start = std::chrono::steady_clock::now();
-  const double limit = TimeoutSecs();
   char buf[65536];
   while (true) {
-    double elapsed =
-        std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
-    if (elapsed > limit) {
+    double left = SecsUntil(deadline);
+    if (left <= 0) {
       r.timed_out = true;
       kill(-pid, SIGKILL);
       break;
     }
     struct pollfd pfd = {outp[0], POLLIN, 0};
-    int pr = poll(&pfd, 1, 100);
+    int pr = poll(&pfd, 1, (int)std::min(100.0, std::ceil(left * 1000)));
     if (pr > 0) {
       ssize_t n = read(outp[0], buf, sizeof buf);
       if (n > 0) {
@@ -526,6 +531,43 @@ class Scratch {
   std::set<std::string> copied_;
 };
 
+// ---------------------------------------------------------------- time limits
+
+// A test's limit is its time on the reference C build times the manifest's
+// default_factor (PHPT_TIME_FACTOR, which CMakeLists.txt reads from
+// manifest.json), and at least kMinTestSecs. It covers all php runs of the
+// test (--SKIPIF--, --FILE--, --CLEAN--), except that --CLEAN-- always gets at
+// least kMinTestSecs, also after a timeout, so the scratch tree is cleaned as
+// run-tests.php does. A test without a recorded time (a list given by
+// PHPT_LIST) gets the 60 seconds of run-tests.php.
+constexpr double kMinTestSecs = 2.0;
+constexpr double kNoBaselineSecs = 60.0;
+
+// The runner gives the whole process HARVEST_TEST_SOFT_TIMEOUT_SECS, which
+// the manifest's budgets make large enough for every test to use its whole
+// limit. As a safety net, no test runs past that point less a margin, so the
+// process always ends in time to write its report: a test that has no time
+// left fails without a run.
+const Clock::time_point kProcessStart = Clock::now();
+constexpr double kProcessMarginSecs = 1.0;
+
+Clock::time_point After(double secs) {
+  return Clock::now() +
+         std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>(secs));
+}
+
+Clock::time_point ProcessDeadline() {
+  const char* soft = std::getenv("HARVEST_TEST_SOFT_TIMEOUT_SECS");
+  if (!soft || !*soft) return Clock::time_point::max();
+  auto secs = std::chrono::duration<double>(std::atof(soft) - kProcessMarginSecs);
+  return kProcessStart + std::chrono::duration_cast<Clock::duration>(secs);
+}
+
+double TestLimit(double c_secs) {
+  if (c_secs < 0) return kNoBaselineSecs;
+  return std::max(c_secs * PHPT_TIME_FACTOR, kMinTestSecs);
+}
+
 // ------------------------------------------------------------- one test run
 
 const char* kIniOverwrites[] = {
@@ -583,21 +625,54 @@ std::vector<std::string> SplitLines(const std::string& s) {
   return r;
 }
 
-std::string FirstDiff(const std::string& want, const std::string& got) {
+std::string Capped(const std::string& s) {
+  const size_t kMax = 8192;
+  if (s.size() <= kMax) return s;
+  return s.substr(0, kMax) + "\n[... " + std::to_string(s.size() - kMax) + " more bytes]";
+}
+
+// The failure message of an output mismatch: where a literal comparison
+// first differs, then the whole expected section and the whole output (each
+// capped), since with --EXPECTF-- wildcards the first literal difference
+// does not show where the match failed.
+std::string MismatchReport(const std::string& want, const std::string& got) {
   size_t i = 0;
   while (i < want.size() && i < got.size() && want[i] == got[i]) ++i;
-  size_t b = i > 60 ? i - 60 : 0;
   std::ostringstream o;
-  o << "first difference at byte " << i << " (expected " << want.size() << " bytes, got "
-    << got.size() << ")\n--- expected, around that point:\n"
-    << want.substr(b, 160) << "\n--- actual, around that point:\n"
-    << got.substr(b, 160);
+  o << "first literal difference at byte " << i << " (expected " << want.size()
+    << " bytes, got " << got.size() << ")\n--- expected section:\n"
+    << Capped(want) << "\n--- actual output:\n"
+    << Capped(got);
   return o.str();
 }
 
-void RunPhpt(const std::string& rel) {
+void RunPhpt(const std::string& rel, double c_secs) {
+  const Clock::time_point process_deadline = ProcessDeadline();
+  ASSERT_GT(SecsUntil(process_deadline), 0)
+      << "no time is left in this process for the test (HARVEST_TEST_SOFT_TIMEOUT_SECS)";
   Scratch& sc = Scratch::Get();
   sc.EnsureRoot(rel);
+
+  const double limit = TestLimit(c_secs);
+  const double granted = std::min(limit, SecsUntil(process_deadline));
+  const Clock::time_point deadline = std::min(After(limit), process_deadline);
+  double php_secs = 0;  // time of the php runs, the quantity that the limit bounds
+  auto run = [&](const std::string& cmd, const std::map<std::string, std::string>& env,
+                 const std::string* stdin_data, Clock::time_point until) {
+    auto t0 = Clock::now();
+    ProcResult r = RunShell(cmd, sc.root(), env, stdin_data, until);
+    php_secs += std::chrono::duration<double>(Clock::now() - t0).count();
+    return r;
+  };
+  auto timeout_message = [&]() {
+    std::ostringstream o;
+    o << "the test did not finish in its time limit of " << limit << " s";
+    if (granted < limit)
+      o << " (cut to the " << granted
+        << " s that were left in this process by HARVEST_TEST_SOFT_TIMEOUT_SECS)";
+    return o.str();
+  };
+
   const std::string phpt = sc.root() + "/" + rel;
   Phpt t = ParsePhpt(phpt);
   ASSERT_EQ(t.error, "") << "cannot use the test file";
@@ -684,9 +759,10 @@ void RunPhpt(const std::string& rel) {
                       php_q + pass_options + " -q" + orig_ini_params +
                       " -d display_errors=1 -d display_startup_errors=0 " +
                       ShellQuote(skip_file) + " 2>&1";
-    ProcResult r = RunShell(cmd, sc.root(), env, nullptr);
+    ProcResult r = run(cmd, env, nullptr, deadline);
     std::error_code ec;
     fs::remove(skip_file, ec);
+    ASSERT_FALSE(r.timed_out) << "--SKIPIF-- timed out: " << timeout_message();
     std::string o = PhpTrim(r.out);
     std::string lower = o.substr(0, 5);
     for (auto& c : lower) c = (char)std::tolower((unsigned char)c);
@@ -702,15 +778,15 @@ void RunPhpt(const std::string& rel) {
   std::string cmd = php_q + pass_options + ini_params + " -f \"" + test_file + "\"" + args +
                     " 2>&1";
   std::string stdin_data = t.get("STDIN");
-  ProcResult r = RunShell(cmd, sc.root(), env, t.has("STDIN") ? &stdin_data : nullptr);
+  ProcResult r = run(cmd, env, t.has("STDIN") ? &stdin_data : nullptr, deadline);
 
   if (t.not_empty("CLEAN")) {
     {
       std::ofstream f(clean_file, std::ios::binary);
       f << PhpTrim(t.get("CLEAN"));
     }
-    RunShell(php_q + pass_options + " -q" + orig_ini_params + " \"" + clean_file + "\" 2>&1",
-             sc.root(), env, nullptr);
+    run(php_q + pass_options + " -q" + orig_ini_params + " \"" + clean_file + "\" 2>&1", env,
+        nullptr, std::min(std::max(deadline, After(kMinTestSecs)), process_deadline));
     std::error_code ec;
     fs::remove(clean_file, ec);
   }
@@ -719,7 +795,8 @@ void RunPhpt(const std::string& rel) {
     fs::remove(test_file, ec);
   }
 
-  ASSERT_FALSE(r.timed_out) << "the test did not finish in " << TimeoutSecs() << " s";
+  ::testing::Test::RecordProperty("php_seconds", std::to_string(php_secs));
+  ASSERT_FALSE(r.timed_out) << timeout_message();
   const std::string output = CrlfToLf(PhpTrim(r.out));
 
   bool passed = false;
@@ -734,13 +811,14 @@ void RunPhpt(const std::string& rel) {
     wanted = CrlfToLf(PhpTrim(t.get("EXPECT")));
     passed = output == wanted;
   }
-  EXPECT_TRUE(passed) << FirstDiff(wanted, output);
+  EXPECT_TRUE(passed) << MismatchReport(wanted, output);
 }
 
 // -------------------------------------------------------------------- list
 
 struct Case {
   std::string name, path;
+  double c_secs = -1;  // time on the reference C build; -1: not recorded
 };
 
 std::vector<Case> LoadList() {
@@ -752,14 +830,17 @@ std::vector<Case> LoadList() {
     if (line.empty() || line[0] == '#') continue;
     size_t tab = line.find('\t');
     if (tab == std::string::npos) continue;
-    v.push_back({line.substr(0, tab), line.substr(tab + 1)});
+    size_t tab2 = line.find('\t', tab + 1);
+    Case c{line.substr(0, tab), line.substr(tab + 1, tab2 - tab - 1)};
+    if (tab2 != std::string::npos) c.c_secs = std::atof(line.c_str() + tab2 + 1);
+    v.push_back(c);
   }
   return v;
 }
 
 class Phpt_Test : public ::testing::TestWithParam<Case> {};
 
-TEST_P(Phpt_Test, Run) { RunPhpt(GetParam().path); }
+TEST_P(Phpt_Test, Run) { RunPhpt(GetParam().path, GetParam().c_secs); }
 
 INSTANTIATE_TEST_SUITE_P(Upstream, Phpt_Test, ::testing::ValuesIn(LoadList()),
                          [](const ::testing::TestParamInfo<Case>& i) { return i.param.name; });

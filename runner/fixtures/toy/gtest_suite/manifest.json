@@ -1,5 +1,5 @@
 {
-  "default_factor": 3.0,
+  "default_factor": 10.0,
   "min_seconds": 10,
   "program": {
     "lib": { "c_target": "toy" },

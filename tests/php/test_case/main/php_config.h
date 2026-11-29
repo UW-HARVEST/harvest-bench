@@ -1,8 +1,10 @@
 /* main/php_config.h for PHP 8.4.27 on Linux (glibc), NTS, CLI: the output of the
    upstream ./configure --disable-all --disable-cgi --disable-phpdbg --without-pear,
-   run once on aarch64 and once on x86_64. The two outputs differ only in CPU
-   feature checks; those lines are chosen below by compiler macros so that one
-   file serves both CPUs. Two more differences are normalised:
+   run once on aarch64 and once on x86_64, with HAVE_PCRE_JIT_SUPPORT undefined as
+   --without-pcre-jit does (in this file the option changes only that line, which
+   does not depend on the CPU). The two outputs differ only in CPU feature checks;
+   those lines are chosen below by compiler macros so that one file serves both
+   CPUs. Two more differences are normalised:
    - PHP_UNAME and PHP_BUILD_SYSTEM (the build machine) are the fixed string "Linux";
    - HAVE_SYS_WAIT_H is defined on both (configure on the emulated x86_64 machine
      did not detect it; every Linux has <sys/wait.h>). */
@@ -1173,7 +1175,7 @@
 /* #undef HAVE_PATHCONF */
 
 /* Define to 1 if PCRE JIT is enabled and supported. */
-#define HAVE_PCRE_JIT_SUPPORT 1
+/* #undef HAVE_PCRE_JIT_SUPPORT */
 
 /* Define to 1 if pcre has Valgrind support enabled. */
 /* #undef HAVE_PCRE_VALGRIND_SUPPORT */

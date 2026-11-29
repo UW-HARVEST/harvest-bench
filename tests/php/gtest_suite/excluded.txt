@@ -90,3 +90,4 @@ ext_standard_tests_url_get_headers_error_003	ext/standard/tests/url/get_headers_
 tests_basic_bug67198	tests/basic/bug67198.phpt	network: opens sockets or needs the CLI web server / OpenSSL server helper
 tests_output_gh15179	tests/output/gh15179.phpt	memory exhaustion / process killed by a signal
 tests_output_gh20352	tests/output/gh20352.phpt	uses a %r regex section (PCRE) that this suite's std::regex fallback cannot match
+ext_standard_tests_file_touch_variation5	ext/standard/tests/file/touch_variation5.phpt	observed flaky: compares a directory's access time

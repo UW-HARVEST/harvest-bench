@@ -1,23 +1,1543 @@
-# Upstream test files in upstream/tests/*.test that the suite does not run.
-bigdata.test	all 113 tests are skipped by their constraints in this build, none can pass
-clock-no-tzdata.test	runs tests only under a constraint that no upstream invocation sets (reports no results)
-http11.test	localhost HTTP server and client sockets (86 failures on the stock build too)
-httpPipeline.test	all 3992 tests are skipped by their constraints in this build, none can pass
-httpcookie.test	all 60 tests are skipped by their constraints in this build, none can pass
-icu.test	all 58 tests are skipped by their constraints in this build, none can pass
-macOSXFCmd.test	macOS only: all 14 tests are skipped on Linux
-macOSXLoad.test	macOS only: runs no tests on Linux
-registry.test	Windows only: all 126 tests are skipped on Linux
-safe-stock86.test	runs tests only under a constraint that no upstream invocation sets (reports no results)
-socket.test	local TCP sockets (8 failures on the stock build too)
-thread.test	all 52 tests are skipped by their constraints in this build, none can pass
-unixFCmd.test	all 49 tests are skipped by their constraints in this build, none can pass
-unixForkEvent.test	all 1 tests are skipped by their constraints in this build, none can pass
-unixNotfy.test	all 4 tests are skipped by their constraints in this build, none can pass
-winConsole.test	Windows only: all 47 tests are skipped on Linux
-winDde.test	Windows only: all 50 tests are skipped on Linux
-winFCmd.test	Windows only: all 234 tests are skipped on Linux
-winFile.test	Windows only: all 11 tests are skipped on Linux
-winNotify.test	Windows only: all 14 tests are skipped on Linux
-winPipe.test	Windows only: all 56 tests are skipped on Linux
-winTime.test	Windows only: all 3 tests are skipped on Linux
+# Upstream test files that the suite does not run, and the sub-tests of the
+# files it runs that it does not score, made by tests/tcl/tools/baseline.py
+# from 3 runs of the C build. A sub-test is scored only if it passes in
+# every run.
+#   <file> TAB <reason>
+#   <file> TAB <sub-test> TAB <reason>
+bigdata.test	no sub-test passes on the C build (113 skipped)
+clock-no-tzdata.test	reports no sub-tests
+http11.test	no sub-test passes on the C build (86 failed, 12 skipped)
+httpPipeline.test	no sub-test passes on the C build (3992 skipped)
+httpcookie.test	no sub-test passes on the C build (60 skipped)
+icu.test	needs the ICU library of the system, which Tcl loads at run time
+macOSXFCmd.test	no sub-test passes on the C build (14 skipped)
+macOSXLoad.test	reports no sub-tests
+registry.test	no sub-test passes on the C build (126 skipped)
+safe-stock86.test	reports no sub-tests
+socket.test	local TCP sockets: results depend on the network setup and on other processes on the machine
+thread.test	no sub-test passes on the C build (52 skipped)
+unixForkEvent.test	no sub-test passes on the C build (1 skipped)
+unixNotfy.test	no sub-test passes on the C build (4 skipped)
+winConsole.test	no sub-test passes on the C build (47 skipped)
+winDde.test	no sub-test passes on the C build (50 skipped)
+winFCmd.test	no sub-test passes on the C build (234 skipped)
+winFile.test	no sub-test passes on the C build (11 skipped)
+winNotify.test	no sub-test passes on the C build (14 skipped)
+winPipe.test	no sub-test passes on the C build (56 skipped)
+winTime.test	no sub-test passes on the C build (3 skipped)
+abstractlist.test	abstractlist--4.2	skipped: ReverseShimmer
+abstractlist.test	abstractlist--4.3	skipped: RangeShimmer
+abstractlist.test	abstractlist--4.5	skipped: RangeShimmer
+abstractlist.test	abstractlist--4.6	skipped: SetelementShimmer
+abstractlist.test	abstractlist--4.7	skipped: ReplaceShimmer
+abstractlist.test	abstractlist--4.8	skipped: RangeShimmer
+abstractlist.test	abstractlist--4.9	skipped: ReplaceShimmer
+abstractlist.test	abstractlist--4.10	skipped: ReverseShimmer
+abstractlist.test	abstractlist--4.11	skipped: SetelementShimmer
+abstractlist.test	abstractlist--4.11x	skipped: SetelementShimmer
+abstractlist.test	abstractlist--4.11e	skipped: SetelementShimmer
+abstractlist.test	abstractlist-REVERSE-4.2	skipped: ReverseShimmer
+abstractlist.test	abstractlist-REVERSE-4.3	skipped: RangeShimmer
+abstractlist.test	abstractlist-REVERSE-4.5	skipped: RangeShimmer
+abstractlist.test	abstractlist-REVERSE-4.6	skipped: SetelementShimmer
+abstractlist.test	abstractlist-REVERSE-4.7	skipped: ReplaceShimmer
+abstractlist.test	abstractlist-REVERSE-4.8	skipped: RangeShimmer
+abstractlist.test	abstractlist-REVERSE-4.9	skipped: ReplaceShimmer
+abstractlist.test	abstractlist-REVERSE-4.10	skipped: ReverseShimmer
+abstractlist.test	abstractlist-REVERSE-4.11	skipped: SetelementShimmer
+abstractlist.test	abstractlist-REVERSE-4.11x	skipped: SetelementShimmer
+abstractlist.test	abstractlist-REVERSE-4.11e	skipped: SetelementShimmer
+abstractlist.test	abstractlist-SLICE-4.3	skipped: RangeShimmer
+abstractlist.test	abstractlist-SLICE-4.5	skipped: RangeShimmer
+abstractlist.test	abstractlist-SLICE-4.6	skipped: SetelementShimmer
+abstractlist.test	abstractlist-SLICE-4.7	skipped: ReplaceShimmer
+abstractlist.test	abstractlist-SLICE-4.8	skipped: RangeShimmer
+abstractlist.test	abstractlist-SLICE-4.9	skipped: ReplaceShimmer
+abstractlist.test	abstractlist-SLICE-4.11	skipped: SetelementShimmer
+abstractlist.test	abstractlist-SLICE-4.11x	skipped: SetelementShimmer
+abstractlist.test	abstractlist-SLICE-4.11e	skipped: SetelementShimmer
+abstractlist.test	abstractlist-SETELEMENT-4.3	skipped: RangeShimmer
+abstractlist.test	abstractlist-SETELEMENT-4.5	skipped: RangeShimmer
+abstractlist.test	abstractlist-SETELEMENT-4.6	skipped: SetelementShimmer
+abstractlist.test	abstractlist-SETELEMENT-4.7	skipped: ReplaceShimmer
+abstractlist.test	abstractlist-SETELEMENT-4.8	skipped: RangeShimmer
+abstractlist.test	abstractlist-SETELEMENT-4.9	skipped: ReplaceShimmer
+abstractlist.test	abstractlist-SETELEMENT-4.11	skipped: SetelementShimmer
+abstractlist.test	abstractlist-SETELEMENT-4.11x	skipped: SetelementShimmer
+abstractlist.test	abstractlist-SETELEMENT-4.11e	skipped: SetelementShimmer
+abstractlist.test	abstractlist-REPLACE-4.3	skipped: RangeShimmer
+abstractlist.test	abstractlist-REPLACE-4.5	skipped: RangeShimmer
+abstractlist.test	abstractlist-REPLACE-4.6	skipped: ReplaceShimmer
+abstractlist.test	abstractlist-REPLACE-4.7	skipped: ReplaceShimmer
+abstractlist.test	abstractlist-REPLACE-4.8	skipped: RangeShimmer
+abstractlist.test	abstractlist-REPLACE-4.9	skipped: ReplaceShimmer
+abstractlist.test	abstractlist-GETELEMENTS-4.3	skipped: RangeShimmer
+abstractlist.test	abstractlist-GETELEMENTS-4.5	skipped: RangeShimmer
+abstractlist.test	abstractlist-GETELEMENTS-4.7	skipped: GetelementsShimmer
+abstractlist.test	abstractlist-GETELEMENTS-4.8	skipped: RangeShimmer
+appendComp.test	appendComp-7.2	skipped: bug_3057639
+appendComp.test	appendComp-7.3	skipped: bug_3057639
+appendComp.test	appendComp-7.4	skipped: bug_3057639
+appendComp.test	appendComp-7.6	skipped: bug_3057639
+appendComp.test	appendComp-7.7	skipped: bug_3057639
+apply.test	apply-9.1	skipped: memory
+apply.test	apply-9.2	skipped: memory
+apply.test	apply-9.3	skipped: memory
+assemble.test	assemble-51.1	skipped: memory
+assemble.test	assemble-51.2	skipped: memory
+assemble.test	assemble-51.3	skipped: memory
+assemble.test	assemble-51.4	skipped: memory
+async.test	async-4.1	skipped: thread
+async.test	async-4.2	skipped: thread
+async.test	async-4.3	skipped: thread
+autoMkindex.test	autoMkindex-3.3	skipped: knownBug
+basic.test	basic-2.1	skipped: emptyTest
+basic.test	basic-3.1	skipped: emptyTest
+basic.test	basic-4.1	skipped: emptyTest
+basic.test	basic-5.1	skipped: emptyTest
+basic.test	basic-6.1	skipped: emptyTest
+basic.test	basic-7.1	skipped: emptyTest
+basic.test	basic-8.1	skipped: emptyTest
+basic.test	basic-9.1	skipped: emptyTest
+basic.test	basic-16.1	skipped: emptyTest
+basic.test	basic-17.1	skipped: emptyTest
+basic.test	basic-19.1	skipped: emptyTest
+basic.test	basic-21.1	skipped: emptyTest
+basic.test	basic-23.1	skipped: emptyTest
+basic.test	basic-25.1	skipped: emptyTest
+basic.test	basic-27.1	skipped: emptyTest
+basic.test	basic-28.1	skipped: emptyTest
+basic.test	basic-29.1	skipped: emptyTest
+basic.test	basic-30.1	skipped: emptyTest
+basic.test	basic-31.1	skipped: emptyTest
+basic.test	basic-32.1	skipped: emptyTest
+basic.test	basic-37.1	skipped: emptyTest
+basic.test	basic-38.1	skipped: emptyTest
+basic.test	basic-41.1	skipped: emptyTest
+basic.test	basic-42.1	skipped: emptyTest
+basic.test	basic-43.1	skipped: emptyTest
+basic.test	basic-44.1	skipped: emptyTest
+basic.test	basic-45.1	skipped: emptyTest
+basic.test	basic-48.16.0	skipped: memory
+basic.test	basic-48.16.1	skipped: memory
+binary.test	binary-13.4	skipped: bigEndian
+binary.test	binary-13.6	skipped: bigEndian
+binary.test	binary-13.8	skipped: bigEndian
+binary.test	binary-13.10	skipped: bigEndian
+binary.test	binary-13.12	skipped: bigEndian
+binary.test	binary-13.14	skipped: bigEndian
+binary.test	binary-13.18	skipped: bigEndian
+binary.test	binary-13.20	skipped: bigEndian
+binary.test	binary-13.22	skipped: bigEndian
+binary.test	binary-14.4	skipped: bigEndian
+binary.test	binary-14.6	skipped: bigEndian
+binary.test	binary-14.8	skipped: bigEndian
+binary.test	binary-14.10	skipped: bigEndian
+binary.test	binary-14.16	skipped: bigEndian
+binary.test	binary-31.2	skipped: bigEndian
+binary.test	binary-31.4	skipped: bigEndian
+binary.test	binary-31.6	skipped: bigEndian
+binary.test	binary-31.8	skipped: bigEndian
+binary.test	binary-31.10	skipped: bigEndian
+binary.test	binary-31.14	skipped: bigEndian
+binary.test	binary-32.2	skipped: bigEndian
+binary.test	binary-32.4	skipped: bigEndian
+binary.test	binary-32.6	skipped: bigEndian
+binary.test	binary-32.8	skipped: bigEndian
+binary.test	binary-32.10	skipped: bigEndian
+binary.test	binary-32.14	skipped: bigEndian
+binary.test	binary-38.5	skipped: bigEndian
+binary.test	binary-38.7	skipped: bigEndian
+binary.test	binary-41.5	skipped: bigEndian
+binary.test	binary-41.7	skipped: bigEndian
+binary.test	binary-48.4	skipped: bigEndian
+binary.test	binary-48.6	skipped: bigEndian
+binary.test	binary-48.8	skipped: bigEndian
+binary.test	binary-48.10	skipped: bigEndian
+binary.test	binary-48.12	skipped: bigEndian
+binary.test	binary-48.14	skipped: bigEndian
+binary.test	binary-48.18	skipped: bigEndian
+binary.test	binary-49.14	skipped: bigEndian
+binary.test	binary-49.15	skipped: bigEndian
+binary.test	binary-49.16	skipped: bigEndian
+binary.test	binary-49.17	skipped: bigEndian
+binary.test	binary-49.18	skipped: bigEndian
+binary.test	binary-49.19	skipped: bigEndian
+binary.test	binary-49.20	skipped: bigEndian
+binary.test	binary-50.2	skipped: bigEndian
+binary.test	binary-50.4	skipped: bigEndian
+binary.test	binary-55.2	skipped: bigEndian
+binary.test	binary-55.3	skipped: bigEndian
+binary.test	binary-55.4	skipped: bigEndian
+binary.test	binary-55.5	skipped: bigEndian
+binary.test	binary-55.6	skipped: bigEndian
+binary.test	binary-55.7	skipped: bigEndian
+binary.test	binary-55.9	skipped: bigEndian
+binary.test	binary-55.10	skipped: bigEndian
+binary.test	binary-55.11	skipped: bigEndian
+binary.test	binary-57.2	skipped: bigEndian
+binary.test	binary-57.3	skipped: bigEndian
+binary.test	binary-57.4	skipped: bigEndian
+binary.test	binary-57.5	skipped: bigEndian
+binary.test	binary-57.6	skipped: bigEndian
+binary.test	binary-57.7	skipped: bigEndian
+binary.test	binary-57.9	skipped: bigEndian
+binary.test	binary-57.10	skipped: bigEndian
+binary.test	binary-57.11	skipped: bigEndian
+binary.test	binary-58.2	skipped: bigEndian
+binary.test	binary-58.4	skipped: bigEndian
+binary.test	binary-58.6	skipped: bigEndian
+binary.test	binary-58.8	skipped: bigEndian
+binary.test	binary-58.10	skipped: bigEndian
+binary.test	binary-58.14	skipped: bigEndian
+binary.test	binary-59.2	skipped: bigEndian
+binary.test	binary-59.4	skipped: bigEndian
+binary.test	binary-59.6	skipped: bigEndian
+binary.test	binary-59.8	skipped: bigEndian
+binary.test	binary-59.10	skipped: bigEndian
+binary.test	binary-59.14	skipped: bigEndian
+binary.test	binary-61.1	skipped: bigEndian
+binary.test	binary-61.4	skipped: bigEndian
+binary.test	binary-76.2	skipped: win
+chanio.test	chan-io-1.5	skipped: emptyTest
+chanio.test	chan-io-6.2	skipped: emptyTest
+chanio.test	chan-io-9.1	skipped: emptyTest
+chanio.test	chan-io-10.1	skipped: emptyTest
+chanio.test	chan-io-15.1	skipped: emptyTest
+chanio.test	chan-io-16.1	skipped: emptyTest
+chanio.test	chan-io-20.2	skipped: win
+chanio.test	chan-io-21.1	skipped: emptyTest
+chanio.test	chan-io-22.1	skipped: emptyTest
+chanio.test	chan-io-27.6	skipped: asyncPipeChan
+chanio.test	chan-io-28.3	skipped: asyncPipeChan
+chanio.test	chan-io-29.32	skipped: asyncPipeChan
+chanio.test	chan-io-30.17	skipped: win
+chanio.test	chan-io-34.21	skipped: extensive
+chanio.test	chan-io-40.9	skipped: nonPortable
+chanio.test	chan-io-70.1	skipped: thread
+chanio.test	chan-io-74.1	skipped: bigdata
+clock-ivm.test	clock-31.1.vm:0	skipped: win
+clock-ivm.test	clock-31.2.vm:0	skipped: win
+clock-ivm.test	clock-31.3.vm:0	skipped: win
+clock-ivm.test	clock-31.4.vm:0	skipped: win
+clock-ivm.test	clock-31.5.vm:0	skipped: win
+clock-ivm.test	clock-31.6.vm:0	skipped: win
+clock-ivm.test	clock-49.2.vm:0	skipped: win
+clock-ivm.test	clock-68.2.vm:0	skipped: !valid_off
+clock.test	clock-13.1.vm:1	skipped: valid_off
+clock.test	clock-13.2.vm:1	skipped: valid_off
+clock.test	clock-15.3.vm:1	skipped: valid_off
+clock.test	clock-16.11.vm:1	skipped: valid_off
+clock.test	clock-18.1.vm:1	skipped: valid_off
+clock.test	clock-18.3.vm:1	skipped: valid_off
+clock.test	clock-18.4.vm:1	skipped: valid_off
+clock.test	clock-31.1.vm:1	skipped: win
+clock.test	clock-31.2.vm:1	skipped: win
+clock.test	clock-31.3.vm:1	skipped: win
+clock.test	clock-31.4.vm:1	skipped: win
+clock.test	clock-31.5.vm:1	skipped: win
+clock.test	clock-31.6.vm:1	skipped: win
+clock.test	clock-46.1.vm:1	skipped: valid_off
+clock.test	clock-46.2.vm:1	skipped: valid_off
+clock.test	clock-46.3.vm:1	skipped: valid_off
+clock.test	clock-46.4.vm:1	skipped: valid_off
+clock.test	clock-46.6.vm:1	skipped: valid_off
+clock.test	clock-49.2.vm:1	skipped: win
+clock.test	clock-68.1.vm:1	skipped: valid_off
+cmdAH.test	cmdAH-2.6.2	skipped: nonPortable
+cmdAH.test	cmdAH-4.4.xx	skipped: knownBug
+cmdAH.test	cmdAH-6.4	skipped: win
+cmdAH.test	cmdAH-18.5	skipped: win
+cmdAH.test	cmdAH-20.6	skipped: win
+cmdAH.test	cmdAH-20.7	skipped: win
+cmdAH.test	cmdAH-20.7.1	skipped: win
+cmdAH.test	cmdAH-23.3	skipped: nonPortable
+cmdAH.test	cmdAH-23.4	skipped: nonPortable
+cmdAH.test	cmdAH-23.5	skipped: nonPortable
+cmdAH.test	cmdAH-24.10	skipped: win
+cmdAH.test	cmdAH-24.11	skipped: win
+cmdAH.test	cmdAH-24.14	skipped: win
+cmdAH.test	cmdAH-24.14.1	skipped: win
+cmdAH.test	cmdAH-25.2	skipped: win
+cmdAH.test	cmdAH-25.3.1	skipped: win
+cmdAH.test	cmdAH-26.2	skipped: nonPortable
+cmdAH.test	cmdAH-26.3	skipped: nonPortable
+cmdAH.test	cmdAH-26.5	skipped: win
+cmdAH.test	cmdAH-27.4	skipped: win
+cmdAH.test	cmdAH-27.4.1	skipped: win
+cmdAH.test	cmdAH-28.9	skipped: win
+cmdAH.test	cmdAH-28.10	skipped: win
+cmdAH.test	cmdAH-28.11	skipped: win
+cmdAH.test	cmdAH-28.13	skipped: win
+cmdAH.test	cmdAH-28.13.1	skipped: win
+cmdAH.test	cmdAH-29.3.0	skipped: nonPortable
+cmdAH.test	cmdAH-29.6	skipped: win
+cmdAH.test	cmdAH-29.6.1	skipped: win
+cmdAH.test	cmdAH-32.6	skipped: nonPortable
+cmdIL.test	cmdIL-4.24	skipped: hasIsoLocale
+cmdIL.test	cmdIL-4.25	skipped: hasIsoLocale
+cmdIL.test	cmdIL-6.12	skipped: memory
+cmdIL.test	cmdIL-6.24	skipped: memory
+cmdMZ.test	cmdMZ-1.4	skipped: nonPortable
+compExpr-old.test	compExpr-old-11.13b	skipped: !ieeeFloatingPoint
+compExpr.test	compExpr-7.1	skipped: memory
+compExpr.test	compExpr-7.2	skipped: memory
+compile.test	compile-12.1	skipped: memory
+compile.test	compile-12.2	skipped: memory
+compile.test	compile-16.18.0	skipped: knownBug
+compile.test	compile-16.19.0	skipped: knownBug
+compile.test	compile-16.20.0	skipped: knownBug
+compile.test	compile-16.21.0	skipped: knownBug
+compile.test	compile-16.18.1	skipped: knownBug
+compile.test	compile-16.19.1	skipped: knownBug
+compile.test	compile-16.20.1	skipped: knownBug
+compile.test	compile-16.21.1	skipped: knownBug
+compile.test	compile-17.1	skipped: knownBug
+coroutine.test	coroutine-4.5	skipped: memory
+dict.test	dict-19.2	skipped: memory
+dict.test	dict-19.3	skipped: memory
+encoding.test	encoding-30.0	skipped: perf
+encoding.test	encoding-30.1	skipped: perf
+encoding.test	encoding-30.2	skipped: perf
+encoding.test	encoding-30.3	skipped: perf
+encoding.test	encoding-31.2	skipped: win
+env.test	env-2.5	skipped: win
+env.test	env-5.5	skipped: win
+env.test	env-9.0	skipped: win
+env.test	env-9.1	skipped: win
+env.test	env-10.0	skipped: knownBug
+env.test	env-11.0	skipped: win
+error.test	error-21.1	skipped: memory
+error.test	error-21.2	skipped: memory
+error.test	error-21.3	skipped: memory
+error.test	error-21.4	skipped: memory
+error.test	error-21.5	skipped: memory
+error.test	error-21.6	skipped: memory
+error.test	error-21.7	skipped: memory
+error.test	error-21.8	skipped: memory
+event.test	event-1.2	skipped: nonPortable
+event.test	event-1.3	skipped: nonPortable
+event.test	event-2.1	skipped: nonPortable
+event.test	event-2.2	skipped: nonPortable
+event.test	event-4.1	skipped: nonPortable
+event.test	event-4.2	skipped: nonPortable
+event.test	event-13.4	skipped: nonPortable
+event.test	event-13.5	skipped: nonPortable
+event.test	event-14.4	skipped: nonPortable
+event.test	event-14.5	skipped: nonPortable
+exec.test	exec-1.5	skipped: testhandlecount
+exec.test	exec-2.7	skipped: testhandlecount
+exec.test	exec-3.8	skipped: testhandlecount
+exec.test	exec-5.8	skipped: testhandlecount
+exec.test	exec-9.7	skipped: nonPortable
+exec.test	exec-10.20.2	skipped: win
+exec.test	exec-10.21.2	skipped: win
+exec.test	exec-11.6	skipped: testhandlecount
+exec.test	exec-12.1	skipped: nonPortable
+exec.test	exec-12.2	skipped: nonPortable
+exec.test	exec-12.3	skipped: nonPortable
+exec.test	exec-13.4	skipped: win
+exec.test	exec-13.5	skipped: win
+exec.test	exec-13.6	skipped: win
+exec.test	exec-20.1	skipped: win
+exec.test	exec-20.2	skipped: win
+exec.test	exec-win-1.1-com	skipped: win
+exec.test	exec-win-2.1-com	skipped: win
+exec.test	exec-win-1.1-bat	skipped: win
+exec.test	exec-win-2.1-bat	skipped: win
+exec.test	exec-win-1.1-cmd	skipped: win
+exec.test	exec-win-2.1-cmd	skipped: win
+exec.test	exec-win-1.1-exe	skipped: win
+exec.test	exec-win-2.1-exe	skipped: win
+exec.test	exec-win-3.1	skipped: win
+exec.test	exec-win-3.2	skipped: haveTestApp
+exec.test	exec-win-4.1	skipped: haveTestApp
+exec.test	exec-win-4.2	skipped: haveTestApp
+exec.test	exec-win-4.3	skipped: haveTestApp
+exec.test	exec-win-5.1	skipped: haveTestApp
+exec.test	exec-win-6.1	skipped: haveTestApp
+exec.test	exec-win-6.2	skipped: haveTestApp
+exec.test	exec-win-6.3	skipped: win
+exec.test	exec-win-7.1	skipped: haveTestApp
+exec.test	exec-win-7.2.1	skipped: haveTestApp
+exec.test	exec-win-7.2.2	skipped: haveTestApp
+exec.test	exec-win-7.2.3	skipped: haveTestApp
+exec.test	exec-win-7.3	skipped: win
+exec.test	exec-win-7.4	skipped: haveTestApp
+exec.test	exec-win-7.5	skipped: haveTestApp
+exec.test	exec-win-7.6	skipped: haveTestApp
+exec.test	exec-win-7.7	skipped: haveTestApp
+exec.test	exec-win-8.1	skipped: haveTestApp
+exec.test	exec-win-8.2	skipped: haveTestApp
+exec.test	exec-win-9.1	skipped: haveTestApp
+exec.test	exec-win-9.2	skipped: haveTestApp
+exec.test	exec-win-10.1	skipped: haveWinget
+exec.test	auto_execok-win-1.1-assoc	skipped: win
+exec.test	auto_execok-win-1.1-call	skipped: win
+exec.test	auto_execok-win-1.1-cd	skipped: win
+exec.test	auto_execok-win-1.1-cls	skipped: win
+exec.test	auto_execok-win-1.1-color	skipped: win
+exec.test	auto_execok-win-1.1-copy	skipped: win
+exec.test	auto_execok-win-1.1-date	skipped: win
+exec.test	auto_execok-win-1.1-del	skipped: win
+exec.test	auto_execok-win-1.1-dir	skipped: win
+exec.test	auto_execok-win-1.1-echo	skipped: win
+exec.test	auto_execok-win-1.1-erase	skipped: win
+exec.test	auto_execok-win-1.1-exit	skipped: win
+exec.test	auto_execok-win-1.1-ftype	skipped: win
+exec.test	auto_execok-win-1.1-for	skipped: win
+exec.test	auto_execok-win-1.1-if	skipped: win
+exec.test	auto_execok-win-1.1-md	skipped: win
+exec.test	auto_execok-win-1.1-mkdir	skipped: win
+exec.test	auto_execok-win-1.1-mklink	skipped: win
+exec.test	auto_execok-win-1.1-move	skipped: win
+exec.test	auto_execok-win-1.1-path	skipped: win
+exec.test	auto_execok-win-1.1-pause	skipped: win
+exec.test	auto_execok-win-1.1-prompt	skipped: win
+exec.test	auto_execok-win-1.1-rd	skipped: win
+exec.test	auto_execok-win-1.1-ren	skipped: win
+exec.test	auto_execok-win-1.1-rename	skipped: win
+exec.test	auto_execok-win-1.1-rmdir	skipped: win
+exec.test	auto_execok-win-1.1-set	skipped: win
+exec.test	auto_execok-win-1.1-start	skipped: win
+exec.test	auto_execok-win-1.1-time	skipped: win
+exec.test	auto_execok-win-1.1-title	skipped: win
+exec.test	auto_execok-win-1.1-type	skipped: win
+exec.test	auto_execok-win-1.1-ver	skipped: win
+exec.test	auto_execok-win-1.1-vol	skipped: win
+exec.test	auto_execok-win-2.1	skipped: win
+exec.test	auto_execok-win-2.2	skipped: haveTestApp
+exec.test	auto_execok-win-2.3	skipped: haveTestApp
+exec.test	auto_execok-win-2.4	skipped: win
+exec.test	auto_execok-win-3.1	skipped: haveTestApp
+exec.test	auto_execok-win-3.2.1	skipped: win
+exec.test	auto_execok-win-3.2.2	skipped: win
+exec.test	auto_execok-win-3.2.3	skipped: win
+exec.test	auto_execok-win-3.3	skipped: win
+exec.test	auto_execok-win-3.4	skipped: win
+exec.test	auto_execok-win-3.5	skipped: win
+exec.test	auto_execok-win-3.6	skipped: win
+exec.test	auto_execok-win-3.7	skipped: win
+exec.test	auto_execok-win-4.1	skipped: win
+exec.test	auto_execok-win-4.2	skipped: win
+exec.test	auto_execok-win-5.1	skipped: haveTestApp
+exec.test	auto_execok-win-5.2	skipped: win
+exec.test	auto_execok-win-6.1	skipped: win
+exec.test	auto_execok-win-7.1	skipped: haveWScript
+exec.test	auto_execok-win-7.2	skipped: haveWScript
+exec.test	auto_execok-win-8.1	skipped: win
+expr-old.test	expr-old-26.10a	skipped: !ieeeFloatingPoint
+expr-old.test	expr-old-34.11a	skipped: !ieeeFloatingPoint
+expr-old.test	expr-old-34.12a	skipped: !ieeeFloatingPoint
+expr-old.test	expr-old-37.5	skipped: longIs32bit
+expr-old.test	expr-old-37.6	skipped: longIs32bit
+expr-old.test	expr-old-37.7	skipped: longIs32bit
+expr-old.test	expr-old-37.9	skipped: longIs32bit
+expr-old.test	expr-old-37.10	skipped: longIs32bit
+expr-old.test	expr-old-37.11	skipped: longIs32bit
+expr-old.test	expr-old-37.12	skipped: longIs32bit
+expr-old.test	expr-old-37.13	skipped: longIs32bit
+expr-old.test	expr-old-37.15	skipped: longIs32bit
+expr-old.test	expr-old-37.16	skipped: longIs32bit
+expr.test	expr-11.13a	skipped: !ieeeFloatingPoint
+expr.test	expr-22.2	skipped: !ieeeFloatingPoint
+expr.test	expr-22.4	skipped: !ieeeFloatingPoint
+expr.test	expr-22.6	skipped: !ieeeFloatingPoint
+expr.test	expr-22.8	skipped: !ieeeFloatingPoint
+expr.test	expr-39.5	skipped: longIs32bit
+expr.test	expr-39.6	skipped: longIs32bit
+expr.test	expr-39.7	skipped: longIs32bit
+expr.test	expr-39.9	skipped: longIs32bit
+expr.test	expr-39.10	skipped: longIs32bit
+expr.test	expr-39.11	skipped: longIs32bit
+expr.test	expr-39.12	skipped: longIs32bit
+expr.test	expr-39.13	skipped: longIs32bit
+expr.test	expr-39.15	skipped: longIs32bit
+expr.test	expr-39.16	skipped: longIs32bit
+expr.test	expr-62.4	skipped: knownBug
+fCmd.test	fCmd-5.5	skipped: notWine
+fCmd.test	fCmd-6.1	skipped: emptyTest
+fCmd.test	fCmd-6.2	skipped: emptyTest
+fCmd.test	fCmd-6.15	skipped: notNetworkFilesystem
+fCmd.test	fCmd-6.16	skipped: notWine
+fCmd.test	fCmd-6.17	skipped: notWine
+fCmd.test	fCmd-6.18	skipped: notWine
+fCmd.test	fCmd-6.20	skipped: win
+fCmd.test	fCmd-8.1	skipped: knownBug
+fCmd.test	fCmd-9.5	skipped: notWine
+fCmd.test	fCmd-9.7	skipped: notWine
+fCmd.test	fCmd-9.8	skipped: notNetworkFilesystem
+fCmd.test	fCmd-9.9	skipped: notWine
+fCmd.test	fCmd-9.12	skipped: notNetworkFilesystem
+fCmd.test	fCmd-9.13	skipped: notWine
+fCmd.test	fCmd-9.14	skipped: notWine
+fCmd.test	fCmd-9.14.2	skipped: nonPortable
+fCmd.test	fCmd-10.3.1	skipped: win
+fCmd.test	fCmd-10.4	skipped: notWine
+fCmd.test	fCmd-10.8.1	skipped: win
+fCmd.test	fCmd-15.1	skipped: TODO
+fCmd.test	fCmd-16.6	skipped: TODO
+fCmd.test	fCmd-18.8	skipped: notNetworkFilesystem
+fCmd.test	fCmd-18.10	skipped: notNetworkFilesystem
+fCmd.test	fCmd-21.7.1	skipped: dontCopyLinks
+fCmd.test	fCmd-21.8.1	skipped: dontCopyLinks
+fCmd.test	fCmd-28.6	skipped: win
+fCmd.test	fCmd-28.8	skipped: winLessThan10
+fCmd.test	fCmd-28.9.1	skipped: win
+fCmd.test	fCmd-28.11	skipped: notWine
+fCmd.test	fCmd-28.12	skipped: notWine
+fCmd.test	fCmd-28.13	skipped: notWine
+fCmd.test	fCmd-28.15.1	skipped: dontCopyLinks
+fCmd.test	fCmd-28.15.2	skipped: notWine
+fCmd.test	fCmd-28.16	skipped: notWine
+fCmd.test	fCmd-28.17	skipped: notWine
+fCmd.test	fCmd-28.18	skipped: notWine
+fCmd.test	fCmd-28.19	skipped: win
+fCmd.test	fCmd-30.1	skipped: win
+fCmd.test	fCmd-30.2	skipped: win
+fCmd.test	fCmd-30.3	skipped: win
+fCmd.test	fCmd-31.3	skipped: win
+fCmd.test	fCmd-32.15	skipped: win
+fCmd.test	fCmd-32.15.1	skipped: win
+fCmd.test	fCmd-32.16	skipped: win
+fCmd.test	fCmd-32.16.1	skipped: win
+fileName.test	filename-9.19.2	skipped: win
+fileName.test	filename-10.23	skipped: nonPortable
+fileName.test	filename-10.24	skipped: nonPortable
+fileName.test	filename-11.17.1	skipped: win
+fileName.test	filename-11.18.1	skipped: win
+fileName.test	filename-11.19.1	skipped: win
+fileName.test	filename-11.22.1	skipped: win
+fileName.test	filename-11.23.1	skipped: win
+fileName.test	filename-11.24.1	skipped: win
+fileName.test	filename-12.1.4	skipped: win
+fileName.test	filename-12.1.5	skipped: win
+fileName.test	filename-12.1.6	skipped: win
+fileName.test	filename-12.9	skipped: win
+fileName.test	filename-12.10	skipped: win
+fileName.test	filename-14.7.1	skipped: win
+fileName.test	filename-14.23.2	skipped: win
+fileName.test	filename-14.24	skipped: win
+fileName.test	filename-14.25.1	skipped: win
+fileName.test	filename-15.1	skipped: nonPortable
+fileName.test	filename-15.2	skipped: nonPortable
+fileName.test	filename-15.3	skipped: nonPortable
+fileName.test	filename-15.4	skipped: nonPortable
+fileName.test	filename-15.5	skipped: nonPortable
+fileName.test	filename-16.1	skipped: win
+fileName.test	filename-16.2	skipped: win
+fileName.test	filename-16.2.1	skipped: win
+fileName.test	filename-16.3	skipped: win
+fileName.test	filename-16.4	skipped: win
+fileName.test	filename-16.5	skipped: win
+fileName.test	filename-16.6	skipped: win
+fileName.test	filename-16.7	skipped: win
+fileName.test	filename-16.8	skipped: win
+fileName.test	filename-16.9	skipped: win
+fileName.test	filename-16.10	skipped: win
+fileName.test	filename-16.11	skipped: win
+fileName.test	filename-16.12	skipped: win
+fileName.test	filename-16.13	skipped: win
+fileName.test	filename-16.14	skipped: win
+fileName.test	filename-16.15	skipped: win
+fileName.test	filename-16.16	skipped: win
+fileName.test	filename-16.17	skipped: win
+fileName.test	filename-16.18.1	skipped: win
+fileName.test	filename-16.18.2	skipped: win
+fileName.test	filename-17.2	skipped: win
+fileName.test	filename-17.3	skipped: win
+fileName.test	fileName-18.1	skipped: win
+fileName.test	fileName-20.11	skipped: knownBug
+fileSystem.test	filesystem-1.13	skipped: win
+fileSystem.test	filesystem-1.14	skipped: win
+fileSystem.test	filesystem-1.15	skipped: win
+fileSystem.test	filesystem-1.16	skipped: win
+fileSystem.test	filesystem-1.17	skipped: win
+fileSystem.test	filesystem-1.17.1	skipped: win
+fileSystem.test	filesystem-1.18	skipped: win
+fileSystem.test	filesystem-1.19	skipped: win
+fileSystem.test	filesystem-1.20	skipped: win
+fileSystem.test	filesystem-1.21	skipped: win
+fileSystem.test	filesystem-1.22	skipped: win
+fileSystem.test	filesystem-1.23	skipped: win
+fileSystem.test	filesystem-1.24	skipped: win
+fileSystem.test	filesystem-1.25	skipped: win
+fileSystem.test	filesystem-1.25.1	skipped: win
+fileSystem.test	filesystem-1.38	skipped: win
+fileSystem.test	filesystem-1.39	skipped: win
+fileSystem.test	filesystem-1.41	skipped: win
+fileSystem.test	filesystem-5.1	skipped: tildeexpansion
+fileSystem.test	filesystem-7.1.1	skipped: win
+fileSystem.test	filesystem-7.1.2	skipped: win
+fileSystem.test	filesystem-9.6	skipped: win
+for.test	for-7.1	skipped: memory
+for.test	for-7.2	skipped: memory
+for.test	for-7.3	skipped: memory
+for.test	for-7.4	skipped: memory
+for.test	for-7.5	skipped: memory
+for.test	for-7.6	skipped: memory
+for.test	for-7.7	skipped: memory
+for.test	for-7.8	skipped: memory
+for.test	for-7.9	skipped: memory
+for.test	for-7.10	skipped: memory
+for.test	for-7.11	skipped: memory
+for.test	for-7.12	skipped: memory
+for.test	for-7.13	skipped: memory
+for.test	for-7.14	skipped: memory
+for.test	for-7.15	skipped: memory
+for.test	for-7.16	skipped: memory
+for.test	for-7.17	skipped: memory
+for.test	for-7.18	skipped: memory
+for.test	for-7.19	skipped: memory
+for.test	for-7.20	skipped: memory
+for.test	for-7.21	skipped: memory
+for.test	for-7.22	skipped: memory
+for.test	for-7.23	skipped: memory
+for.test	for-7.24	skipped: memory
+http.test	http-3.12.0	skipped: nonPortable
+http.test	http-4.6.1.0	skipped: knownBug
+http.test	http-7.4.0	skipped: knownProfileBug
+http.test	http-3.12.1	skipped: nonPortable
+http.test	http-4.6.1.1	skipped: knownBug
+http.test	http-7.4.1	skipped: knownProfileBug
+httpProxy.test	httpProxy-1.1.0	skipped: needsSquidNoAuth
+httpProxy.test	httpProxy-1.2.0	skipped: needsSquidNoAuth
+httpProxy.test	httpProxy-1.3.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-1.4.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-2.2.0	skipped: needsTls
+httpProxy.test	httpProxy-2.3.0	skipped: needsSquidNoAuth
+httpProxy.test	httpProxy-2.4.0	skipped: needsSquidNoAuth
+httpProxy.test	httpProxy-2.5.0	skipped: needsSquidNoAuth
+httpProxy.test	httpProxy-2.6.0	skipped: needsSquidNoAuth
+httpProxy.test	httpProxy-3.2.0	skipped: needsTls
+httpProxy.test	httpProxy-3.3.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.4.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.5.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.6.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.7.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.7x.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.8.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.8x.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.9.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.9p.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.9x.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.10.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.10p.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.10x.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.2.0	skipped: needsTls
+httpProxy.test	httpProxy-4.3.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.4.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.5.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.6.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.7.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.8.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.9.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.9p.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.10.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.10p.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.2.0	skipped: needsTls
+httpProxy.test	httpProxy-5.3.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.4.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.5.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.6.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.7.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.7p.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.8.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.8p.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.9.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.10.0	skipped: needsSquidAuth
+httpProxy.test	httpProxy-1.1.1	skipped: needsSquidNoAuth
+httpProxy.test	httpProxy-1.2.1	skipped: needsSquidNoAuth
+httpProxy.test	httpProxy-1.3.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-1.4.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-2.2.1	skipped: needsTls
+httpProxy.test	httpProxy-2.3.1	skipped: needsSquidNoAuth
+httpProxy.test	httpProxy-2.4.1	skipped: needsSquidNoAuth
+httpProxy.test	httpProxy-2.5.1	skipped: needsSquidNoAuth
+httpProxy.test	httpProxy-2.6.1	skipped: needsSquidNoAuth
+httpProxy.test	httpProxy-3.2.1	skipped: needsTls
+httpProxy.test	httpProxy-3.3.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.4.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.5.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.6.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.7.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.7x.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.8.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.8x.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.9.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.9p.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.9x.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.10.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.10p.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-3.10x.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.2.1	skipped: needsTls
+httpProxy.test	httpProxy-4.3.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.4.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.5.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.6.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.7.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.8.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.9.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.9p.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.10.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-4.10p.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.2.1	skipped: needsTls
+httpProxy.test	httpProxy-5.3.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.4.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.5.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.6.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.7.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.7p.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.8.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.8p.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.9.1	skipped: needsSquidAuth
+httpProxy.test	httpProxy-5.10.1	skipped: needsSquidAuth
+indexObj.test	indexObj-5.7	skipped: obsolete
+info.test	info-9.11	skipped: knownBug
+info.test	info-9.12	skipped: knownBug
+info.test	info-15.8	skipped: knownBug
+interp.test	interp-26.4	skipped: knownBug
+interp.test	interp-26.6	skipped: knownBug
+interp.test	interp-26.8	skipped: knownBug
+interp.test	interp-27.5	skipped: knownBug
+interp.test	interp-27.6	skipped: knownBug
+interp.test	interp-27.7	skipped: knownBug
+interp.test	interp-27.8	skipped: knownBug
+interp.test	interp-34.11	skipped: knownBug
+io.test	io-1.5	skipped: emptyTest
+io.test	io-1.10	skipped: perf
+io.test	io-1.11	skipped: perf
+io.test	io-1.12	skipped: perf
+io.test	io-2.5	skipped: perf
+io.test	io-2.6	skipped: perf
+io.test	io-2.7	skipped: perf
+io.test	io-6.2	skipped: emptyTest
+io.test	io-9.1	skipped: emptyTest
+io.test	io-10.1	skipped: emptyTest
+io.test	io-15.1	skipped: emptyTest
+io.test	io-16.1	skipped: emptyTest
+io.test	io-20.2	skipped: win
+io.test	io-21.1	skipped: emptyTest
+io.test	io-22.1	skipped: emptyTest
+io.test	io-28.3	skipped: nonPortable
+io.test	io-30.17	skipped: win
+io.test	io-34.21	skipped: extensive
+io.test	io-40.9	skipped: nonPortable
+io.test	io-40.16	skipped: makeFileInHome
+io.test	io-70.1	skipped: thread
+ioCmd.test	iocmd-8.17	skipped: nonPortable
+ioCmd.test	iocmd-8.18	skipped: nonPortable
+ioCmd.test	iocmd-8.19	skipped: nonPortable
+ioCmd.test	iocmd-8.20	skipped: nonPortable
+ioCmd.test	iocmd.tf-22.2	skipped: thread
+ioCmd.test	iocmd.tf-22.3	skipped: thread
+ioCmd.test	iocmd.tf-22.4	skipped: thread
+ioCmd.test	iocmd.tf-22.5	skipped: thread
+ioCmd.test	iocmd.tf-22.6	skipped: thread
+ioCmd.test	iocmd.tf-22.7	skipped: thread
+ioCmd.test	iocmd.tf-22.8	skipped: thread
+ioCmd.test	iocmd.tf-22.9	skipped: thread
+ioCmd.test	iocmd.tf-23.1	skipped: thread
+ioCmd.test	iocmd.tf-23.2	skipped: thread
+ioCmd.test	iocmd.tf-23.3	skipped: thread
+ioCmd.test	iocmd.tf-23.4	skipped: thread
+ioCmd.test	iocmd.tf-23.5	skipped: thread
+ioCmd.test	iocmd.tf-23.6	skipped: thread
+ioCmd.test	iocmd.tf-23.7	skipped: thread
+ioCmd.test	iocmd.tf-23.8	skipped: thread
+ioCmd.test	iocmd.tf-23.9	skipped: thread
+ioCmd.test	iocmd.tf-23.10	skipped: thread
+ioCmd.test	iocmd.tf-24.1	skipped: thread
+ioCmd.test	iocmd.tf-24.2	skipped: thread
+ioCmd.test	iocmd.tf-24.3	skipped: thread
+ioCmd.test	iocmd.tf-24.4	skipped: thread
+ioCmd.test	iocmd.tf-24.5	skipped: thread
+ioCmd.test	iocmd.tf-24.6	skipped: thread
+ioCmd.test	iocmd.tf-24.7	skipped: thread
+ioCmd.test	iocmd.tf-24.8	skipped: thread
+ioCmd.test	iocmd.tf-24.9	skipped: thread
+ioCmd.test	iocmd.tf-24.10	skipped: thread
+ioCmd.test	iocmd.tf-24.11	skipped: thread
+ioCmd.test	iocmd.tf-24.12	skipped: thread
+ioCmd.test	iocmd.tf-24.13	skipped: thread
+ioCmd.test	iocmd.tf-24.14	skipped: thread
+ioCmd.test	iocmd.tf-24.15	skipped: thread
+ioCmd.test	iocmd.tf-24.16	skipped: thread
+ioCmd.test	iocmd.tf-24.17.bug3522560	skipped: thread
+ioCmd.test	iocmd.tf-25.1	skipped: thread
+ioCmd.test	iocmd.tf-25.2	skipped: thread
+ioCmd.test	iocmd.tf-25.3	skipped: thread
+ioCmd.test	iocmd.tf-25.4	skipped: thread
+ioCmd.test	iocmd.tf-25.5	skipped: thread
+ioCmd.test	iocmd.tf-25.6	skipped: thread
+ioCmd.test	iocmd.tf-25.7	skipped: thread
+ioCmd.test	iocmd.tf-25.8	skipped: thread
+ioCmd.test	iocmd.tf-25.9	skipped: thread
+ioCmd.test	iocmd.tf-25.10	skipped: thread
+ioCmd.test	iocmd.tf-26.1	skipped: thread
+ioCmd.test	iocmd.tf-26.2	skipped: thread
+ioCmd.test	iocmd.tf-26.3	skipped: thread
+ioCmd.test	iocmd.tf-26.4	skipped: thread
+ioCmd.test	iocmd.tf-26.5	skipped: thread
+ioCmd.test	iocmd.tf-26.6	skipped: thread
+ioCmd.test	iocmd.tf-26.7	skipped: thread
+ioCmd.test	iocmd.tf-27.1	skipped: thread
+ioCmd.test	iocmd.tf-27.2	skipped: thread
+ioCmd.test	iocmd.tf-27.3	skipped: thread
+ioCmd.test	iocmd.tf-27.4	skipped: thread
+ioCmd.test	iocmd.tf-27.5	skipped: thread
+ioCmd.test	iocmd.tf-27.6	skipped: thread
+ioCmd.test	iocmd.tf-28.1	skipped: thread
+ioCmd.test	iocmd.tf-28.2	skipped: thread
+ioCmd.test	iocmd.tf-28.3	skipped: thread
+ioCmd.test	iocmd.tf-28.4	skipped: thread
+ioCmd.test	iocmd.tf-28.5	skipped: thread
+ioCmd.test	iocmd.tf-28.6	skipped: thread
+ioCmd.test	iocmd.tf-28.7	skipped: thread
+ioCmd.test	iocmd.tf-28.8	skipped: thread
+ioCmd.test	iocmd.tf-28.9	skipped: thread
+ioCmd.test	iocmd.tf-28.10	skipped: thread
+ioCmd.test	iocmd.tf-28.11	skipped: thread
+ioCmd.test	iocmd.tf-28.12	skipped: thread
+ioCmd.test	iocmd.tf-28.13	skipped: thread
+ioCmd.test	iocmd.tf-28.14	skipped: thread
+ioCmd.test	iocmd.tf-28.15	skipped: thread
+ioCmd.test	iocmd.tf-28.16	skipped: thread
+ioCmd.test	iocmd.tf-28.17	skipped: thread
+ioCmd.test	iocmd.tf-28.18	skipped: thread
+ioCmd.test	iocmd.tf-28.19.0	skipped: thread
+ioCmd.test	iocmd.tf-28.19.1	skipped: thread
+ioCmd.test	iocmd.tf-28.19.2	skipped: thread
+ioCmd.test	iocmd.tf-29.1	skipped: thread
+ioCmd.test	iocmd.tf-29.2	skipped: thread
+ioCmd.test	iocmd.tf-29.3	skipped: thread
+ioCmd.test	iocmd.tf-29.4	skipped: thread
+ioCmd.test	iocmd.tf-29.5	skipped: thread
+ioCmd.test	iocmd.tf-29.6	skipped: thread
+ioCmd.test	iocmd.tf-29.7	skipped: thread
+ioCmd.test	iocmd.tf-29.8	skipped: thread
+ioCmd.test	iocmd.tf-29.9	skipped: thread
+ioCmd.test	iocmd.tf-29.10	skipped: thread
+ioCmd.test	iocmd.tf-29.11	skipped: thread
+ioCmd.test	iocmd.tf-30.1	skipped: thread
+ioCmd.test	iocmd.tf-30.2	skipped: thread
+ioCmd.test	iocmd.tf-30.3	skipped: thread
+ioCmd.test	iocmd.tf-30.4	skipped: thread
+ioCmd.test	iocmd.tf-31.8	skipped: thread
+ioCmd.test	iocmd.tf-32.0	skipped: thread
+ioCmd.test	iocmd.tf-32.1	skipped: thread
+ioTrans.test	iortrans.tf-3.2	skipped: thread
+ioTrans.test	iortrans.tf-3.3	skipped: thread
+ioTrans.test	iortrans.tf-3.4	skipped: thread
+ioTrans.test	iortrans.tf-3.5	skipped: thread
+ioTrans.test	iortrans.tf-3.6	skipped: thread
+ioTrans.test	iortrans.tf-3.7	skipped: thread
+ioTrans.test	iortrans.tf-3.8	skipped: thread
+ioTrans.test	iortrans.tf-3.9	skipped: thread
+ioTrans.test	iortrans.tf-4.1	skipped: thread
+ioTrans.test	iortrans.tf-4.2	skipped: thread
+ioTrans.test	iortrans.tf-4.3	skipped: thread
+ioTrans.test	iortrans.tf-4.4	skipped: thread
+ioTrans.test	iortrans.tf-4.5	skipped: thread
+ioTrans.test	iortrans.tf-4.6	skipped: thread
+ioTrans.test	iortrans.tf-4.7	skipped: thread
+ioTrans.test	iortrans.tf-5.1	skipped: thread
+ioTrans.test	iortrans.tf-5.2	skipped: thread
+ioTrans.test	iortrans.tf-5.3	skipped: thread
+ioTrans.test	iortrans.tf-5.4	skipped: thread
+ioTrans.test	iortrans.tf-5.5	skipped: thread
+ioTrans.test	iortrans.tf-5.6	skipped: thread
+ioTrans.test	iortrans.tf-5.7	skipped: thread
+ioTrans.test	iortrans.tf-5.8	skipped: thread
+ioTrans.test	iortrans.tf-5.9	skipped: thread
+ioTrans.test	iortrans.tf-5.10	skipped: thread
+ioTrans.test	iortrans.tf-6.1	skipped: thread
+ioTrans.test	iortrans.tf-6.2	skipped: thread
+ioTrans.test	iortrans.tf-7.1	skipped: thread
+ioTrans.test	iortrans.tf-7.2	skipped: thread
+ioTrans.test	iortrans.tf-7.3	skipped: thread
+ioTrans.test	iortrans.tf-8.1	skipped: thread
+ioTrans.test	iortrans.tf-8.2	skipped: thread
+ioTrans.test	iortrans.tf-11.0	skipped: thread
+ioTrans.test	iortrans.tf-11.1	skipped: thread
+iogt.test	iogt-3.0	skipped: knownBug
+iogt.test	iogt-4.0	skipped: knownBug
+iogt.test	iogt-5.0	skipped: knownBug
+iogt.test	iogt-6.1	skipped: knownBug
+listObj.test	listobj-1.1	skipped: emptyTest
+lpop.test	lpop-99.1	skipped: perf
+lpop.test	lpop-99.2	skipped: perf
+lpop.test	lpop-99.3	skipped: perf
+lpop.test	lpop-99.4	skipped: perf
+lrepeat.test	lrepeat-1.8	skipped: knownBug
+lseq.test	lseq-2.19	skipped: TIP746
+lseq.test	lseq-2.20	skipped: TIP746
+lseq.test	lseq-3.0	skipped: TIP746
+lseq.test	lseq-4.4.32	skipped: has32BitLengths
+lseq.test	lseq-4.12.32	skipped: has32BitLengths
+lseq.test	lseq-bug-54329e39c7	skipped: nonPortable
+lseq.test	lseq-bug-54329e39c7-bis	skipped: memory
+lseq.test	lseq-comp-1.1	skipped: memory
+lseq.test	lseq-comp-1.2	skipped: memory
+lseq.test	lseq-comp-1.3	skipped: memory
+lseq.test	lseq-comp-1.4	skipped: memory
+lseq.test	lseq-comp-1.5	skipped: memory
+lseq.test	lseq-comp-2.1	skipped: memory
+lseq.test	lseq-comp-2.2	skipped: memory
+lseq.test	lseq-comp-2.3	skipped: memory
+namespace.test	namespace-54.1	skipped: memory
+namespace.test	namespace-56.4	skipped: knownBug
+oo.test	oo-0.3	skipped: memory
+oo.test	oo-0.4	skipped: memory
+oo.test	oo-0.5.1	skipped: memory
+oo.test	oo-0.5.2	skipped: memory
+oo.test	oo-0.8	skipped: memory
+oo.test	oo-1.18.1	skipped: memory
+oo.test	oo-1.18.2	skipped: memory
+oo.test	oo-1.23	skipped: knownBug
+oo.test	oo-1.24	skipped: knownBug
+oo.test	oo-11.6.1	skipped: memory
+oo.test	oo-11.6.2	skipped: memory
+oo.test	oo-11.6.3	skipped: memory
+oo.test	oo-20.16	skipped: memory
+oo.test	oo-27.12	skipped: memory
+oo.test	oo-31.1	skipped: memory
+oo.test	oo-31.2	skipped: memory
+ooNext2.test	oo-call-1.18	skipped: memory
+ooNext2.test	oo-call-1.19	skipped: memory
+ooNext2.test	oo-call-2.13	skipped: memory
+ooNext2.test	oo-call-2.14	skipped: memory
+ooNext2.test	oo-call-3.2	skipped: memory
+package.test	package-bug-4f06d7ca08	skipped: win
+parse.test	parse-13.6	skipped: memory
+parse.test	parse-19.3	skipped: emptyTest
+parse.test	parse-19.4	skipped: emptyTest
+parseExpr.test	parseExpr-16.11a	skipped: testexprparser && !ieeeFloatingPoint
+platform.test	platform-3.1	skipped: testCPUID
+proc.test	proc-4.8	skipped: memory
+process.test	process-7.3	skipped: win
+reg.test	reg-9.7 ARE.compile	skipped: localeRegexp
+reg.test	reg-9.7 ARE.execute	skipped: localeRegexp
+reg.test	reg-9.7 BRE.compile	skipped: localeRegexp
+reg.test	reg-9.7 BRE.execute	skipped: localeRegexp
+reg.test	reg-9.8 ARE.compile	skipped: localeRegexp
+reg.test	reg-9.8 ARE.execute	skipped: localeRegexp
+reg.test	reg-9.8 BRE.compile	skipped: localeRegexp
+reg.test	reg-9.8 BRE.execute	skipped: localeRegexp
+reg.test	reg-9.9 ARE.compile	skipped: localeRegexp
+reg.test	reg-9.9 ARE.execute	skipped: localeRegexp
+reg.test	reg-9.9 BRE.compile	skipped: localeRegexp
+reg.test	reg-9.9 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.1 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.1 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.1 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.1 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.2 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.2 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.2 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.2 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.3 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.3 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.3 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.3 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.4 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.4 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.4 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.4 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.5 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.5 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.5 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.5 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.6 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.6 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.6 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.6 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.7 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.7 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.7 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.7 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.8 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.8 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.8 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.8 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.9 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.9 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.9 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.9 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.10 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.10 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.10 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.10 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.11 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.11 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.11 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.11 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.12 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.12 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.12 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.12 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.13 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.13 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.13 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.13 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.14 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.14 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.14 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.14 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.15 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.15 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.15 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.15 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.16 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.16 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.16 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.16 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.17 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.17 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.17 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.17 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.18 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.18 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.18 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.18 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.19 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.19 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.19 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.19 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.20 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.20 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.20 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.20 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.21 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.21 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.21 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.21 BRE.execute	skipped: localeRegexp
+reg.test	reg-22.22 ARE.compile	skipped: localeRegexp
+reg.test	reg-22.22 ARE.execute	skipped: localeRegexp
+reg.test	reg-22.22 BRE.compile	skipped: localeRegexp
+reg.test	reg-22.22 BRE.execute	skipped: localeRegexp
+reg.test	reg-29.9.compile	skipped: knownBug
+reg.test	reg-29.9.execute	skipped: knownBug
+reg.test	reg-32.4	skipped: knownBug
+reg.test	reg-32.4.1	skipped: knownBug
+reg.test	reg-32.5	skipped: knownBug
+reg.test	reg-32.6	skipped: knownBug
+reg.test	reg-32.7	skipped: knownBug
+reg.test	reg-32.8	skipped: knownBug
+reg.test	reg-32.9	skipped: knownBug
+reg.test	reg-33.14	skipped: nonPortable
+regexp.test	regexp-23.5	skipped: knownBug
+regexp.test	regexp-23.7	skipped: knownBug
+regexp.test	regexp-23.9	skipped: knownBug
+regexp.test	regexp-27.9	skipped: memory
+result.test	result-1.1	skipped: testsaveresult
+result.test	result-1.2	skipped: testsaveresult
+result.test	result-1.3	skipped: testsaveresult
+result.test	result-1.4	skipped: testsaveresult
+result.test	result-1.5	skipped: testsaveresult
+result.test	result-1.6	skipped: testsaveresult
+result.test	result-1.7	skipped: testsaveresult
+result.test	result-1.8	skipped: testsaveresult
+result.test	result-2.1	skipped: testsaveresult
+result.test	result-3.1	skipped: testsaveresult
+result.test	result-3.2	skipped: testsaveresult
+safe.test	safe-2.1	skipped: emptyTest
+safe.test	safe-8.8	skipped: emptyTest
+scan.test	scan-5.11	skipped: nonPortable
+string.test	stringComp-14.22.0	skipped: memory
+string.test	string-26.11.0	skipped: memory
+string.test	string-26.12.0	skipped: memory
+string.test	string-26.13.0	skipped: memory
+string.test	stringComp-14.22.1	skipped: memory
+string.test	string-26.11.1	skipped: memory
+string.test	string-26.12.1	skipped: memory
+string.test	string-26.13.1	skipped: memory
+tailcall.test	tailcall-0.6	skipped: knownBug
+tailcall.test	tailcall-15.1	skipped: memory
+tailcall.test	tailcall-15.2	skipped: memory
+tailcall.test	tailcall-15.3	skipped: memory
+tcltest.test	tcltest-5.5	skipped: !singleTestInterp notWsl
+tcltest.test	tcltest-13.1	skipped: notValgrind
+tcltest.test	tcltest-25.1.0	skipped: knownBug
+trace.test	trace-13.2	skipped: memory
+trace.test	trace-13.3	skipped: memory
+trace.test	trace-13.4	skipped: memory
+trace.test	trace-30.1	skipped: emptyTest
+unicodeProperties.test	string-is-lower-ucd	skipped: ucdproperties
+unicodeProperties.test	string-is-upper-ucd	skipped: ucdproperties
+unicodeProperties.test	unicode-is-lower-ucd	skipped: ucdproperties
+unicodeProperties.test	unicode-is-lower-outofrange	skipped: ucdproperties
+unicodeProperties.test	unicode-is-upper-ucd	skipped: ucdproperties
+unicodeProperties.test	unicode-is-upper-outofrange	skipped: haveUnicodeIsCmds
+unicodeProperties.test	string-vs-unicode-is-alpha	skipped: haveUnicodeIsCmds
+unicodeProperties.test	string-vs-unicode-is-alnum	skipped: haveUnicodeIsCmds
+unicodeProperties.test	string-vs-unicode-is-control	skipped: haveUnicodeIsCmds
+unicodeProperties.test	string-vs-unicode-is-digit	skipped: haveUnicodeIsCmds
+unicodeProperties.test	string-vs-unicode-is-graph	skipped: haveUnicodeIsCmds
+unicodeProperties.test	string-vs-unicode-is-lower	skipped: haveUnicodeIsCmds
+unicodeProperties.test	string-vs-unicode-is-print	skipped: haveUnicodeIsCmds
+unicodeProperties.test	string-vs-unicode-is-space	skipped: haveUnicodeIsCmds
+unicodeProperties.test	string-vs-unicode-is-upper	skipped: haveUnicodeIsCmds
+unicodeProperties.test	string-vs-unicode-is-wordchar	skipped: haveUnicodeIsCmds
+unicodeProperties.test	string-vs-unicode-tolower	skipped: haveUnicodeToCmds
+unicodeProperties.test	string-vs-unicode-toupper	skipped: haveUnicodeToCmds
+unicodeProperties.test	string-vs-unicode-totitle	skipped: haveUnicodeToCmds
+unixFCmd.test	unixFCmd-1.4	skipped: emptyTest
+unixFCmd.test	unixFCmd-1.6	skipped: emptyTest
+unixFCmd.test	unixFCmd-1.8	skipped: nonPortable
+unixFCmd.test	unixFCmd-1.9	skipped: nonPortable
+unixFCmd.test	unixFCmd-2.2.1	skipped: dontCopyLinks
+unixFCmd.test	unixFCmd-3.1	skipped: emptyTest
+unixFCmd.test	unixFCmd-4.1	skipped: emptyTest
+unixFCmd.test	unixFCmd-5.1	skipped: emptyTest
+unixFCmd.test	unixFCmd-6.1	skipped: emptyTest
+unixFCmd.test	unixFCmd-7.1	skipped: emptyTest
+unixFCmd.test	unixFCmd-8.1	skipped: emptyTest
+unixFCmd.test	unixFCmd-9.1	skipped: emptyTest
+unixFCmd.test	unixFCmd-10.1	skipped: emptyTest
+unixFCmd.test	unixFCmd-11.1	skipped: emptyTest
+unixFCmd.test	unixFCmd-18.1	skipped: nonPortable
+unixFCmd.test	unixFCmd-19.1	skipped: readonlyAttr
+unixFCmd.test	unixFCmd-19.2	skipped: readonlyAttr
+unixFCmd.test	unixFCmd-20.1	skipped: readonlyAttr
+unixFCmd.test	unixFCmd-20.2	skipped: readonlyAttr
+unixInit.test	unixInit-3.2	skipped: enableUnixInit32
+unixInit.test	unixInit-5.1	skipped: emptyTest
+unixInit.test	unixInit-6.1	skipped: emptyTest
+utfext.test	Tcl_ExternalToUtfEx-ascii-basic-414243-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-ascii-basic-414243-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-ascii-basic-414243-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-ascii-basic-414243-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-ascii-basic-414243-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-ascii-basic-414243-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-ascii-basic-414243-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-ascii-basic-414243-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-ascii-basic-414243-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-ascii-basic-414243-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-ascii-basic-414243-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-ascii-basic-414243-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-ascii-basic-414243-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-ascii-basic-414243-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-asciionly-414243-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-8-asciionly-414243-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-asciionly-414243-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-8-asciionly-414243-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-asciionly-414243-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-asciionly-414243-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-8-asciionly-414243-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-asciionly-414243-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-8-asciionly-414243-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-asciionly-414243-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-8-asciionly-414243-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-asciionly-414243-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-asciionly-414243-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-8-asciionly-414243-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-ascii+bmp-41c3a942-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-8-ascii+bmp-41c3a942-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-ascii+bmp-41c3a942-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-8-ascii+bmp-41c3a942-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-ascii+bmp-41c3a942-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-ascii+bmp-41c3a942-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-8-ascii+bmp-41c3a942-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-ascii+bmp-41c3a942-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-ascii+bmp-41c3a942-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-8-ascii+bmp-41c3a942-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-ascii+bmp-41c3a942-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-8-ascii+bmp-41c3a942-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-ascii+bmp-41c3a942-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-8-ascii+bmp-41c3a942-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-ascii+bmp-41c3a942-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-ascii+bmp-41c3a942-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-8-ascii+bmp-41c3a942-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-ascii+bmp-41c3a942-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-8-ascii+bmp-41c3a942-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-8-ascii+bmp-41c3a942-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-bmp-41c3a942-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-bmp-41c3a942-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-bmp-41c3a942-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-bmp-41c3a942-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-bmp-41c3a942-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-bmp-41c3a942-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-bmp-41c3a942-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-bmp-41c3a942-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-bmp-41c3a942-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-bmp-41c3a942-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-bmp-41c3a942-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-bmp-41c3a942-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-bmp-41c3a942-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-bmp-41c3a942-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-bmp-41c3a942-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-bmp-41c3a942-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-bmp-41c3a942-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-bmp-41c3a942-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-bmp-41c3a942-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-bmp-41c3a942-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-nonbmp-frag-surr-low-41eda0bdedb88042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-nonbmp-frag-surr-low-41f09f988042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-nonbmp-frag-surr-low-41eda0bdedb88042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-nonbmp-frag-surr-low-41f09f988042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-nonbmp-frag-surr-low-41eda0bdedb88042-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-nonbmp-frag-surr-low-41eda0bdedb88042-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-nonbmp-frag-surr-low-41f09f988042-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-nonbmp-frag-surr-low-41eda0bdedb88042-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-nonbmp-frag-surr-low-41eda0bdedb88042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-nonbmp-frag-surr-low-41f09f988042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-nonbmp-frag-surr-low-41eda0bdedb88042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-nonbmp-frag-surr-low-41f09f988042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-nonbmp-frag-surr-low-41eda0bdedb88042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-nonbmp-frag-surr-low-41f09f988042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-nonbmp-frag-surr-low-41eda0bdedb88042-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-nonbmp-frag-surr-low-41eda0bdedb88042-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-nonbmp-frag-surr-low-41f09f988042-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-nonbmp-frag-surr-low-41eda0bdedb88042-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-cesu-8-nonbmp-frag-surr-low-41eda0bdedb88042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-cesu-8-nonbmp-frag-surr-low-41f09f988042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-bmp-4100e9004200-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-bmp-41c3a942-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-bmp-4100e9004200-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-bmp-41c3a942-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-bmp-4100e9004200-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-bmp-4100e9004200-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-bmp-41c3a942-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-bmp-4100e9004200-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-bmp-4100e9004200-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-bmp-41c3a942-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-bmp-4100e9004200-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-bmp-41c3a942-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-bmp-4100e9004200-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-bmp-41c3a942-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-bmp-4100e9004200-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-bmp-4100e9004200-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-bmp-41c3a942-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-bmp-4100e9004200-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-bmp-4100e9004200-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-bmp-41c3a942-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-nonbmp-41003dd800de4200-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-nonbmp-41f09f988042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-nonbmp-41003dd800de4200-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-nonbmp-41f09f988042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-nonbmp-41003dd800de4200-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-nonbmp-41003dd800de4200-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-nonbmp-41f09f988042-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-nonbmp-41003dd800de4200-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-nonbmp-41003dd800de4200-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-nonbmp-41f09f988042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-nonbmp-41003dd800de4200-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-nonbmp-41f09f988042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-nonbmp-41003dd800de4200-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-nonbmp-41f09f988042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-nonbmp-41003dd800de4200-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-nonbmp-41003dd800de4200-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-nonbmp-41f09f988042-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-nonbmp-41003dd800de4200-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16le-nonbmp-41003dd800de4200-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16le-nonbmp-41f09f988042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-bmp-004100e90042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-bmp-41c3a942-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-bmp-004100e90042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-bmp-41c3a942-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-bmp-004100e90042-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-bmp-004100e90042-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-bmp-41c3a942-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-bmp-004100e90042-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-bmp-004100e90042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-bmp-41c3a942-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-bmp-004100e90042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-bmp-41c3a942-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-bmp-004100e90042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-bmp-41c3a942-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-bmp-004100e90042-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-bmp-004100e90042-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-bmp-41c3a942-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-bmp-004100e90042-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-bmp-004100e90042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-bmp-41c3a942-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-nonbmp-0041d83dde000042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-nonbmp-41f09f988042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-nonbmp-0041d83dde000042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-nonbmp-41f09f988042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-nonbmp-0041d83dde000042-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-nonbmp-0041d83dde000042-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-nonbmp-41f09f988042-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-nonbmp-0041d83dde000042-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-nonbmp-0041d83dde000042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-nonbmp-41f09f988042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-nonbmp-0041d83dde000042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-nonbmp-41f09f988042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-nonbmp-0041d83dde000042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-nonbmp-41f09f988042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-nonbmp-0041d83dde000042-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-nonbmp-0041d83dde000042-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-nonbmp-41f09f988042-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-nonbmp-0041d83dde000042-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-16be-nonbmp-0041d83dde000042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-16be-nonbmp-41f09f988042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-bmp-41000000e900000042000000-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-bmp-41c3a942-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-bmp-41000000e900000042000000-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-bmp-41c3a942-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-bmp-41000000e900000042000000-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-bmp-41000000e900000042000000-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-bmp-41c3a942-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-bmp-41000000e900000042000000-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-bmp-41000000e900000042000000-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-bmp-41c3a942-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-bmp-41000000e900000042000000-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-bmp-41c3a942-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-bmp-41000000e900000042000000-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-bmp-41c3a942-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-bmp-41000000e900000042000000-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-bmp-41000000e900000042000000-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-bmp-41c3a942-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-bmp-41000000e900000042000000-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-bmp-41000000e900000042000000-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-bmp-41c3a942-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-nonbmp-4100000000f6010042000000-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-nonbmp-41f09f988042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-nonbmp-4100000000f6010042000000-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-nonbmp-41f09f988042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-nonbmp-4100000000f6010042000000-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-nonbmp-4100000000f6010042000000-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-nonbmp-41f09f988042-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-nonbmp-4100000000f6010042000000-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-nonbmp-4100000000f6010042000000-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-nonbmp-41f09f988042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-nonbmp-4100000000f6010042000000-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-nonbmp-41f09f988042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-nonbmp-4100000000f6010042000000-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-nonbmp-41f09f988042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-nonbmp-4100000000f6010042000000-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-nonbmp-4100000000f6010042000000-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-nonbmp-41f09f988042-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-nonbmp-4100000000f6010042000000-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32le-nonbmp-4100000000f6010042000000-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32le-nonbmp-41f09f988042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-bmp-00000041000000e900000042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-bmp-41c3a942-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-bmp-00000041000000e900000042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-bmp-41c3a942-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-bmp-00000041000000e900000042-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-bmp-00000041000000e900000042-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-bmp-41c3a942-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-bmp-00000041000000e900000042-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-bmp-00000041000000e900000042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-bmp-41c3a942-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-bmp-00000041000000e900000042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-bmp-41c3a942-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-bmp-00000041000000e900000042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-bmp-41c3a942-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-bmp-00000041000000e900000042-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-bmp-00000041000000e900000042-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-bmp-41c3a942-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-bmp-00000041000000e900000042-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-bmp-00000041000000e900000042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-bmp-41c3a942-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-nonbmp-000000410001f60000000042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-nonbmp-41f09f988042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-nonbmp-000000410001f60000000042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-nonbmp-41f09f988042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-nonbmp-000000410001f60000000042-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-nonbmp-000000410001f60000000042-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-nonbmp-41f09f988042-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-nonbmp-000000410001f60000000042-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-nonbmp-000000410001f60000000042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-nonbmp-41f09f988042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-nonbmp-000000410001f60000000042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-nonbmp-41f09f988042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-nonbmp-000000410001f60000000042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-nonbmp-41f09f988042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-nonbmp-000000410001f60000000042-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-nonbmp-000000410001f60000000042-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-nonbmp-41f09f988042-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-nonbmp-000000410001f60000000042-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-utf-32be-nonbmp-000000410001f60000000042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-utf-32be-nonbmp-41f09f988042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-basic-41e942-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-basic-41c3a942-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-basic-41e942-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-basic-41c3a942-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-basic-41c3a942-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-basic-41e942-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-basic-41e942-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-basic-41c3a942-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-basic-41e942-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-basic-41c3a942-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-basic-41e942-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-basic-41c3a942-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-basic-41c3a942-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-basic-41e942-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-basic-41e942-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-basic-41c3a942-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-null-410042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-null-41c08042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-null-410042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-null-41c08042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-null-41c08042-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-null-410042-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-null-410042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-null-41c08042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-null-410042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-null-41c08042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-null-410042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-null-41c08042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-null-41c08042-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-null-410042-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-1-null-410042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-1-null-41c08042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-basic-41d542-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-basic-41c4a042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-basic-41d542-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-basic-41c4a042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-basic-41c4a042-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-basic-41d542-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-basic-41d542-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-basic-41c4a042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-basic-41d542-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-basic-41c4a042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-basic-41d542-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-basic-41c4a042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-basic-41c4a042-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-basic-41d542-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-basic-41d542-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-basic-41c4a042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-null-410042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-null-41c08042-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-null-410042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-null-41c08042-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-null-41c08042-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-null-410042-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-null-410042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-null-41c08042-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-null-410042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-null-41c08042-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-null-410042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-null-41c08042-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-null-41c08042-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-null-410042-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso8859-3-null-410042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso8859-3-null-41c08042-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-shiftjis-basic-418cc142-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-shiftjis-basic-41e4b98e42-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-shiftjis-basic-418cc142-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-shiftjis-basic-41e4b98e42-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-shiftjis-basic-418cc142-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-shiftjis-basic-418cc142-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-shiftjis-basic-41e4b98e42-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-shiftjis-basic-418cc142-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-shiftjis-basic-418cc142-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-shiftjis-basic-41e4b98e42-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-shiftjis-basic-418cc142-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-shiftjis-basic-41e4b98e42-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-shiftjis-basic-418cc142-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-shiftjis-basic-41e4b98e42-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-shiftjis-basic-418cc142-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-shiftjis-basic-418cc142-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-shiftjis-basic-41e4b98e42-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-shiftjis-basic-418cc142-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-shiftjis-basic-418cc142-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-shiftjis-basic-41e4b98e42-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-jis0208-basic-38433863-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-jis0208-basic-e4b98ee590be-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-jis0208-basic-38433863-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-jis0208-basic-e4b98ee590be-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-jis0208-basic-38433863-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-jis0208-basic-38433863-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-jis0208-basic-e4b98ee590be-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-jis0208-basic-38433863-charlimit-1-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-jis0208-basic-38433863-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-jis0208-basic-e4b98ee590be-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-jis0208-basic-38433863-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-jis0208-basic-e4b98ee590be-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-jis0208-basic-38433863-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-jis0208-basic-e4b98ee590be-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-jis0208-basic-38433863-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-jis0208-basic-38433863-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-jis0208-basic-e4b98ee590be-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-jis0208-basic-38433863-charlimit-1-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-jis0208-basic-38433863-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-jis0208-basic-e4b98ee590be-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-leadescape-581b244238431b28425a-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-leadescape-58e4b98e5a-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-leadescape-581b244238431b28425a-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-leadescape-58e4b98e5a-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-leadescape-581b244238431b28425a-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-leadescape-581b244238431b28425a-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-leadescape-58e4b98e5a-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-leadescape-581b244238431b28425a-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-leadescape-581b244238431b28425a-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-leadescape-58e4b98e5a-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-leadescape-581b244238431b28425a-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-leadescape-58e4b98e5a-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-leadescape-581b244238431b28425a-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-leadescape-58e4b98e5a-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-leadescape-581b244238431b28425a-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-leadescape-581b244238431b28425a-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-leadescape-58e4b98e5a-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-leadescape-581b244238431b28425a-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-leadescape-581b244238431b28425a-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-leadescape-58e4b98e5a-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-char-581b244238431b28425a-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-char-58e4b98e5a-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-char-581b244238431b28425a-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-char-58e4b98e5a-start-end-noterminate-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-char-581b244238431b28425a-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-char-581b244238431b28425a-fragment--prefixlen 0x7ffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-char-58e4b98e5a-fragment-prefixlen-0x7ffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-char-581b244238431b28425a-charlimit-2-prefix-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-char-581b244238431b28425a-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-char-58e4b98e5a-spacelimit-start-end-prefixlen-0x7ffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-char-581b244238431b28425a-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-char-58e4b98e5a-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-char-581b244238431b28425a-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-char-58e4b98e5a-start-end-noterminate-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-char-581b244238431b28425a-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-char-581b244238431b28425a-fragment--prefixlen 0xfffffffe -constraints bigdata-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-char-58e4b98e5a-fragment-prefixlen-0xfffffffe-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-char-581b244238431b28425a-charlimit-2-prefix-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtfEx-iso2022-jp-frag-in-char-581b244238431b28425a-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_UtfToExternalEx-iso2022-jp-frag-in-char-58e4b98e5a-spacelimit-start-end-prefixlen-0xfffffffe	skipped: bigdata
+utfext.test	Tcl_ExternalToUtf-srcread-overflow-0	skipped: bigdata
+utfext.test	Tcl_ExternalToUtf-srcread-overflow-1	skipped: bigdata
+utfext.test	Tcl_UtfToExternal-dstwrote-overflow-0	skipped: bigdata
+utfext.test	Tcl_UtfToExternal-dstwrote-overflow-1	skipped: bigdata
+util.test	util-13.87	skipped: knownBadTest
+var.test	var-8.3	skipped: memory
+var.test	var-22.0	skipped: memory
+var.test	var-22.1	skipped: memory
+var.test	var-22.2	skipped: memory
+zipfs.test	zipfs-0.2	skipped: zipfslib
+zipfs.test	zipfs-0.3	skipped: zipfslib
+zipfs.test	zipfs-0.4	skipped: zipfslib
+zipfs.test	zipfs-0.5	skipped: zipfslib
+zipfs.test	zipfs-0.6	skipped: zipfslib
+zipfs.test	zipfs-0.7	skipped: zipfslib
+zipfs.test	zipfs-0.8	skipped: zipfslib
+zipfs.test	zipfs-0.9	skipped: zipfslib
+zipfs.test	zipfs-0.10	skipped: zipfslib
+zipfs.test	zipfs-0.11	skipped: zipfslib
+zipfs.test	zipfs-0.12	skipped: zipfslib
+zipfs.test	zipfs-mount-on-drive	skipped: win
+zipfs.test	zipfs-mountdata-on-drive	skipped: win
+zipfs.test	zipfs-mount-basic-on-bslash	skipped: win
+zipfs.test	zipfs-mountdata-basic-on-bslash	skipped: win
+zipfs.test	zipfs-mount-basic-on-absolute-bslash	skipped: win
+zipfs.test	zipfs-mountdata-basic-on-absolute-bslash	skipped: win
+zipfs.test	zipfs-unmount-nested-2	skipped: bug_4ae42446ab
+zipfs.test	zipfs-info-tcllib-1	skipped: zipfslib
+zipfs.test	zipfs-info-tcllib-2	skipped: zipfslib
+zipfs.test	zipfs-canonical-driveletter	skipped: win
+zipfs.test	zipfs-canonical-drivepath	skipped: win
+zipfs.test	zipfs-canonical-drivepath-1	skipped: win
+zipfs.test	zipfs-canonical-backslashes	skipped: win
+zipfs.test	zipfs-canonical-backslashes-1	skipped: win
+zipfs.test	zipfs-crc-false-positives	skipped: zipfslib
+zipfs.test	zipfs-glob-root-1	skipped: zipfslib
+zipfs.test	zipfs-glob-root-dir-1	skipped: zipfslib
+zipfs.test	zipfs-glob-root-dir-tails-1	skipped: zipfslib
+zipfs.test	zipfs-glob-root-type-d-1	skipped: zipfslib
+zipfs.test	zipfs-glob-mezzo-root-1	skipped: zipfslib
+zipfs.test	bug-33b2486199	skipped: thread
+zipfs.test	bug-4676f5c78-0	skipped: zipfslib
+zipfs.test	bug-4676f5c78-2	skipped: zipfslib
+zlib.test	zlib-14.1	skipped: knownBug
+zlib.test	zlib-16.1	skipped: nonPortable

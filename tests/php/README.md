@@ -13,13 +13,14 @@ The `php` executable with the extensions Core, date, hash, json, pcre, random, R
 standard: the Zend engine (compiler, VM, GC, object model), the string, array, file and math functions,
 dates, regular expressions (bundled PCRE2), hashing, and the SPL data structures.
 
-`test_case/` has about 321,500 lines of C code (509,600 with headers; blank lines and comments not
-counted, `tokei`): 281 compiled sources plus the files they include. The program has one dimension, the
+`test_case/` has about 269,000 lines of C code (453,100 with headers; blank lines and comments not
+counted, `cloc`): 281 compiled sources plus the files they include. The program has one dimension, the
 executable `php` (no library artifact).
 
 ## Source Files
 
-Every file under `test_case/` is **verbatim** PHP 8.4.27. The files that are not upstream:
+Every file under `test_case/` is **verbatim** PHP 8.4.27, except the three PCRE2 JIT files (see
+Adaptations). The files that are not upstream:
 
 - `CMakeLists.txt`: builds `php` from 21 object groups (Zend, main, sapi/cli, one group per extension and
   bundled library such as PCRE2, timelib, hash). Per-group include directories, definitions and options
@@ -32,14 +33,21 @@ Every file under `test_case/` is **verbatim** PHP 8.4.27. The files that are not
   `main/internal_functions_cli.c`.
 
 Configure line of the stock build used as the reference:
-`--disable-all --disable-cgi --disable-phpdbg --without-pear`. The CMake build matches the stock
-build: the same functions, classes, constants, ini defaults and exported symbols.
+`--disable-all --disable-cgi --disable-phpdbg --without-pear --without-pcre-jit`. The CMake build
+matches the stock build: the same functions, classes, constants, ini defaults and exported symbols.
+
+## Adaptations
+
+| Change | Why |
+|---|---|
+| PCRE JIT off (`--without-pcre-jit`) | The JIT writes machine code for the CPU at run time; without it PCRE2 interprets every pattern, with the same results. `ext/pcre/pcre2lib/sljit/`, the JIT-only headers `pcre2_jit_simd_inc.h` and `pcre2_jit_neon_inc.h`, and the `Zend/asm/` files for CPUs and formats other than x86_64 and aarch64 ELF are deleted: the build does not use them. Tests that need the JIT skip and are not in the list. |
+| PCRE2 JIT sources reduced to the stubs that the non-JIT build compiles | `pcre2_jit_compile.c`, `pcre2_jit_match.c` and `pcre2_jit_misc.c` keep only the upstream text outside `SUPPORT_JIT` (license header, the API functions that return an error, the includes): the preprocessed source is the same as that of the upstream files with JIT off. `pcre2_printint.c`, which only a disabled debug block includes, is deleted. |
 
 ## Tests: `gtest_suite/`
 
-One gtest case per upstream `.phpt` file: `Upstream/Phpt_Test.Run/<path with _>`, **11,053 tests**.
+One gtest case per upstream `.phpt` file: `Upstream/Phpt_Test.Run/<path with _>`, **11,074 tests**.
 `upstream/` has the `.phpt` files and their support files byte for byte as upstream, with the same
-relative layout (51 MB).
+relative layout (15 MB, apparent size).
 
 `tests.cc` is a C++ implementation of the `run-tests.php` semantics, independent of the `php` under test:
 sections `FILE`, `EXPECT`, `EXPECTF` (all wildcards `%s %S %a %A %w %i %d %x %f %c %e %0`, `%r..%r`),
@@ -51,19 +59,32 @@ A scratch copy of the test directories that a process needs is made in `HARVEST_
 tests, which write files next to themselves, never touch `upstream/`. A test whose `SKIPIF` says skip
 counts as a failure (the suite lists only tests that run on this build).
 
-`manifest.json`: 216 `suite` invocations, each a name-prefix group of at most 296 tests (one process
-per group, since 11,053 processes would each copy a test tree). Budgets are the measured seconds of the
-group (sum of its tests); with `default_factor` 3 and `min_seconds` 10, every group gets at least 10 s.
+The suite must run as a user that is not root: as root, 30 listed tests that check file
+permissions skip (root can read and write every file), which counts as a failure.
 
-### Excluded (`excluded.txt`, 91 of the 11,144 candidates)
+`manifest.json`: 216 `suite` invocations, each a name-prefix group of at most 296 tests (one process
+per group, since 11,074 processes would each copy a test tree).
+
+Time limits:
+
+- Each test has its own limit: its `php` time on the C build (third column of `tests.txt`, the
+  maximum of three runs as a non-root user) times the manifest's `default_factor`, at least 2 s.
+  It covers the `SKIPIF`, `FILE` and `CLEAN` runs; `CLEAN` always gets at least 2 s.
+- A group's budget is not a measured time: it is the sum of its tests' limits (plus a small margin)
+  divided by `default_factor`, so a slow or hung test fails alone and does not use up the time of
+  the others. As with `harvest_bin.h`, no test runs past the group's timeout less 1 s.
+
+### Excluded (`excluded.txt`, 92 of the 11,166 candidates)
 
 - 85 tests that need the network or a socket peer;
 - 4 tests that exhaust memory on purpose;
+- 1 test that was observed to be flaky: it compares the access time of a directory;
 - 2 tests that use `%r` regex with PCRE-only syntax that `std::regex` cannot run.
 
-`EXPECTREGEX` tests are not in the list (not supported by `tests.cc`). Other upstream tests that are
-not in `tests.candidates.txt`: CGI-only tests, tests of extensions not built, and tests that skip on
-this build.
+Other upstream tests that are not in `tests.candidates.txt`: tests with a section that `tests.cc` does
+not support (`EXPECTREGEX`, `FILE_EXTERNAL`, `EXPECT_EXTERNAL`, `EXPECTHEADERS`, `{MAIL:}` in `INI`),
+CGI-only tests, tests of extensions not built, tests that skip on this build, and tests that depend on
+the machine (installed locales, a pseudo-terminal, `FLAKY`).
 
 ## Determinism
 

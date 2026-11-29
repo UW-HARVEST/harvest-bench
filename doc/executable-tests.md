@@ -44,6 +44,10 @@ TEST(ToyBin, UpperFromStdin) {
 
 `harvest_bin::read_output_file` reads a file that the executable wrote.
 
+The header also documents optional hooks: `Request::exe` runs another file
+(for example a copy of the executable), and `Request::watch` sees the output
+while the executable runs and can stop it (`Result::stopped`).
+
 ## Run environment
 
 Each run gets a new working directory and `HOME` under the invocation's

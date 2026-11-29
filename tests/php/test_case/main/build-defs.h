@@ -14,7 +14,7 @@
    +----------------------------------------------------------------------+
 */
 
-#define CONFIGURE_COMMAND " './configure'  '--disable-all' '--disable-cgi' '--disable-phpdbg' '--without-pear'"
+#define CONFIGURE_COMMAND " './configure'  '--disable-all' '--disable-cgi' '--disable-phpdbg' '--without-pear' '--without-pcre-jit'"
 #define PHP_ODBC_CFLAGS	""
 #define PHP_ODBC_LFLAGS		""
 #define PHP_ODBC_LIBS		""

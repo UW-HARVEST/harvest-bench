@@ -40,6 +40,19 @@
 //     closed its stdin returns EPIPE) and restored to default in the child.
 //   - If the executable cannot be started, the child prints the reason to
 //     stderr and exits with 127.
+//
+// Optional per-request hooks:
+//   Request::exe     runs this file instead of HARVEST_BIN_PATH (for example a
+//                    copy of the executable in another directory); argv[0] is
+//                    still HARVEST_BIN_NAME. It must be an absolute path: it
+//                    is resolved after the change to the working directory.
+//   Request::watch   is called while the executable runs, about every 50 ms
+//                    and after each read, with the output so far. Returning
+//                    false stops the run as a timeout does (SIGKILL to the
+//                    executable, its children stay in the process group) and
+//                    sets Result::stopped. A test uses it to stream-parse the
+//                    output, to stop a run that stalls, or to stop at
+//                    Result::output_truncated instead of reading on.
 #ifndef HARVEST_BIN_H
 #define HARVEST_BIN_H
 
@@ -54,6 +67,7 @@
 #include <csignal>
 #include <cstdlib>
 #include <cstring>
+#include <functional>
 #include <map>
 #include <optional>
 #include <string>
@@ -70,6 +84,8 @@
 
 namespace harvest_bin {
 
+struct Result;
+
 struct Request {
   std::vector<std::string> args;           // argv[1..]
   std::optional<std::string> stdin_data;   // nullopt = /dev/null
@@ -77,6 +93,8 @@ struct Request {
   std::map<std::string, std::string> env;  // overrides and additions
   double timeout_secs = 0;                 // 0 = the default (see above)
   size_t max_output = 64u << 20;           // per stream
+  std::string exe;                         // empty = HARVEST_BIN_PATH
+  std::function<bool(const Result&)> watch;  // false = stop the run
 };
 
 struct Result {
@@ -84,18 +102,20 @@ struct Result {
   int exit_code = -1;      // valid when it exited
   int term_signal = 0;     // nonzero when a signal ended it (not timeouts)
   bool timed_out = false;  // the timeout killed it
+  bool stopped = false;    // Request::watch stopped it
   bool output_truncated = false;
   std::string out, err;    // captured streams
   std::string cwd;         // the working directory it ran in
   double secs = 0;
 
   bool exited(int code) const {
-    return error.empty() && !timed_out && term_signal == 0 && exit_code == code;
+    return error.empty() && !timed_out && !stopped && term_signal == 0 && exit_code == code;
   }
   std::string describe() const {
     if (!error.empty()) return "the helper failed: " + error;
     std::string s;
     if (timed_out) s = "the executable timed out";
+    else if (stopped) s = "the test stopped the executable";
     else if (term_signal) s = "the executable died on signal " + std::to_string(term_signal);
     else s = "the executable exited with " + std::to_string(exit_code);
     if (output_truncated) s += " (output truncated)";
@@ -212,6 +232,7 @@ inline Result run(const Request& req) {
   for (auto& e : env_s) envp.push_back(const_cast<char*>(e.c_str()));
   envp.push_back(nullptr);
 
+  const char* exe = req.exe.empty() ? path() : req.exe.c_str();
   std::signal(SIGPIPE, SIG_IGN);
 
   int in_p[2], out_p[2], err_p[2];
@@ -238,9 +259,9 @@ inline Result run(const Request& req) {
     const char* step = "chdir ";
     const char* what = r.cwd.c_str();
     if (chdir(r.cwd.c_str()) == 0) {
-      execve(path(), argv.data(), envp.data());
+      execve(exe, argv.data(), envp.data());
       step = "exec ";
-      what = path();
+      what = exe;
     }
     const char* reason = strerror(errno);
     for (const char* part : {step, what, ": ", reason, "\n"}) {
@@ -317,6 +338,11 @@ inline Result run(const Request& req) {
       kill(pid, SIGKILL);
       detail::wait_child(pid, &status, 0);
       gone();
+    } else if (!reaped && req.watch && !req.watch(r)) {
+      r.stopped = true;
+      kill(pid, SIGKILL);
+      detail::wait_child(pid, &status, 0);
+      gone();
     }
     if (reaped && ((out_fd < 0 && err_fd < 0) || detail::now() >= drain_deadline)) break;
 
@@ -357,7 +383,7 @@ inline Result run(const Request& req) {
   for (int fd : {in_fd, out_fd, err_fd})
     if (fd >= 0) close(fd);
 
-  if (!r.timed_out && r.error.empty()) {
+  if (!r.timed_out && !r.stopped && r.error.empty()) {
     if (WIFEXITED(status)) r.exit_code = WEXITSTATUS(status);
     if (WIFSIGNALED(status)) r.term_signal = WTERMSIG(status);
   }

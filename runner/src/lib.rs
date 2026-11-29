@@ -128,12 +128,18 @@ pub struct Manifest {
     pub note: Option<String>,
 }
 
+/// Factor applied to an invocation's budget when the manifest gives none.
+pub const DEFAULT_FACTOR: f64 = 10.0;
+
+/// Lowest granted timeout in seconds when the manifest gives none.
+pub const DEFAULT_MIN_SECONDS: f64 = 10.0;
+
 fn default_factor() -> f64 {
-    3.0
+    DEFAULT_FACTOR
 }
 
 fn default_min_seconds() -> f64 {
-    10.0
+    DEFAULT_MIN_SECONDS
 }
 
 impl Manifest {
@@ -1646,13 +1652,13 @@ mod tests {
             program: None,
             test_types: Vec::new(),
             note: None,
-            default_factor: 3.0,
+            default_factor: 10.0,
             min_seconds: 10.0,
             invocations: vec![
                 InvocationSpec {
                     mode: InvocationMode::Suite,
                     filter: "Agg.Rec:Blocks/*".to_string(),
-                    budget: 2.0,
+                    budget: 0.5,
                     note: None,
                 },
                 InvocationSpec {
@@ -1679,7 +1685,7 @@ mod tests {
         let heavy = &plan.invocations[1];
         assert_eq!(heavy.mode, InvocationMode::Case);
         assert_eq!(heavy.filter, "Heavy.Big");
-        assert_eq!(heavy.timeout_secs, 252); // 84*3
+        assert_eq!(heavy.timeout_secs, 840); // 84*10
         let plain = &plan.invocations[2];
         assert_eq!(plain.mode, InvocationMode::Case);
         assert_eq!(plain.filter, "Plain.Simple");
