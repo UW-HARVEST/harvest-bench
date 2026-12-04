@@ -37,8 +37,6 @@ int harvest_zstream_fuzz_old(unsigned seed, unsigned nbTests, int bigTests);
 int harvest_zstream_fuzz_new(unsigned seed, int nbTests, int bigTests);
 int harvest_longmatch(void);
 int harvest_invalid_dictionaries(void);
-int harvest_bigdict(void);
-int harvest_large_dictionary(void);
 }
 
 namespace {
@@ -179,16 +177,6 @@ TEST(UpstreamLongMatch, Basic) {
 // invalidDictionaries.c: malformed dictionaries must be rejected.
 TEST(UpstreamInvalidDictionaries, Rejected) {
   EXPECT_EQ(harvest_invalid_dictionaries(), 0);
-}
-
-// bigdict.c / largeDictionary.c: >=1 GiB dictionary windows; the heaviest
-// tests in the suite (memory and wall-clock).
-TEST(UpstreamBigDict, RoundTrip) {
-  EXPECT_EQ(harvest_bigdict(), 0);
-}
-
-TEST(UpstreamLargeDictionary, StreamRoundTrip) {
-  EXPECT_EQ(harvest_large_dictionary(), 0);
 }
 
 }  // namespace

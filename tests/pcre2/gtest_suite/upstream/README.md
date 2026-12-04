@@ -17,6 +17,8 @@ exposes a deterministic `harvest_pcre2test(argc, argv)` entry point that
 | `include/pcre2.h` | `src/pcre2.h.generic` | Same file `test_case/include/pcre2.h` is built from |
 | `testdata/testinput*` / `testdata/testoutput*` | `testdata/*` | Selected upstream test data (see below) |
 | `testdata/testbtables` | `testdata/testbtables` | Custom character-table file test 2's `tables=3` modifier reads from a hardcoded relative path (see below) |
+| `grep/RunGrepTest` | `RunGrepTest` | The upstream `pcre2grep` test script (unmodified), run by `../grep_tests.cc` |
+| `grep/testdata/grep*` | `testdata/grep*` | All 27 data and expected-output files of `RunGrepTest` (unmodified) |
 
 ## Why `pcre2posix` is its own shared library
 

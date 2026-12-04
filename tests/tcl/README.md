@@ -107,6 +107,11 @@ is the longest of the three runs, with `default_factor` 10 and `min_seconds` 10.
 three files again (about 12 minutes), from `tests/tcl` with the suite built against the C build
 in `build/gtest`: `python3 tools/baseline.py --gtest build/gtest/harvest_gtest --work <dir>`.
 
+`binary.test` needs the most memory of the suite, 4.4 GB: sub-test `binary-80.5`, which builds a
+2 GB string, needs 4.3 GB alone, and `binary-17.4`, which builds a 2 GB binary string, 2.2 GB. When
+`binary-80.5` cannot allocate the string, or `ulimit -d` is 4,400,000 KB or less, it skips,
+which counts as a failure: on such a host it fails for the C build and a translation alike.
+
 `excluded.txt` (21 files and 1,516 sub-tests):
 
 - `icu.test`: needs the ICU library of the system, which Tcl loads at run time;

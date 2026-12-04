@@ -1,6 +1,21 @@
 {
   "default_factor": 10.0,
   "min_seconds": 10,
+  "program": {
+    "lib": {
+      "c_target": "lz4"
+    },
+    "bin": {
+      "c_target": "lz4cli",
+      "name": "lz4"
+    }
+  },
+  "test_types": [
+    {
+      "type": "bin",
+      "filter": "Lz4Cli*"
+    }
+  ],
   "invocations": [
     {
       "mode": "suite",
@@ -33,6 +48,17 @@
       "mode": "case",
       "filter": "AllLevels/*",
       "budget": 0.1
+    },
+    {
+      "mode": "case",
+      "filter": "Lz4CliRoundTrip.Pipeline/basic_L27:Lz4CliRoundTrip.Pipeline/makefile_test_lz4c",
+      "budget": 1.7,
+      "note": "256 MB streams"
+    },
+    {
+      "mode": "case",
+      "filter": "Lz4Cli*",
+      "budget": 0.8
     }
   ]
 }

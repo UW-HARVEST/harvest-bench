@@ -3,8 +3,9 @@
 A test program can have a shared library, an executable, or both. For
 example, SQLite produces `libsqlite3.so` and the `sqlite3` shell, which links
 the same engine. The suite's `manifest.json` declares this in a `program`
-block. A manifest without a `program` block declares a library-only program,
-which is the contract of the original suites.
+block. Every suite in this repository declares its `program` block, with a
+`c_target` in each `lib` and `bin` sub-block. The runner treats a manifest
+without a `program` block as a library-only program.
 
 ## The `program` block
 
@@ -25,7 +26,8 @@ which is the contract of the original suites.
   present declares one. A `program` block must declare at least one.
 - `c_target` is the CMake target in `test_case/CMakeLists.txt` that builds
   the artifact: a shared library target for `lib`, an executable target for
-  `bin`. If you omit it, the build must have exactly one target of that type.
+  `bin`. If a manifest omits it, the build must have exactly one target of
+  that type; the suites in this repository always give it.
   The runner finds the file through the CMake file API, so the output name
   and the output directory of the target do not matter.
 - `bin.name` is the name of the program. The runner passes it to the suite

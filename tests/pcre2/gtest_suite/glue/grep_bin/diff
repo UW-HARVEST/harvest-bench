@@ -1,0 +1,17 @@
+#!/bin/sh
+# Stands in for diff in RunGrepTest. The script compares its collected output
+# (the last argument) with an expected file (the argument before it) and stops
+# at the first difference. This records the collected output under the name of
+# the expected file instead, so the suite can compare each test on its own,
+# and lets the script go on.
+expected=
+actual=
+for a in "$@"; do
+  expected=$actual
+  actual=$a
+done
+case "$expected" in
+  /dev/null|"") exit 0 ;;
+esac
+cp "$actual" "$HARVEST_GREP_RECORD_DIR/${expected##*/}" || exit 2
+exit 0

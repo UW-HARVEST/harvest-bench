@@ -26,7 +26,7 @@ tests/            One directory per test program
   mujs/
   pcre2/
   zstd/
-  sqlite_tractor/
+  sqlite/
   ...
 runner/           The runner: a Rust library and the harvest-bench CLI
   support/        harvest_bin.h, the helper that executable tests use
@@ -36,6 +36,30 @@ doc/              Detailed documentation for suite authors
 
 Each test directory is self-contained. The suite fetches its own pinned
 GoogleTest at configure time and needs no files outside its directory.
+
+## Programs
+
+| Program | Version | k SLOC | Type | Tests | Lib tests | Bin tests |
+|---|---|---:|---|---:|---:|---:|
+| jansson | 2.15.0 | 10.0 | lib | 135 | 135 | 0 |
+| lz4 | 1.10.0 | 11.9 | lib+bin | 149 | 58 | 91 |
+| mujs | 1.3.8 (untagged) | 16.0 | lib | 260 | 260 | 0 |
+| libpng | 1.6.59.git (untagged) | 24.4 | lib | 6,521 | 6,521 | 0 |
+| libsodium | 1.0.23 (untagged) | 41.4 | lib | 104 | 104 | 0 |
+| pcre2 | 10.48-DEV (untagged) | 55.3 | lib+bin | 7,542 | 7,353 | 189 |
+| zstd | 1.5.7 | 58.8 | lib+bin | 415 | 310 | 105 |
+| gsl | 2.8 | 165.9 | lib+bin | 70 | 57 | 13 |
+| sqlite | 3.54.0 (untagged) | 178.5 | lib+bin | 1,278 | 1,188 | 90 |
+| tcl | 9.1.0 | 218.6 | bin | 46,812 | 0 | 46,812 |
+| php | 8.4.27 | 453.1 | bin | 11,074 | 0 | 11,074 |
+
+Version: the version that the sources of `test_case/` report (the version
+macros or strings of the program); "untagged" marks a snapshot between
+releases. k SLOC: thousands of code lines (no blanks, no comments) of the C
+sources and headers in `test_case/`, without `test_case/doc/`, counted by
+cloc 2.06 (`--include-lang=C,"C/C++ Header"`). Type: the artifacts that the manifest's
+`program` block declares. Tests: the gtest cases of the suite, split into
+library and executable tests by the manifest's `test_types`.
 
 ## Where the tests come from
 
@@ -78,18 +102,16 @@ To check every test in the repository:
 harvest-bench verify tests/
 ```
 
-To score your own implementation, point the runner at your shared library:
+To score your own implementation, point the runner at your shared library,
+and for a program that also has an executable, at the executable with
+`--bin`:
 
 ```bash
-harvest-bench run --suite tests/lz4/gtest_suite --lib /path/to/your/liblz4.so
+harvest-bench run --suite tests/lz4/gtest_suite \
+      --lib /path/to/your/liblz4.so --bin /path/to/your/lz4
 ```
 
-For a program that also has an executable, give it with `--bin`:
-
-```bash
-harvest-bench run --suite tests/<name>/gtest_suite \
-      --lib /path/to/your/libfoo.so --bin /path/to/your/foo
-```
+For a library-only program, give only `--lib`.
 
 The runner reads `gtest_suite/manifest.json` and turns it into process-level
 invocations. A `case` entry runs each matched test in its own process, so a
@@ -105,14 +127,15 @@ machine-readable report.
 Each suite accepts the CMake variable `TEST_LIB_PATH`, with the absolute
 path of the library under test. A suite for a program with an executable
 also accepts `TEST_BIN_PATH` and `TEST_BIN_NAME` (see
-[doc/programs.md](doc/programs.md)). For a library-only suite:
+[doc/programs.md](doc/programs.md)). For lz4, which has both:
 
 ```bash
 cd tests/lz4
 cmake -S test_case -B build/c -DCMAKE_BUILD_TYPE=Release
 cmake --build build/c -j
 cmake -S gtest_suite -B build/gtest -DCMAKE_BUILD_TYPE=Release \
-      -DTEST_LIB_PATH=$PWD/build/c/liblz4.so
+      -DTEST_LIB_PATH=$PWD/build/c/liblz4.so \
+      -DTEST_BIN_PATH=$PWD/build/c/lz4 -DTEST_BIN_NAME=lz4
 cmake --build build/gtest -j
 LD_LIBRARY_PATH=$PWD/build/c ./build/gtest/harvest_gtest
 ```
@@ -128,7 +151,7 @@ A test program can have a shared library, an executable, or both. For
 example, SQLite produces `libsqlite3.so` and the `sqlite3` shell, which links
 the same engine. The suite's `manifest.json` declares the artifacts in a
 `program` block and marks each test as a library test or an executable test.
-A manifest without a `program` block declares a library-only program.
+Every suite declares its `program` block explicitly.
 Executable tests use the helper `runner/support/harvest_bin.h`, which runs
 the executable in its own directory with a timeout.
 
@@ -144,9 +167,19 @@ the executable in its own directory with a timeout.
   offline builds, pre-populate the source once and pass
   `-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=/path/to/googletest-1.17.0`.
 - Rust 1.99 for the runner (pinned in `rust-toolchain.toml`).
-- Tcl 8.6 runtime and development headers for `sqlite_tractor`.
+- Tcl 8.6 runtime and development headers for `sqlite`.
+- zlib development files (`zlib.h` and `libz.so`) for `pcre2` (`pcre2grep`)
+  and `libpng`.
 - Linux. The aggregate suites and `harvest_bin.h` use `fork`, and the runner
   assumes ELF shared libraries.
+
+### Resource requirements
+
+A test may need at most 5 GB of memory and 10 GB of disk; tests that need
+more are excluded (each program's README lists them). The runner runs the
+invocations of a suite one at a time, and each invocation's scratch
+directory is under the suite's build directory (`<build dir>/harvest_tmp/`),
+so the disk need falls on the file system of the build directory.
 
 ## Notes for suite authors
 
@@ -161,3 +194,6 @@ To add a test program:
    budgets, then group aggregate suites into `suite` entries by hand.
 4. Run `harvest-bench verify tests/<name>` and make sure every test passes.
 5. Document provenance, exclusions, and adaptations in `tests/<name>/README.md`.
+6. Keep every test within the
+   [resource requirements](#resource-requirements) (5 GB of memory, 10 GB of
+   disk), and record each test excluded for its needs in the README.

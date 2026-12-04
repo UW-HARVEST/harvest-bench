@@ -13,33 +13,30 @@
 
 This test case provides the MuJS Javascript engine library (lexer, parser, bytecode
 compiler, bytecode interpreter, and built-in object model) for C-to-Rust translation.
-The test case restricts the surface to pure "string in, result out" calls with no
-file I/O.
+The program is the library only (`gtest_suite/manifest.json`, `program` block, CMake
+target `mujs`). The tests drive the engine through "string in, result out" calls.
 
 ## Adaptation Layer
 
 Changes made to the upstream source to fit the test corpus:
 
-- **Removed `main.c`** — the interactive shell / script-runner executable. Not needed,
-  since this test case targets the library, not an executable.
-- **Removed `pp.c`** — the standalone pretty-printer executable. Same reason.
-- **Removed from `jsstate.c`**: `js_loadfile`, `js_ploadfile`, and `js_dofile` — these
-  were the only engine functions that called `fopen`. Without them the library has no
-  file I/O at all. `js_newstate` and `js_dostring` stay as-is.
-- Removed the matching declarations for those three functions from `mujs.h` so the
-  public header stays consistent with the implementation.
+- **`main.c`** (the `mujs` shell) is not part of the test case: its only upstream test
+  is the `tools/test262` runner, which needs an external test262 checkout (not in the
+  repository) and has no expected outputs.
+- **`pp.c`** (the `mujs-pp` pretty-printer) is not part of the test case: upstream has
+  no tests for it.
 - Removed build/codegen/doc files not needed to compile the library: `Makefile`,
   `one.c` (amalgamation helper), `genucd.py`, `SpecialCasing.txt`, `UnicodeData.txt`
   (Unicode data tables only used to regenerate the already-checked-in
-  `astnames.h`/`opnames.h`/`utfdata.h`), `docs/`, `tools/` (test262 harness), `AUTHORS`,
+  `astnames.h`/`opnames.h`/`utfdata.h`), `docs/`, `tools/` (a runner that starts the
+  `mujs` shell on an external test262 checkout), `AUTHORS`,
   `COPYING`, `README`, `.gitattributes`.
 
 `js_dostring` evaluates a script but discards its return value (it calls `js_pop`
 immediately after `js_call`). It therefore cannot return a result string as-is. The
-library itself also has no `print()` or other output builtin. That was a host binding
-that the now-removed `main.c` supplied. The test suite therefore drives the engine
-through this public-API call sequence, built entirely from the primitives that
-survived the file-I/O removal:
+library itself also has no `print()` or other output builtin; `print()` is a host
+function of the shell (`main.c`). The test suite therefore drives the engine
+through this public-API call sequence:
 
 ```
 js_newstate → js_ploadstring (parse+compile, protected)
@@ -52,7 +49,7 @@ Each test feeds a NUL-terminated Javascript source string through that sequence.
 compares the stringified result (or thrown error) and the threw flag against the
 expected values. The sequence lives in the test suite itself
 (`gtest_suite/test262_vectors.cc`). Everything in `src/`/`include/` is unmodified
-mujs (minus the three removed functions).
+mujs.
 
 ## Source Files
 
@@ -62,7 +59,7 @@ mujs (minus the three removed functions).
 | `jsparse.c` | 1,065 | Parser |
 | `jscompile.c` | 1,428 | Bytecode compiler |
 | `jsrun.c` | 2,097 | Bytecode interpreter |
-| `jsstate.c` | 238 | Interpreter state, `js_newstate`, `js_dostring` |
+| `jsstate.c` | 334 | Interpreter state, `js_newstate`, `js_dostring`, `js_loadfile`, `js_dofile` |
 | `jsvalue.c` | 708 | Value representation |
 | `jsobject.c` | 564 | Object model |
 | `jsproperty.c` | 341 | Property access |
@@ -83,8 +80,8 @@ mujs (minus the three removed functions).
 | `jsintern.c` | 137 | String interning |
 | `regexp.c` | 1,277 | Regex engine |
 | `utf.c` | 305 | UTF-8 helpers |
-| `include/mujs.h` | 250 | Public API |
-| **Total** | **~14,950** | |
+| `include/mujs.h` | 253 | Public API |
+| **Total** | **~15,050** | |
 
 ## API Documentation: `test_case/doc/`
 
@@ -93,14 +90,12 @@ library. `mujs.h` has almost no comments.
 
 - **Source**: [MuJS on Codeberg](https://codeberg.org/ccxvii/mujs), commit
   `e892c9f` (2026-05-06, 19 commits after tag 1.3.8; the version macros still
-  say 1.3.8). This is the commit whose library files match `test_case/`,
-  except for the removals in "Adaptation Layer". The files are verbatim.
+  say 1.3.8). This is the commit whose library files match `test_case/`. The files are
+  verbatim.
 - **Files**: `doc/reference.html` (the C API reference) and `doc/COPYING`
   (ISC).
 - **Known gap**: the reference is older than the code. It does not describe about 30
-  of the functions in `mujs.h` (for example `js_setlimit`), and it still
-  describes the file functions that this test case removed (`js_loadfile`,
-  `js_ploadfile`, `js_dofile`).
+  of the functions in `mujs.h` (for example `js_setlimit`).
 
 ## Build
 

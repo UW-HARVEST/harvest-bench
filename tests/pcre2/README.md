@@ -13,24 +13,39 @@
 ## What This Tests
 
 This test case provides the PCRE2 regular-expression engine (pattern compiler, matcher,
-DFA matcher, and substitution engine) for C-to-Rust translation. The build uses the
-8-bit code unit width with Unicode/UTF-8 support (`SUPPORT_UNICODE`) enabled.
-`test_case/` contains **only** verbatim upstream library sources and upstream API
-documentation (`doc/`). There is no dispatch
-wrapper and no other adaptation code in the translation input. The translated Rust
-cdylib must therefore export the **full public C ABI** of the library. The test
-suite links against it directly (`pcre2_compile_8`, `pcre2_match_8`,
-`pcre2_dfa_match_8`, `pcre2_substitute_8`, ...).
+DFA matcher, and substitution engine) and the `pcre2grep` program for C-to-Rust
+translation. The build uses the 8-bit code unit width with Unicode/UTF-8 support
+(`SUPPORT_UNICODE`) enabled.
+`test_case/` contains **only** verbatim upstream sources (the library and
+`pcre2grep.c`) and upstream API documentation (`doc/`). There is no dispatch
+wrapper and no other adaptation code in the translation input. The program has two
+artifacts (`gtest_suite/manifest.json`, `program` block):
+
+- **Library** (CMake target `pcre2`, `libpcre2.so`). The translated Rust cdylib must
+  export the **full public C ABI** of the library. The test suite links against it
+  directly (`pcre2_compile_8`, `pcre2_match_8`, `pcre2_dfa_match_8`,
+  `pcre2_substitute_8`, ...).
+- **Executable** (CMake target `pcre2grep`, program name `pcre2grep`): the grep program
+  of the upstream distribution, which upstream installs with its own man page. It uses
+  only the public 8-bit API of the library. The tests run it as a separate program.
 
 ## Adaptation Layer
 
 Changes made to the upstream source to fit the test corpus:
 
-- **Removed the two executables** — `pcre2test.c` (the interactive/scripted test-driver
-  tool) and `pcre2grep.c` (the grep-alike CLI). Neither is needed, because this test
-  case targets the library, not an executable. Both have their own `main()` and are
-  separate CMake targets upstream. (`pcre2test.c` reappears, unmodified, under
-  `gtest_suite/upstream/` — see below.)
+- **`pcre2grep.c`** is at `test_case/pcre2grep.c`, not in `src/`, because the library
+  target compiles every `src/*.c`. Its target gets the definitions that the upstream
+  CMake build gives it on Linux: `HAVE_UNISTD_H`, `HAVE_DIRENT_H`, `HAVE_SYS_STAT_H`,
+  `HAVE_SYS_TYPES_H` (Unix file and directory handling; `config.h.generic` leaves them
+  undefined, and without them `pcre2grep` has no directory recursion and no colour),
+  `SUPPORT_PCRE2GREP_CALLOUT` and `SUPPORT_PCRE2GREP_CALLOUT_FORK` (callout scripts that
+  run a program), and `SUPPORT_LIBZ` (`.gz` input through the system zlib).
+  `SUPPORT_LIBBZ2` is off: the C reference build would need the libbz2 development
+  headers, which the benchmark does not require. `SUPPORT_PCRE2GREP_JIT` is off,
+  because the library has no JIT.
+- **`pcre2test.c` is not in `test_case/`**. It is the upstream test driver of the
+  library; the suite builds it from C (unmodified, under `gtest_suite/upstream/`) as
+  the harness of the library tests, see below.
 - **Removed other tool/demo/self-test sources not part of the library itself**:
   `pcre2_dftables.c` (the chartable-generator tool — see below for how its output was
   used instead), `pcre2demo.c`, `pcre2_jit_test.c`, `pcre2posix_test.c`,
@@ -88,7 +103,8 @@ Changes made to the upstream source to fit the test corpus:
 | `pcre2_jit_*_inc.h` + `pcre2_printint_inc.h` | 6,320 | JIT/debug source fragments (`#include`d, not compiled standalone) |
 | `config.h` | 497 | From `config.h.generic` (see Adaptation Layer) |
 | `include/pcre2.h` | 1,080 | Public API, from `pcre2.h.generic` |
-| **Total** | **~73,700** | |
+| **Library total** | **~73,700** | |
+| `pcre2grep.c` | 4,687 | The `pcre2grep` program (target `pcre2grep`) |
 
 ## API Documentation: `test_case/doc/`
 
@@ -114,8 +130,10 @@ accepts.
 ## Tests: `gtest_suite/`
 
 Validation is a GoogleTest suite that the repository runner executes against the
-shared library (C build or translated Rust cdylib). See
+shared library and the `pcre2grep` executable (C build or translation). See
 `gtest_suite/upstream/README.md` for provenance details.
+
+### Library tests
 
 - `upstream_tests.cc` + `upstream/` — the upstream `pcre2test.c` test-driver program
   (unmodified). The wrapper turns each of `RunTest`'s numbered tests into one
@@ -133,6 +151,59 @@ shared library (C build or translated Rust cdylib). See
 There is no hand-written vector suite here. The upstream `pcre2test` data files
 already give comprehensive, byte-exact-verifiable coverage on their own.
 
+### `pcre2grep` tests (189)
+
+`grep_tests.cc` runs the upstream script `RunGrepTest` (unchanged, in
+`upstream/grep/`, with the 27 `testdata/grep*` files it reads, also unchanged) once per
+process, with the executable under test as `$pcre2grep`. The script runs `pcre2grep`
+278 times: file and directory handling with include and exclude rules, binary files,
+context lines, counting and listing modes, colour, pattern files, multiline mode,
+newline conventions, UTF-8, callout scripts (some run `/bin/echo` through fork and
+exec), `.gz` input, and error messages and exit codes. Each run's output and exit code
+go into a file that the script compares with an expected file per section.
+
+- `Blocks/GrepMain.Matches/Test1` ... `Test160` (160), `Blocks/GrepUtf8.*` (U1–U10),
+  `Blocks/GrepNewline.*` (N1–N8), `Blocks/GrepNewlineUtf8.*` (UN2; the script
+  overwrites the output of UN1, so the expected file has only UN2), `Blocks/GrepCallout.*`
+  (6), `Blocks/GrepCalloutUtf8.*` (2), `Blocks/GrepGzip.Matches/Whole` (1): each compares
+  one numbered test of the script's output, from its `Test` header line to the next,
+  with the same test in the expected file. Lines compare as the script's `diff -b`
+  compares them (a run of white space matches any other run; white space at the end
+  of a line is ignored).
+- `Pcre2GrepRun.ScriptCompletes`: the script ran to its end with exit status 0. Its
+  last section runs `pcre2grep` nine times with unusual arguments and checks only the
+  exit statuses.
+
+Tests 132 and 133 let two `pcre2grep` runs read one seekable standard input in turn,
+and test 150 runs with `LC_ALL` unset and a bad `LC_CTYPE`. Because the script itself
+runs these, they need no change. Test 150 runs `pcre2grep` only where `which locale`
+finds a `locale` program; elsewhere the script writes the expected lines itself.
+
+#### Adaptations
+
+- The script's configuration probes (`pcre2test -C unicode`, `pcre2test -C newline`)
+  are answered by a stand-in `pcre2test` (`glue/grep_bin/pcre2test`) with the values of
+  the `test_case` build (Unicode support, LF newline), instead of a `pcre2test` built
+  against the library under test.
+- The script's comparisons go to a stand-in `diff` first in `PATH`
+  (`glue/grep_bin/diff`), which records each collected output under the name of its
+  expected file and lets the script continue, so that each numbered test has its own
+  verdict. The script would otherwise stop at the first section that differs.
+- The script runs in a scratch copy of `upstream/grep/`; the executable under test is
+  reached through a link in a suite-private directory.
+
+#### Deliberately not ported
+
+- **`.bz2` input test** (2 runs, `grepoutputCbz2`): `SUPPORT_LIBBZ2` is off (see above);
+  the script skips the section itself.
+- **Non-fork callout expected files** (`grepoutputCN`, `grepoutputCNU`): they apply only
+  to a build without fork support; this build has it.
+- **Valgrind mode** (`RunGrepTest valgrind`): needs valgrind, not a test of the program.
+- **`pcre2test` as a program**: it is the upstream test driver of the library and is
+  already the harness of the library tests.
+- **`pcre2posix_test`, `pcre2_jit_test`, `pcre2fuzzcheck`, `pcre2_dftables`**: upstream
+  test, fuzzing and build-time tools, not installed programs.
+
 ## Build
 
 ```bash
@@ -147,13 +218,18 @@ cmake --build build-ninja
 cmake -S test_case -B c_build -DCMAKE_BUILD_TYPE=Release
 cmake --build c_build -j
 cmake -S gtest_suite -B gtest_build -DCMAKE_BUILD_TYPE=Release \
-      -DTEST_LIB_PATH=$(pwd)/c_build/libpcre2.so
+      -DTEST_LIB_PATH=$(pwd)/c_build/libpcre2.so \
+      -DTEST_BIN_PATH=$(pwd)/c_build/pcre2grep -DTEST_BIN_NAME=pcre2grep
 cmake --build gtest_build -j
 LD_LIBRARY_PATH=$(pwd)/c_build:$(pwd)/gtest_build ./gtest_build/harvest_gtest
 
 # Through the repository runner (manifest-aware):
-harvest-bench run --suite gtest_suite --lib <path-to-your-libpcre2.so>
+harvest-bench run --suite gtest_suite --lib <path-to-your-libpcre2.so> \
+      --bin <path-to-your-pcre2grep>
 ```
+
+Without `--bin`, the `pcre2grep` tests fail as `missing_artifact`. The suite links
+the library at build time, so it needs `--lib`.
 
 The suite also builds the `pcre2_posix_glue` shared library into `gtest_build/`
 (see `gtest_suite/upstream/README.md` for why it exists). That is why `gtest_build`
@@ -162,4 +238,4 @@ vary by platform: macOS builds `libpcre2.dylib` and needs `DYLD_LIBRARY_PATH`
 instead.
 
 **Verification status**: both `test_case` and `gtest_suite` build cleanly, and all 14
-ported tests pass, byte-for-byte, against the C build's `libpcre2.dylib`/`.so`.
+ported `pcre2test` tests and all 189 `pcre2grep` tests pass against the C build.

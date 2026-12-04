@@ -71,7 +71,7 @@ fn toy_fixture() {
     let by_type = reference.by_type();
     assert_eq!((by_type[0].0, by_type[0].1.passed), (Dimension::Lib, 1));
     assert_eq!(by_type[1].0, Dimension::Bin);
-    assert_eq!((by_type[1].1.passed, by_type[1].1.skipped), (8, 3));
+    assert_eq!((by_type[1].1.passed, by_type[1].1.skipped), (11, 3));
 
     // The JSON report carries the new fields, and only those.
     let json = serde_json::to_value(&reference).unwrap();
@@ -169,5 +169,5 @@ fn toy_fixture() {
         serde_json::from_str(&std::fs::read_to_string(suite.join("manifest.json")).unwrap()).unwrap();
     assert_eq!(generated["program"], authored["program"]);
     assert_eq!(generated["test_types"], authored["test_types"]);
-    assert_eq!(generated["invocations"].as_array().unwrap().len(), 12);
+    assert_eq!(generated["invocations"].as_array().unwrap().len(), 15);
 }

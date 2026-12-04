@@ -40,6 +40,49 @@ TEST(ToyBin, UsageNamesTheProgram) {
   std::printf("observed usage line: %s", r.err.c_str());
 }
 
+TEST(ToyBin, Argv0OverridesTheName) {
+  // Request::argv0 starts the same executable under another name.
+  Request q;
+  q.argv0 = "toyalias";
+  auto r = run(q);
+  EXPECT_TRUE(r.exited(2)) << r.describe();
+  EXPECT_EQ(r.err.rfind("usage: toyalias ", 0), 0u) << r.err;
+}
+
+TEST(ToyBin, StdinFromFile) {
+  // Request::stdin_file gives a file as stdin, relative to the working
+  // directory.
+  Request w;
+  w.args = {"write", "in.txt", "from a file"};
+  auto made = run(w);
+  ASSERT_TRUE(made.exited(0)) << made.describe() << made.err;
+  Request q;
+  q.cwd = made.cwd;
+  q.args = {"cat"};
+  q.stdin_file = "in.txt";
+  auto r = run(q);
+  ASSERT_TRUE(r.exited(0)) << r.describe() << r.err;
+  EXPECT_EQ(r.out, "from a file");
+}
+
+TEST(ToyBin, StdoutToFile) {
+  // Request::stdout_file replaces the captured stdout with a file, and
+  // stdout_append appends to it.
+  Request q;
+  q.args = {"cat"};
+  q.stdin_data = "first ";
+  q.stdout_file = "out.txt";
+  auto r = run(q);
+  ASSERT_TRUE(r.exited(0)) << r.describe() << r.err;
+  EXPECT_EQ(r.out, "");
+  q.cwd = r.cwd;
+  q.stdin_data = "second";
+  q.stdout_append = true;
+  auto r2 = run(q);
+  ASSERT_TRUE(r2.exited(0)) << r2.describe() << r2.err;
+  EXPECT_EQ(harvest_bin::read_output_file(r2, "out.txt").value_or(""), "first second");
+}
+
 TEST(ToyBin, ErrorExitCodeAndStderr) {
   Request q;
   q.args = {"fail", "boom"};

@@ -1,18 +1,25 @@
-# LZ4 Library Test Case
+# LZ4 Test Case
 
 ## Source
 
 - **Project**: [lz4](https://github.com/lz4/lz4) — Extremely fast compression algorithm
 - **Version**: v1.10.0 (commit `ebb370c`)
-- **License**: BSD 2-Clause (library). The ported upstream tests are GPL-2.0-or-later.
+- **License**: BSD 2-Clause (library). The command-line program
+  (`test_case/programs/`) and the ported upstream tests are GPL-2.0-or-later.
 - **Author**: Yann Collet
 
 ## What This Tests
 
-The complete LZ4 library for C-to-Rust translation. `test_case/` contains
-**only** verbatim upstream library sources. There is no dispatch wrapper and
-no other adaptation code in the translation input. The translated Rust cdylib
-must therefore export the **full public C ABI** of the library. The test
+The program has two dimensions, both built from `test_case/`:
+
+- the shared library `liblz4.so`, the complete LZ4 library;
+- the command-line program `lz4` (upstream `programs/`), which compresses and
+  decompresses files and streams in the LZ4 frame and legacy formats.
+
+`test_case/` contains **only** verbatim upstream sources plus its
+`CMakeLists.txt`. There is no dispatch wrapper and no other adaptation code
+in the translation input. The translated Rust cdylib must export the **full
+public C ABI** of the library. The test
 suite links against individual public symbols directly
 (`LZ4_compress_default`, `LZ4_compress_HC`, streaming/dictionary APIs,
 `LZ4F_*` frame APIs, `LZ4_XXH32`/`LZ4_XXH64`, ...).
@@ -31,13 +38,33 @@ modifications** (byte-identical to upstream `lib/`).
 | `xxhash.c` + `xxhash.h` | 1,358 | xxHash (vendored, used for frame CRC) |
 | **Total** | **~11,045** | |
 
-The only non-upstream file is `test_case/CMakeLists.txt`, which builds the
-sources into a single shared library (`liblz4.so`, `XXH_NAMESPACE=LZ4_`).
+`test_case/programs/` is upstream `programs/`, also verbatim (6,955 lines;
+`COPYING` is its GPL-2.0 license text):
+
+| File | Lines | Role |
+|------|-------|------|
+| `lz4cli.c` | 887 | Option parsing, mode selection, behavior by program name (`lz4cat`, `unlz4`, `lz4c`) |
+| `lz4io.c` + `lz4io.h` | 3,032 | File and stream I/O, frame and legacy formats, sparse output, `--list`, dictionaries |
+| `bench.c` + `bench.h`, `lorem.c` + `lorem.h` | 1,331 | `-b` benchmark mode and its generated input (no build switch removes it) |
+| `util.c` + `util.h`, `timefn.c` + `timefn.h`, `platform.h`, `lz4conf.h` | 1,207 | File lists, timing, platform and default settings |
+| `threadpool.c` + `threadpool.h` | 498 | Thread pool; this build compiles only its single-threaded stub |
+
+The only non-upstream file is `test_case/CMakeLists.txt`. It compiles the
+library sources once (`XXH_NAMESPACE=LZ4_`) into an object library and links
+the objects into both artifacts: the shared library (target `lz4`,
+`liblz4.so`) and the program (target `lz4cli`, file `lz4`). So both are
+products of one build, and the program does not depend on the library file
+at run time; upstream's CMake build also compiles the library sources into
+the program. The program is built single-threaded (`LZ4IO_MULTITHREAD=0`,
+no pthread), as upstream's CMake build does and as the library is.
 
 ## Tests: `gtest_suite/`
 
 Validation is a GoogleTest suite that the repository runner executes against
-the shared library (C build or translated Rust cdylib).
+the shared library and the executable (C build or translation). It has 58
+library tests and 91 executable tests (`Lz4Cli*`, see below).
+
+### Library tests
 
 The suite wraps verbatim copies of the upstream lz4 test programs through the
 `glue_*.c` translation units. The upstream files are **unmodified**. Each
@@ -108,23 +135,104 @@ that never started are reported as **failures, not skips**. Skipped tests
 leave the denominator, which would let an early crash score better than a
 late one.
 
+### Executable tests (91)
+
+`cli_tests.cc` is the upstream command-line tests written in C++. Copies of
+the upstream scripts are in `gtest_suite/upstream/cli/`. Each shell line
+becomes one step of a test: `|` passes the captured output on as stdin,
+`< file`, `> file` and `>> file` use `harvest_bin`'s `stdin_file` and
+`stdout_file` (the program sees a regular file, as under the shell), and
+`diff`, `cmp`, `test -f` and `wc -c` become comparisons in the test. The
+aliases `lz4cat`, `unlz4` and `lz4c` start the same executable with that name
+as `argv[0]` (`Request::argv0`); the program changes its behavior by that
+name. Comments in `cli_tests.cc` give the upstream file and line of each
+step.
+
+| Tests | Upstream | What it covers |
+|---|---|---|
+| `Lz4CliRoundTrip.*` (22) | `test-lz4-basic.sh` pipelines, `test-lz4-opt-parser.sh`, Makefile `test-lz4c` | `datagen \| lz4 OPTS \| lz4 -t` over levels 1-12, block sizes and modes, checksum options, `-T`, 256 MB streams, `lz4c` |
+| `Lz4CliBasic.*` (12) | `test-lz4-basic.sh` | stdin from a file, `--rm`, `lz4cat`/`unlz4`, names starting with `-`, refusals, `--list`, trailing garbage, block checksum, `--fast` levels |
+| `Lz4Cli.ContentSize` | `test-lz4-contentSize.sh` | `--content-size` from files, stdin files and pipes |
+| `Lz4CliDict.*` (4), `Lz4CliDictLoading.*` (16) | `test-lz4-dict.sh` | dictionary round trips, efficiency, empty inputs, benchmark with a dictionary, the last 64 KB of a dictionary file |
+| `Lz4Cli.FrameConcatenation` | `test-lz4-frame-concatenation.sh` | concatenated frames with an empty frame |
+| `Lz4CliMultiple.*` (2) | `test-lz4-multiple.sh`, `test-lz4-multiple-legacy.sh` | `-m` with frame and legacy format, to files and stdout, missing inputs |
+| `Lz4Cli.SkippableFrames` | `test-lz4-skippable.sh` | skippable frames (`goldenSamples/skip.bin`) |
+| `Lz4CliSparse.*` (4) | `test-lz4-sparse.sh` | `--sparse` output for block sizes 4-7, odd sizes, pipes, appending output |
+| `Lz4CliTestMode.*` (4) | `test-lz4-testmode.sh` | `-b`/`-bd` mode, `-t` on non-lz4 input, pass-through `-dcf`, missing sources |
+| `Lz4CliBlockSize.*` (14), `Lz4Cli.BlockSize31IsRejected` | `test_custom_block_sizes.sh` | `-B#` custom block sizes, checked by `checkFrame` |
+| `Lz4CliList.*` (9) | `test-lz4-list.py` | `--list` columns (frames, type, sizes, ratio, checksum) |
+
+The upstream test helpers are C programs of the suite, built from unchanged
+upstream sources and never translated: `datagen` (`datagen.c`,
+`datagencli.c`, `loremOut.c`, and its own copy of `programs/lorem.c`) makes
+the test data and does not use the lz4 library; `checkFrame` links a private
+copy of the library sources (`gtest_suite/upstream/lib/`), never the library
+under test.
+
+#### Adaptations
+
+- Every step must exit with status 0, and a step that upstream marks with
+  `&& exit 1` must exit with a nonzero status (not die on a signal). The
+  shell checked only the last command of a pipeline.
+- `test-lz4-dict.sh` lines 41-46 write `$$l` (Makefile escaping) in a shell
+  script, so the loop used a PID-based name and `datagen` received a bad
+  size and wrote nothing. The port uses the loop variable, the 16 sizes the
+  loop lists.
+- `test-lz4-list.py` fills its files with `os.urandom`; the port uses fixed
+  pseudo-random bytes (splitmix64, fixed seeds). File lists are sorted
+  (Python's `glob` order is the directory order).
+- `test-lz4-list.py` verbose tests parsed the block of the second file
+  listed instead of `test_list_concat-all.lz4` (its start index stays 0 for
+  the first block), so their expectations depended on directory order. The
+  port parses the `test_list_concat-all.lz4` block, as the script's comment
+  says it intends.
+- `test-lz4-list.py` `test_block` (non-verbose and verbose) is not ported:
+  its condition (`"--BD"` in the file name) never matches the generated
+  names (`...-1f-BD.lz4`), so it asserts nothing.
+- `test_custom_block_sizes.sh` writes its files to `/tmp`; the port writes
+  them to the test's own directory. Upstream runs this script from no
+  Makefile target.
+- `test-lz4-sparse.sh` `ls -ls` lines only print block usage; not ported.
+- `test-lz4-skippable.sh` reads `goldenSamples/skip.bin` relative to the
+  working directory; the test copies the file there at run time.
+
 ### Deliberately not ported
 
-- `tests/test-lz4-*.sh`, `test-lz4-*.py` — exercise the `lz4` CLI binary,
-  not the library. Out of scope for a shared-library suite.
+- `test-lz4-fast-hugefile.sh`, `test-lz4hc-hugefile.sh` — stream 4-6 GB and
+  write two 3 GB sparse files.
+- Makefile `test-interop-32-64`, `test-lz4c32`, `test-lz4c32-basic` — need a
+  32-bit (`-m32`) build; `test-interop-32-64` and `test-lz4c32-basic` also
+  stream 6 GB.
+- Makefile `test-platform` — its first three pipelines repeat
+  `test-lz4-basic.sh` lines 15-27 (16 KB at `-9`, the default size, 256 MB at
+  `-vqB4D`), and its fourth streams 3 GB. (Its `QEMU_SYS` prefix is empty in
+  a native run.)
+- `test-lz4-versions.py`, `test-lz4-abi.py`, `test-lz4-speed.py` — clone
+  other lz4 versions from the network (speed: also a benchmark that sends
+  e-mail).
+- Makefile `test-mem` — runs the programs under valgrind.
+- `test_install.sh`, `unicode_lint.sh`, `checkTag.c` — check `make install`,
+  source text and release tags, not the program.
+- Other builds of the program (upstream's Makefile `lz4`, which is
+  multithreaded; `lz4-nomt`, the Makefile's single-threaded variant;
+  `lz4-wlib`, linked to the shared library) — build variants; the program is
+  built once, single-threaded. The multithreaded build ignores custom `-B#`
+  sizes and fails 8 of the 14 `Lz4CliBlockSize` tests.
 - `fullbench.c` — performance benchmark (policy excludes perf tests).
 - `abiTest.c` — cross-version ABI check. Needs multiple installed versions.
 - `freestanding.c` — freestanding-environment build test.
 - `lz4_all.c` — amalgamated-build compile test.
-- `datagen*`, `checkFrame.c`, `checkTag.c`, `loremOut.c` — support tools
-  for the shell tests, not tests themselves.
 
 ### Test license
 
 Upstream `tests/` and `programs/` files are **GPL-2.0-or-later** (see
-`gtest_suite/upstream/COPYING`), unlike the lz4 library itself (BSD
-2-Clause). The copied `include/` headers are from the library and stay BSD
-2-Clause.
+`gtest_suite/upstream/COPYING` and `test_case/programs/COPYING`), unlike the
+lz4 library itself (BSD 2-Clause). `test_case/` therefore contains GPL
+sources (`programs/`). In the suite, `upstream/lorem.c` and `upstream/lorem.h`
+are copies of `programs/` files (GPL-2.0-or-later); the copied `include/`
+headers and the library sources in `upstream/lib/` (`lz4.c`, `lz4hc.c`,
+`lz4frame.c`, `xxhash.c`, built into `checkFrame`) are from the library and
+stay BSD 2-Clause.
 
 ## Build
 
@@ -140,10 +248,12 @@ cmake --build build-ninja
 cmake -S test_case -B c_build -DCMAKE_BUILD_TYPE=Release
 cmake --build c_build -j
 cmake -S gtest_suite -B gtest_build -DCMAKE_BUILD_TYPE=Release \
-      -DTEST_LIB_PATH=$(pwd)/c_build/liblz4.so
+      -DTEST_LIB_PATH=$(pwd)/c_build/liblz4.so \
+      -DTEST_BIN_PATH=$(pwd)/c_build/lz4 -DTEST_BIN_NAME=lz4
 cmake --build gtest_build -j
 LD_LIBRARY_PATH=$(pwd)/c_build ./gtest_build/harvest_gtest
 
 # Through the repository runner (manifest-aware):
-harvest-bench run --suite gtest_suite --lib <path-to-your-liblz4.so>
+harvest-bench run --suite gtest_suite --lib <path-to-your-liblz4.so> \
+      --bin <path-to-your-lz4>
 ```

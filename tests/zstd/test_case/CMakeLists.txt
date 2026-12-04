@@ -2,20 +2,21 @@ cmake_minimum_required(VERSION 3.10)
 project(zstd C)
 set(CMAKE_C_STANDARD 99)
 
+# Library: libzstd.so, single-threaded (no ZSTD_MULTITHREAD).
 file(GLOB ZSTD_SOURCES
-    "src/common/*.c"
-    "src/compress/*.c"
-    "src/decompress/*.c"
-    "src/dictBuilder/*.c"
-    "src/deprecated/*.c"
-    "src/legacy/*.c"
+    "lib/common/*.c"
+    "lib/compress/*.c"
+    "lib/decompress/*.c"
+    "lib/dictBuilder/*.c"
+    "lib/deprecated/*.c"
+    "lib/legacy/*.c"
 )
 
 add_library(zstd SHARED ${ZSTD_SOURCES})
 
 target_include_directories(zstd
-    PUBLIC src/include
-    PRIVATE src src/common src/compress src/decompress src/dictBuilder src/deprecated src/legacy
+    PUBLIC lib/include
+    PRIVATE lib lib/common lib/compress lib/decompress lib/dictBuilder lib/deprecated lib/legacy
 )
 
 target_compile_definitions(zstd PRIVATE
@@ -25,3 +26,31 @@ target_compile_definitions(zstd PRIVATE
 )
 
 target_compile_options(zstd PRIVATE -w)
+
+# Command-line program: the `zstd` executable (all of programs/, as upstream's
+# CMake builds it), linked to the shared library above (upstream's CMake links
+# a static library by default) so that it uses the declared library artifact.
+# - Single-threaded like the library: no ZSTD_MULTITHREAD. A multi-threaded
+#   CLI sets ZSTD_c_nbWorkers, which this library rejects.
+# - No gzip, xz/lzma or lz4 format support (ZSTD_GZ*, ZSTD_LZMA*, ZSTD_LZ4*
+#   undefined), as in upstream's CMake default.
+# - The CLI uses library internals (POOL_*, XXH64 as ZSTD_XXH64, the
+#   static-linking-only API), which libzstd.so exports.
+# - zstdcli_trace.c defines the ZSTD_trace_* hooks; the library declares them
+#   weak and resolves them from the executable at load time, so --trace works.
+file(GLOB ZSTD_CLI_SOURCES "programs/*.c")
+
+add_executable(zstd_cli ${ZSTD_CLI_SOURCES})
+set_target_properties(zstd_cli PROPERTIES OUTPUT_NAME zstd)
+
+target_include_directories(zstd_cli PRIVATE
+    programs lib lib/common lib/compress lib/dictBuilder lib/legacy
+)
+
+target_compile_definitions(zstd_cli PRIVATE
+    ZSTD_LEGACY_SUPPORT=5
+    XXH_NAMESPACE=ZSTD_
+)
+
+target_compile_options(zstd_cli PRIVATE -w)
+target_link_libraries(zstd_cli PRIVATE zstd)

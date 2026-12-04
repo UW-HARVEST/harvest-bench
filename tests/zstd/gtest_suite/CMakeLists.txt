@@ -26,6 +26,15 @@ if(NOT DEFINED TEST_LIB_PATH)
   message(FATAL_ERROR "Pass -DTEST_LIB_PATH=/abs/path/to/libzstd.so (library under test)")
 endif()
 
+# Executable under test: the zstd command-line program (C build or
+# translation), and its name from the manifest (program.bin.name).
+if(NOT DEFINED TEST_BIN_PATH)
+  message(FATAL_ERROR "Pass -DTEST_BIN_PATH=/abs/path/to/zstd (executable under test)")
+endif()
+if(NOT DEFINED TEST_BIN_NAME)
+  message(FATAL_ERROR "Pass -DTEST_BIN_NAME=<program.bin.name in manifest.json> with TEST_BIN_PATH")
+endif()
+
 # Upstream test programs are included verbatim through glue TUs (glue/, 
 # see README.md). Support code compiled in per upstream's own *-dll recipes:
 # datagen/util/timefn (programs/), seqgen + external_matchfinder (tests/),
@@ -37,8 +46,6 @@ set(UPSTREAM_C_SOURCES
     glue/glue_zstream.c
     glue/glue_small_tests.c
     glue/glue_invalid_dicts.c
-    glue/glue_bigdict.c
-    glue/glue_large_dictionary.c
     glue/glue_mt_shim.c
     upstream/seqgen.c
     upstream/external_matchfinder.c
@@ -59,6 +66,7 @@ set(GLUE_CXX
 )
 
 add_executable(harvest_gtest
+    cli_tests.cc
     golden_tests.cc
     ${GLUE_CXX}
     upstream_tests.cc
@@ -80,5 +88,52 @@ target_compile_definitions(harvest_gtest PRIVATE
     XXH_STATIC_LINKING_ONLY
     ZSTD_STATIC_LINKING_ONLY
     "ZSTD_GTEST_DATA_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/upstream\""
+    "ZSTD_DATAGEN_PATH=\"$<TARGET_FILE:zstd_datagen>\""
+    "ZSTD_DECODECORPUS_PATH=\"$<TARGET_FILE:zstd_decodecorpus>\""
+    HARVEST_BIN_PATH="${TEST_BIN_PATH}"
+    HARVEST_BIN_NAME="${TEST_BIN_NAME}"
 )
 target_link_libraries(harvest_gtest PRIVATE GTest::gtest_main ${TEST_LIB_PATH} ${CMAKE_DL_LIBS})
+
+# Test helpers of the CLI tests, built in C from the upstream sources in
+# upstream/cli/ and upstream/ (programs/ support files shared with the library
+# tests). They use neither the library nor the executable under test.
+# datagen: tests/Makefile's recipe (programs/datagen.c, programs/lorem.c,
+# tests/datagencli.c, tests/loremOut.c).
+add_executable(zstd_datagen
+    upstream/datagen.c
+    upstream/cli/programs/lorem.c
+    upstream/cli/tests/datagencli.c
+    upstream/cli/tests/loremOut.c
+)
+set_target_properties(zstd_datagen PROPERTIES OUTPUT_NAME datagen)
+# upstream/lib resolves the "../lib/common/mem.h" includes of programs/.
+target_include_directories(zstd_datagen PRIVATE
+    upstream upstream/cli/programs upstream/cli/tests upstream/lib)
+target_compile_options(zstd_datagen PRIVATE -w)
+
+# decodecorpus: tests/Makefile's recipe. It includes compress/zstd_compress.c
+# and links the other library sources, so it carries its own copy of the
+# library (upstream/lib, the same sources as test_case/lib).
+file(GLOB DECODECORPUS_LIB_SOURCES
+    upstream/lib/common/*.c
+    upstream/lib/compress/*.c
+    upstream/lib/decompress/*.c
+    upstream/lib/dictBuilder/*.c
+)
+list(FILTER DECODECORPUS_LIB_SOURCES EXCLUDE REGEX "/compress/zstd_compress\\.c$")
+add_executable(zstd_decodecorpus
+    ${DECODECORPUS_LIB_SOURCES}
+    upstream/util.c
+    upstream/timefn.c
+    upstream/cli/tests/decodecorpus.c
+)
+set_target_properties(zstd_decodecorpus PROPERTIES OUTPUT_NAME decodecorpus)
+target_include_directories(zstd_decodecorpus PRIVATE
+    upstream/lib upstream/lib/common upstream/lib/compress upstream/lib/decompress
+    upstream/lib/dictBuilder upstream)
+target_compile_definitions(zstd_decodecorpus PRIVATE ZSTD_LEGACY_SUPPORT=0 DYNAMIC_BMI2=0)
+target_compile_options(zstd_decodecorpus PRIVATE -w)
+target_link_libraries(zstd_decodecorpus PRIVATE m)
+
+add_dependencies(harvest_gtest zstd_datagen zstd_decodecorpus)

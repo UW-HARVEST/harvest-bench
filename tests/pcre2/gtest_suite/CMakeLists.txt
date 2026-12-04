@@ -25,6 +25,13 @@ FetchContent_MakeAvailable(googletest)
 if(NOT DEFINED TEST_LIB_PATH)
   message(FATAL_ERROR "Pass -DTEST_LIB_PATH=/abs/path/to/libpcre2.so (library under test)")
 endif()
+# Executable under test: the pcre2grep program.
+if(NOT DEFINED TEST_BIN_PATH)
+  message(FATAL_ERROR "Pass -DTEST_BIN_PATH=/abs/path/to/pcre2grep (executable under test)")
+endif()
+if(NOT DEFINED TEST_BIN_NAME)
+  message(FATAL_ERROR "Pass -DTEST_BIN_NAME=<program.bin.name in manifest.json> with TEST_BIN_PATH")
+endif()
 
 # pcre2test.c unconditionally includes pcre2posix.h and calls regfree() at
 # exit, so the POSIX wrapper it expects has to be linkable even though none
@@ -49,13 +56,19 @@ set_target_properties(pcre2_posix_glue PROPERTIES
 add_executable(harvest_gtest
     upstream_tests.cc
     upstream/glue_pcre2test.c
+    grep_tests.cc
 )
 target_include_directories(harvest_gtest PRIVATE
     upstream
     upstream/include
+    glue
 )
 target_compile_definitions(harvest_gtest PRIVATE
     UPSTREAM_TESTDATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/upstream/testdata"
+    GREP_UPSTREAM_DIR="${CMAKE_CURRENT_SOURCE_DIR}/upstream/grep"
+    GREP_STANDIN_DIR="${CMAKE_CURRENT_SOURCE_DIR}/glue/grep_bin"
+    HARVEST_BIN_PATH="${TEST_BIN_PATH}"
+    HARVEST_BIN_NAME="${TEST_BIN_NAME}"
 )
 # Match the flags pcre2test.c is built with upstream (its own CMakeLists
 # does not compile it -Wall/-Werror): the file is not warning-clean under

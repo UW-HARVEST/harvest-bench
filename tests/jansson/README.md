@@ -16,7 +16,10 @@ no other adaptation code in the translation input. The translated Rust cdylib
 must therefore export the **full public C ABI** of the
 library. The test suite calls individual public symbols directly (parse,
 serialize, value/object/array APIs, `json_pack`/`json_unpack`/`json_sprintf`,
-copy/equal, custom allocators, dtoa-backed real formatting, ...).
+copy/equal, custom allocators, dtoa-backed real formatting, ...). The program is
+the library only (`gtest_suite/manifest.json`, `program` block, CMake target
+`jansson`): upstream installs no executable; `json_process` is a test driver and is
+part of the suite.
 
 ## Source Files
 

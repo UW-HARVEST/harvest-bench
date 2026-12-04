@@ -59,7 +59,9 @@ void js_gc(js_State *J, int report);
 void js_setlimit(js_State *J, int runlimit, int memlimit);
 
 int js_dostring(js_State *J, const char *source);
+int js_dofile(js_State *J, const char *filename);
 int js_ploadstring(js_State *J, const char *filename, const char *source);
+int js_ploadfile(js_State *J, const char *filename);
 int js_pcall(js_State *J, int n);
 int js_pconstruct(js_State *J, int n);
 
@@ -122,6 +124,7 @@ JS_NORETURN void js_urierror(js_State *J, const char *fmt, ...) JS_PRINTFLIKE(2,
 JS_NORETURN void js_throw(js_State *J);
 
 void js_loadstring(js_State *J, const char *filename, const char *source);
+void js_loadfile(js_State *J, const char *filename);
 
 void js_eval(js_State *J);
 void js_call(js_State *J, int n);

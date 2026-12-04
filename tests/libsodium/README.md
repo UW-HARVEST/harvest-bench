@@ -18,7 +18,10 @@ library. The test suite links against the public symbols directly
 (`crypto_box`, `crypto_secretbox`, `crypto_sign` (Ed25519), `crypto_aead_*`,
 `crypto_generichash` (BLAKE2b), SHA-2/SHA-3, `crypto_pwhash` (Argon2/scrypt),
 `crypto_scalarmult` (X25519), `crypto_kx`, `crypto_kem` (ML-KEM-768, X-Wing),
-`randombytes`, `sodium_*` utilities, ...).
+`randombytes`, `sodium_*` utilities, ...). The program is the library only
+(`gtest_suite/manifest.json`, `program` block, CMake target `sodium`): upstream
+installs no executable; the known-answer programs of `test/default/` are test drivers
+and are all part of the suite.
 
 ## Source Files
 

@@ -24,7 +24,8 @@
 //                      hard kill.
 //
 // Behavior:
-//   - stdin is the given bytes or /dev/null, never the test's own stdin.
+//   - stdin is the given bytes, a given file, or /dev/null, never the test's
+//     own stdin.
 //   - stdin, stdout and stderr are pumped together with poll(), so large
 //     input and output cannot deadlock. Captured output is capped per
 //     stream; overflow is reported.
@@ -35,7 +36,11 @@
 //     pipes.
 //   - Minimal environment: PATH, HOME, TMPDIR, LC_ALL=C, LANG=C, TZ=UTC, and
 //     LD_LIBRARY_PATH passed through, plus per-request overrides. No core
-//     files.
+//     files. The fixed PATH contains /usr/bin, where a system copy of the
+//     program may be installed: a run that lets a script or the executable
+//     find the program under test through PATH must put a suite-private
+//     directory with links to the executable under test first in PATH
+//     (Request::env).
 //   - SIGPIPE is ignored in the test process (writing to an executable that
 //     closed its stdin returns EPIPE) and restored to default in the child.
 //   - If the executable cannot be started, the child prints the reason to
@@ -44,8 +49,23 @@
 // Optional per-request hooks:
 //   Request::exe     runs this file instead of HARVEST_BIN_PATH (for example a
 //                    copy of the executable in another directory); argv[0] is
-//                    still HARVEST_BIN_NAME. It must be an absolute path: it
-//                    is resolved after the change to the working directory.
+//                    still HARVEST_BIN_NAME unless Request::argv0 is set. It
+//                    must be an absolute path: it is resolved after the change
+//                    to the working directory.
+//   Request::stdin_file  opens this file as stdin instead of passing
+//                    stdin_data through a pipe, as a shell does for `< file`:
+//                    the executable sees a regular, seekable file. A relative
+//                    path is resolved against the run's working directory.
+//   Request::stdout_file  sends stdout to this file instead of capturing it
+//                    (Result::out stays empty), as a shell does for `> file`,
+//                    or for `>> file` with Request::stdout_append: the
+//                    executable sees a regular, seekable file. A relative
+//                    path is resolved against the run's working directory.
+//   Request::argv0   the argv[0] the executable receives instead of
+//                    HARVEST_BIN_NAME, for a program that changes its behavior
+//                    by the name it is started under (an alias such as
+//                    `lz4cat` for `lz4`). Use it only for names that the
+//                    program itself checks.
 //   Request::watch   is called while the executable runs, about every 50 ms
 //                    and after each read, with the output so far. Returning
 //                    false stops the run as a timeout does (SIGKILL to the
@@ -89,11 +109,15 @@ struct Result;
 struct Request {
   std::vector<std::string> args;           // argv[1..]
   std::optional<std::string> stdin_data;   // nullopt = /dev/null
+  std::string stdin_file;                  // nonempty: this file is stdin
+  std::string stdout_file;                 // nonempty: stdout goes to this file
+  bool stdout_append = false;              // with stdout_file: append, not truncate
   std::string cwd;                         // empty = fresh scratch directory
   std::map<std::string, std::string> env;  // overrides and additions
   double timeout_secs = 0;                 // 0 = the default (see above)
   size_t max_output = 64u << 20;           // per stream
   std::string exe;                         // empty = HARVEST_BIN_PATH
+  std::string argv0;                       // empty = HARVEST_BIN_NAME
   std::function<bool(const Result&)> watch;  // false = stop the run
 };
 
@@ -139,6 +163,17 @@ inline void set_nonblock(int fd) { fcntl(fd, F_SETFL, fcntl(fd, F_GETFL) | O_NON
 inline std::string& owned_root() {
   static std::string root;
   return root;
+}
+
+// In the child after fork: reports the failed step on stderr and exits with
+// 127.
+[[noreturn]] inline void child_fail(const char* step, const char* what) {
+  const char* reason = strerror(errno);
+  for (const char* part : {step, what, ": ", reason, "\n"}) {
+    ssize_t ignored = write(2, part, strlen(part));
+    (void)ignored;
+  }
+  _exit(127);
 }
 
 inline void remove_owned_root() {
@@ -221,7 +256,7 @@ inline Result run(const Request& req) {
 
   // Everything the child needs is built before fork: no allocation after.
   std::vector<std::string> argv_s;
-  argv_s.push_back(name());
+  argv_s.push_back(req.argv0.empty() ? std::string(name()) : req.argv0);
   argv_s.insert(argv_s.end(), req.args.begin(), req.args.end());
   std::vector<char*> argv;
   for (auto& a : argv_s) argv.push_back(const_cast<char*>(a.c_str()));
@@ -233,6 +268,14 @@ inline Result run(const Request& req) {
   envp.push_back(nullptr);
 
   const char* exe = req.exe.empty() ? path() : req.exe.c_str();
+  std::string stdin_path;
+  if (!req.stdin_file.empty())
+    stdin_path = req.stdin_file[0] == '/' ? req.stdin_file : r.cwd + "/" + req.stdin_file;
+  std::string stdout_path;
+  if (!req.stdout_file.empty())
+    stdout_path = req.stdout_file[0] == '/' ? req.stdout_file : r.cwd + "/" + req.stdout_file;
+  const int stdout_flags =
+      O_WRONLY | O_CREAT | O_CLOEXEC | (req.stdout_append ? O_APPEND : O_TRUNC);
   std::signal(SIGPIPE, SIG_IGN);
 
   int in_p[2], out_p[2], err_p[2];
@@ -250,25 +293,23 @@ inline Result run(const Request& req) {
   if (pid == 0) {
     // Child: async-signal-safe calls only.
     std::signal(SIGPIPE, SIG_DFL);  // an ignored disposition survives exec
-    int stdin_fd = req.stdin_data ? in_p[0] : open("/dev/null", O_RDONLY | O_CLOEXEC);
+    dup2(err_p[1], 2);  // first, so that the errors below are captured
+    const char* stdin_name = !stdin_path.empty() ? stdin_path.c_str() : "/dev/null";
+    int stdin_fd = req.stdin_data && stdin_path.empty() ? in_p[0]
+                                                        : open(stdin_name, O_RDONLY | O_CLOEXEC);
+    if (stdin_fd < 0) detail::child_fail("open ", stdin_name);
     dup2(stdin_fd, 0);
-    dup2(out_p[1], 1);
-    dup2(err_p[1], 2);
+    int stdout_fd = out_p[1];
+    if (!stdout_path.empty()) {
+      stdout_fd = open(stdout_path.c_str(), stdout_flags, 0666);
+      if (stdout_fd < 0) detail::child_fail("open ", stdout_path.c_str());
+    }
+    dup2(stdout_fd, 1);
     struct rlimit no_core = {0, 0};
     setrlimit(RLIMIT_CORE, &no_core);
-    const char* step = "chdir ";
-    const char* what = r.cwd.c_str();
-    if (chdir(r.cwd.c_str()) == 0) {
-      execve(exe, argv.data(), envp.data());
-      step = "exec ";
-      what = exe;
-    }
-    const char* reason = strerror(errno);
-    for (const char* part : {step, what, ": ", reason, "\n"}) {
-      ssize_t ignored = write(2, part, strlen(part));
-      (void)ignored;
-    }
-    _exit(127);
+    if (chdir(r.cwd.c_str()) != 0) detail::child_fail("chdir ", r.cwd.c_str());
+    execve(exe, argv.data(), envp.data());
+    detail::child_fail("exec ", exe);
   }
 
   close(in_p[0]);
@@ -276,7 +317,7 @@ inline Result run(const Request& req) {
   close(err_p[1]);
 
   int in_fd = in_p[1];
-  if (!req.stdin_data || req.stdin_data->empty()) {
+  if (!stdin_path.empty() || !req.stdin_data || req.stdin_data->empty()) {
     close(in_fd);
     in_fd = -1;
   } else {

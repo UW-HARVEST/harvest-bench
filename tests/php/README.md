@@ -62,6 +62,11 @@ counts as a failure (the suite lists only tests that run on this build).
 The suite must run as a user that is not root: as root, 30 listed tests that check file
 permissions skip (root can read and write every file), which counts as a failure.
 
+`ext/standard/tests/file/bug81145.phpt` copies a file larger than 4 GB and needs about 8.5 GB of
+free disk in the scratch directory. Its `SKIPIF` skips when less than 0x220000000 bytes are free,
+which counts as a failure: on a host with less free disk this test fails for the C build and a
+translation alike.
+
 `manifest.json`: 216 `suite` invocations, each a name-prefix group of at most 296 tests (one process
 per group, since 11,074 processes would each copy a test tree).
 

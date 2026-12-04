@@ -26,6 +26,14 @@ if(NOT DEFINED TEST_LIB_PATH)
   message(FATAL_ERROR "Pass -DTEST_LIB_PATH=/abs/path/to/liblz4.so (library under test)")
 endif()
 
+# Executable under test: the lz4 command-line program.
+if(NOT DEFINED TEST_BIN_PATH)
+  message(FATAL_ERROR "Pass -DTEST_BIN_PATH=/abs/path/to/lz4 (executable under test)")
+endif()
+if(NOT DEFINED TEST_BIN_NAME)
+  message(FATAL_ERROR "Pass -DTEST_BIN_NAME=<program.bin.name in manifest.json> with TEST_BIN_PATH")
+endif()
+
 # Upstream lz4 test programs, included verbatim through glue TUs that rename
 # main() and expose deterministic entry points (see ../README.md).
 set(UPSTREAM_GLUE
@@ -62,3 +70,45 @@ target_include_directories(harvest_gtest PRIVATE
     upstream/include
 )
 target_link_libraries(harvest_gtest PRIVATE GTest::gtest_main ${TEST_LIB_PATH} ${CMAKE_DL_LIBS})
+
+# Test helpers of the upstream command-line tests, built from the unchanged
+# upstream sources with the flags of upstream's tests/Makefile. They are C
+# programs of the suite, not artifacts under test: datagen generates the
+# test data and does not use the lz4 library; checkFrame links a private
+# copy of the library sources (upstream/lib), never the library under test.
+add_executable(lz4_datagen
+    upstream/datagen.c
+    upstream/datagencli.c
+    upstream/loremOut.c
+    upstream/lorem.c
+)
+target_include_directories(lz4_datagen PRIVATE upstream upstream/include)
+target_compile_definitions(lz4_datagen PRIVATE XXH_NAMESPACE=LZ4_ NDEBUG)
+target_compile_options(lz4_datagen PRIVATE -w)
+set_target_properties(lz4_datagen PROPERTIES OUTPUT_NAME datagen)
+
+add_library(lz4_checkframe_lib STATIC
+    upstream/lib/lz4.c
+    upstream/lib/lz4hc.c
+    upstream/lib/lz4frame.c
+    upstream/lib/xxhash.c
+)
+target_include_directories(lz4_checkframe_lib PRIVATE upstream/include upstream/lib)
+target_compile_definitions(lz4_checkframe_lib PRIVATE XXH_NAMESPACE=LZ4_)
+target_compile_options(lz4_checkframe_lib PRIVATE -w)
+
+add_executable(lz4_checkframe upstream/checkFrame.c)
+target_include_directories(lz4_checkframe PRIVATE upstream upstream/include)
+target_compile_definitions(lz4_checkframe PRIVATE XXH_NAMESPACE=LZ4_)
+target_compile_options(lz4_checkframe PRIVATE -w)
+target_link_libraries(lz4_checkframe PRIVATE lz4_checkframe_lib)
+set_target_properties(lz4_checkframe PROPERTIES OUTPUT_NAME checkFrame)
+
+target_sources(harvest_gtest PRIVATE cli_tests.cc)
+add_dependencies(harvest_gtest lz4_datagen lz4_checkframe)
+target_compile_definitions(harvest_gtest PRIVATE
+    HARVEST_BIN_PATH="${TEST_BIN_PATH}"
+    HARVEST_BIN_NAME="${TEST_BIN_NAME}"
+    LZ4_DATAGEN_PATH="$<TARGET_FILE:lz4_datagen>"
+    LZ4_CHECKFRAME_PATH="$<TARGET_FILE:lz4_checkframe>"
+    LZ4_GOLDEN_SKIP_PATH="${CMAKE_CURRENT_SOURCE_DIR}/upstream/goldenSamples/skip.bin")

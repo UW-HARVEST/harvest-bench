@@ -15,7 +15,8 @@ The complete libpng library for C-to-Rust translation. `test_case/` contains
 other adaptation code in the translation input. The translated Rust cdylib must
 export the **full public C ABI** of the library (`png_create_read_struct`,
 `png_read_info`, `png_read_image`, `png_create_write_struct`, `png_write_*`,
-`png_set_*` transform setup, `png_get_*`, ...).
+`png_set_*` transform setup, `png_get_*`, ...). The program is the library only
+(`gtest_suite/manifest.json`, `program` block, CMake target `png`).
 
 **zlib dependency.** libpng does not implement DEFLATE — it calls zlib to
 (de)compress the image `IDAT` stream. The C reference build links the system
@@ -170,6 +171,9 @@ denominator, which would let an early crash score better than a late one.
   compressor and would differ for a translation using a different (valid) zlib.
 
 ## Excluded
+
+- `pngfix` and `png-fix-itxt` (`contrib/tools/`) — upstream installs these tools, but
+  upstream has no tests for them.
 
 - `pngtest.c` — its byte-for-byte re-encode comparison is compressor-sensitive
   (a translation using a different zlib produces different, still-valid bytes),
