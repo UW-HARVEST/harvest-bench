@@ -159,4 +159,4 @@ REVISION
        Last updated: 19 January 2024
        Copyright (c) 1997-2018 University of Cambridge.
 
-PCRE2 10.48-DEV                            19 January 2024                         PCRE2SERIALIZE(3)
+PCRE2 10.49                                19 January 2024                         PCRE2SERIALIZE(3)

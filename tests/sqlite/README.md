@@ -15,6 +15,11 @@ tests. Each test has a fresh interpreter, database and working directory.
 - **Tests**: SQLite commit `924626e603a36cc48ce87bc3a3eeddc61af1a72f` (Fossil
   `86bc7c8648fa6df303cd6953e377227d8a778b7becca984332bb6f623cb52cec`), a
   3.54.0 development snapshot. See `gtest_suite/upstream/README.md`.
+- **Base version**: the engine is DARPA's adaptation of SQLite trunk check-in
+  `924626e6` (2026-07-27, between the releases 3.53.0 and 3.54.0). Its sources report
+  3.54.0 (`include/sqlite3.h`), and the Test-Corpus `P03_sqlite/sqlite/VERSION` file
+  names this check-in. The suite's upstream tests come from the same check-in. The
+  engine is DARPA's, so the test case cannot move to a release.
 
 The engine and shell differ from upstream SQLite (see Adaptations, Engine).
 The tests are therefore upstream tests that do not depend on the removed or

@@ -4,7 +4,8 @@
 
 - **Project**: [PCRE2](https://github.com/PCRE2Project/pcre2) — Perl-Compatible Regular
   Expressions, version 2 API
-- **Version**: 10.48-DEV (per `PCRE2_MAJOR`/`PCRE2_MINOR`/`PCRE2_PRERELEASE` in `pcre2.h`)
+- **Version**: 10.49 (per `PCRE2_MAJOR`/`PCRE2_MINOR` in `pcre2.h`), release tag `pcre2-10.49`,
+  commit `6f9d7c1`
 - **License**: BSD-3-Clause-with-exception (library and test driver). The `testdata/`
   directory is public domain — see `gtest_suite/upstream/README.md` for details.
 - **Author**: Philip Hazel (original author). Nicholas Wilson and Zoltán Herczeg
@@ -70,18 +71,18 @@ Changes made to the upstream source to fit the test corpus:
 
 | File | Lines | Role |
 |---|---|---|
-| `pcre2_compile.c` + `pcre2_compile.h` | 11,706 | Pattern compiler (main entry point) |
+| `pcre2_compile.c` + `pcre2_compile.h` | 11,768 | Pattern compiler (main entry point) |
 | `pcre2_compile_cgroup.c` | 632 | Compiler: capture-group bookkeeping |
-| `pcre2_compile_class.c` | 2,770 | Compiler: character-class parsing |
+| `pcre2_compile_class.c` | 2,779 | Compiler: character-class parsing |
 | `pcre2_auto_possess.c` | 1,416 | Compiler: auto-possessification optimization |
-| `pcre2_convert.c` | 1,261 | Compiler: glob/POSIX pattern conversion |
+| `pcre2_convert.c` | 1,263 | Compiler: glob/POSIX pattern conversion |
 | `pcre2_study.c` | 2,086 | Compiler: pattern study / minimum-length analysis |
-| `pcre2_match.c` | 8,254 | Backtracking matcher (main runtime entry point) |
-| `pcre2_dfa_match.c` | 4,134 | Alternative DFA-based matcher |
+| `pcre2_match.c` | 8,231 | Backtracking matcher (main runtime entry point) |
+| `pcre2_dfa_match.c` | 4,164 | Alternative DFA-based matcher |
 | `pcre2_match_data.c` + `pcre2_match_next.c` | 355 | Match-data (ovector) management |
 | `pcre2_substitute.c` | 1,795 | `pcre2_substitute()` |
-| `pcre2_substring.c` | 553 | Captured-substring extraction |
-| `pcre2_jit_compile.c` | 14,431 | JIT compiler (compiled in; inert — `SUPPORT_JIT` is off) |
+| `pcre2_substring.c` | 554 | Captured-substring extraction |
+| `pcre2_jit_compile.c` | 14,442 | JIT compiler (compiled in; inert — `SUPPORT_JIT` is off) |
 | `pcre2_ucd.c` + `pcre2_ucptables_inc.h` | 7,444 | Unicode character-property tables (static data) |
 | `pcre2_xclass.c` | 547 | Extended (Unicode-aware) character-class matching |
 | `pcre2_valid_utf.c` | 397 | UTF-8 validation |
@@ -99,12 +100,12 @@ Changes made to the upstream source to fit the test corpus:
 | `pcre2_serialize.c` | 295 | Compiled-pattern (de)serialization |
 | `pcre2_string_utils.c` | 199 | String utility helpers |
 | `pcre2_chkdint.c` | 94 | Checked integer-overflow arithmetic |
-| `pcre2_internal.h` + `pcre2_intmodedep.h` + `pcre2_ucp.h` + `pcre2_util.h` | 4,066 | Private headers |
-| `pcre2_jit_*_inc.h` + `pcre2_printint_inc.h` | 6,320 | JIT/debug source fragments (`#include`d, not compiled standalone) |
+| `pcre2_internal.h` + `pcre2_intmodedep.h` + `pcre2_ucp.h` + `pcre2_util.h` | 4,068 | Private headers |
+| `pcre2_jit_*_inc.h` + `pcre2_printint_inc.h` | 6,357 | JIT/debug source fragments (`#include`d, not compiled standalone) |
 | `config.h` | 497 | From `config.h.generic` (see Adaptation Layer) |
 | `include/pcre2.h` | 1,080 | Public API, from `pcre2.h.generic` |
-| **Library total** | **~73,700** | |
-| `pcre2grep.c` | 4,687 | The `pcre2grep` program (target `pcre2grep`) |
+| **Library total** | **~73,800** | |
+| `pcre2grep.c` | 4,774 | The `pcre2grep` program (target `pcre2grep`) |
 
 ## API Documentation: `test_case/doc/`
 
@@ -113,9 +114,8 @@ library. `pcre2.h` lists the option bits but not the rules for them, for
 example which options `PCRE2_LITERAL` allows or which options `pcre2_match`
 accepts.
 
-- **Source**: PCRE2 commit `ff92e0b` (`git describe` pcre2-10.47-57-gff92e0b9,
-  10.48-DEV). This is the commit whose library files are identical to
-  `test_case/`.
+- **Source**: PCRE2 release tag `pcre2-10.49` (commit `6f9d7c1`), the commit whose
+  library files are identical to `test_case/`.
 - **Files**: these man pages, rendered to plain text: `pcre2api`,
   `pcre2syntax`, `pcre2limits`, `pcre2matching`, `pcre2partial`, `pcre2jit`,
   `pcre2convert`, `pcre2serialize`, `pcre2unicode`; and `LICENCE.md`. Render
@@ -151,18 +151,18 @@ shared library and the `pcre2grep` executable (C build or translation). See
 There is no hand-written vector suite here. The upstream `pcre2test` data files
 already give comprehensive, byte-exact-verifiable coverage on their own.
 
-### `pcre2grep` tests (189)
+### `pcre2grep` tests (194)
 
 `grep_tests.cc` runs the upstream script `RunGrepTest` (unchanged, in
 `upstream/grep/`, with the 27 `testdata/grep*` files it reads, also unchanged) once per
 process, with the executable under test as `$pcre2grep`. The script runs `pcre2grep`
-278 times: file and directory handling with include and exclude rules, binary files,
+308 times: file and directory handling with include and exclude rules, binary files,
 context lines, counting and listing modes, colour, pattern files, multiline mode,
 newline conventions, UTF-8, callout scripts (some run `/bin/echo` through fork and
 exec), `.gz` input, and error messages and exit codes. Each run's output and exit code
 go into a file that the script compares with an expected file per section.
 
-- `Blocks/GrepMain.Matches/Test1` ... `Test160` (160), `Blocks/GrepUtf8.*` (U1–U10),
+- `Blocks/GrepMain.Matches/Test1` ... `Test161` (161), `Blocks/GrepUtf8.*` (U1–U14),
   `Blocks/GrepNewline.*` (N1–N8), `Blocks/GrepNewlineUtf8.*` (UN2; the script
   overwrites the output of UN1, so the expected file has only UN2), `Blocks/GrepCallout.*`
   (6), `Blocks/GrepCalloutUtf8.*` (2), `Blocks/GrepGzip.Matches/Whole` (1): each compares
@@ -238,4 +238,4 @@ vary by platform: macOS builds `libpcre2.dylib` and needs `DYLD_LIBRARY_PATH`
 instead.
 
 **Verification status**: both `test_case` and `gtest_suite` build cleanly, and all 14
-ported `pcre2test` tests and all 189 `pcre2grep` tests pass against the C build.
+ported `pcre2test` tests and all 194 `pcre2grep` tests pass against the C build.

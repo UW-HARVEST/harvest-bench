@@ -3,7 +3,8 @@
 ## Source
 
 - **Project**: MuJS — a lightweight, embeddable Javascript interpreter written in portable C99
-- **Version**: v1.3.8 (per `JS_VERSION_MAJOR`/`JS_VERSION_MINOR`/`JS_VERSION_PATCH` in `mujs.h`)
+- **Version**: 1.3.11, release tag `1.3.11`, commit `01a75ff`. Upstream did not update
+  `JS_VERSION_MAJOR`/`JS_VERSION_MINOR`/`JS_VERSION_PATCH` in `mujs.h` for this release: they say 1.3.8.
 - **License**: see the upstream project. The formatting pass removed the original
   `COPYING` file and did not transcribe it here. Verify the license against upstream
   before you rely on this note.
@@ -57,19 +58,19 @@ mujs.
 |---|---|---|
 | `jslex.c` | 881 | Lexer |
 | `jsparse.c` | 1,065 | Parser |
-| `jscompile.c` | 1,428 | Bytecode compiler |
-| `jsrun.c` | 2,097 | Bytecode interpreter |
+| `jscompile.c` | 1,427 | Bytecode compiler |
+| `jsrun.c` | 2,103 | Bytecode interpreter |
 | `jsstate.c` | 334 | Interpreter state, `js_newstate`, `js_dostring`, `js_loadfile`, `js_dofile` |
 | `jsvalue.c` | 708 | Value representation |
 | `jsobject.c` | 564 | Object model |
 | `jsproperty.c` | 341 | Property access |
 | `jsarray.c` | 870 | `Array` prototype |
-| `jsstring.c` | 866 | `String` prototype |
+| `jsstring.c` | 869 | `String` prototype |
 | `jsdate.c` | 861 | `Date` prototype |
 | `jsnumber.c` | 198 | `Number` prototype |
 | `jsboolean.c` | 38 | `Boolean` prototype |
 | `jsmath.c` | 194 | `Math` object |
-| `jsregexp.c` | 234 | `RegExp` prototype |
+| `jsregexp.c` | 240 | `RegExp` prototype |
 | `jsfunction.c` | 231 | `Function` prototype |
 | `jsbuiltin.c` | 249 | Global built-in functions |
 | `json.c` | 422 | `JSON.parse` / `JSON.stringify` |
@@ -78,20 +79,19 @@ mujs.
 | `jserror.c` | 140 | Error objects |
 | `jsrepr.c` | 285 | `repr()` / source printing |
 | `jsintern.c` | 137 | String interning |
-| `regexp.c` | 1,277 | Regex engine |
+| `regexp.c` | 1,287 | Regex engine |
 | `utf.c` | 305 | UTF-8 helpers |
 | `include/mujs.h` | 253 | Public API |
-| **Total** | **~15,050** | |
+| **Total** | **~15,070** | |
 
 ## API Documentation: `test_case/doc/`
 
 Upstream API documentation for the agents that translate and verify this
 library. `mujs.h` has almost no comments.
 
-- **Source**: [MuJS on Codeberg](https://codeberg.org/ccxvii/mujs), commit
-  `e892c9f` (2026-05-06, 19 commits after tag 1.3.8; the version macros still
-  say 1.3.8). This is the commit whose library files match `test_case/`. The files are
-  verbatim.
+- **Source**: [MuJS on Codeberg](https://codeberg.org/ccxvii/mujs), release tag
+  `1.3.11` (commit `01a75ff`), the commit whose library files match `test_case/`. The
+  files are verbatim.
 - **Files**: `doc/reference.html` (the C API reference) and `doc/COPYING`
   (ISC).
 - **Known gap**: the reference is older than the code. It does not describe about 30

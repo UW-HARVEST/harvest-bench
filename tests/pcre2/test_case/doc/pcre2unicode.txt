@@ -407,4 +407,4 @@ REVISION
        Last updated: 27 November 2024
        Copyright (c) 1997-2024 University of Cambridge.
 
-PCRE2 10.48-DEV                           27 November 2024                           PCRE2UNICODE(3)
+PCRE2 10.49                               27 November 2024                           PCRE2UNICODE(3)

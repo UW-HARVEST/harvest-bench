@@ -1,7 +1,7 @@
 # Upstream PCRE2 test driver (ported)
 
 Verbatim copies from the PCRE2 repository, tag/checkout matching `test_case/`'s
-10.48-DEV source, wrapped for GoogleTest via `glue_pcre2test.c`. `pcre2test.c`
+10.49 source, wrapped for GoogleTest via `glue_pcre2test.c`. `pcre2test.c`
 itself is **unmodified**. The glue TU includes it with `main` renamed and
 exposes a deterministic `harvest_pcre2test(argc, argv)` entry point that
 `../upstream_tests.cc` calls once per RunTest-equivalent numbered test.

@@ -25,7 +25,7 @@
     {
       "mode": "suite",
       "filter": "Pcre2FileRun.Test2ApiErrorsInternals:Blocks/Test2ApiErrorsInternals.*",
-      "budget": 1.5
+      "budget": 1.7
     },
     {
       "mode": "suite",

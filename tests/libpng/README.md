@@ -3,7 +3,7 @@
 ## Source
 
 - **Project**: [libpng](https://github.com/pnggroup/libpng) — the official PNG reference library
-- **Version**: libpng16 branch
+- **Version**: 1.6.59, release tag `v1.6.59`, commit `cd952f4`
 - **License**: PNG Reference Library License (libpng license, permissive)
 - **Dependency**: libpng calls **zlib** for DEFLATE (it does not implement compression itself)
 
@@ -39,9 +39,8 @@ Upstream API documentation for the agents that translate and verify this
 library. `png.h` does not state some API contracts, for example the legal bit
 depths for each color type or the default user limits.
 
-- **Source**: libpng commit `cae4745` (branch `libpng16`, `git describe`
-  v1.6.58-9-gcae4745). This is the commit whose library files are identical
-  to `test_case/`.
+- **Source**: libpng release tag `v1.6.59` (commit `cd952f4`), the commit whose
+  library files are identical to `test_case/`.
 - **Files**: `doc/libpng-manual.txt`, verbatim. The license is the same as for
   the library (`test_case/LICENSE`).
 - **Not included**: `libpng.3` (the same text as the manual), `png.5`, and

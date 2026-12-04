@@ -66,4 +66,4 @@ REVISION
        Last updated: 03 September 2025
        Copyright (c) 1997-2023 University of Cambridge.
 
-PCRE2 10.48-DEV                           03 September 2025                           PCRE2LIMITS(3)
+PCRE2 10.49                               03 September 2025                           PCRE2LIMITS(3)

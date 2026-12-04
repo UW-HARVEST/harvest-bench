@@ -655,4 +655,4 @@ REVISION
        Last updated: 14 October 2025
        Copyright (c) 1997-2024 University of Cambridge.
 
-PCRE2 10.48-DEV                            14 October 2025                            PCRE2SYNTAX(3)
+PCRE2 10.49                                14 October 2025                            PCRE2SYNTAX(3)

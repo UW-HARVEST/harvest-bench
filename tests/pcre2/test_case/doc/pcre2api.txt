@@ -3646,7 +3646,7 @@ AUTHOR
 
 REVISION
 
-       Last updated: 29 October 2025
+       Last updated: 08 December 2025
        Copyright (c) 1997-2024 University of Cambridge.
 
-PCRE2 10.48-DEV                            29 October 2025                               PCRE2API(3)
+PCRE2 10.49                               08 December 2025                               PCRE2API(3)

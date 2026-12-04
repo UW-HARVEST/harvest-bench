@@ -340,10 +340,11 @@ JIT FAST PATH API
 
        The fast path function is called pcre2_jit_match(), and it takes exactly the same arguments
        as pcre2_match(). However, the subject string must be specified with a length;
-       PCRE2_ZERO_TERMINATED is not supported. Unsupported option bits (for example, PCRE2_ANCHORED
-       and PCRE2_ENDANCHORED) are ignored, as is the PCRE2_NO_JIT option. The return values are also
-       the same as for pcre2_match(), plus PCRE2_ERROR_JIT_BADOPTION if a matching mode (partial or
-       complete) is requested that was not compiled.
+       PCRE2_ZERO_TERMINATED is not supported. Unsupported option bits (for example, PCRE2_ANCHORED,
+       PCRE2_ENDANCHORED, and PCRE2_COPY_MATCHED_SUBJECT) are ignored, as is the PCRE2_NO_JIT
+       option. The return values are also the same as for pcre2_match(), plus
+       PCRE2_ERROR_JIT_BADOPTION if a matching mode (partial or complete) is requested that was not
+       compiled.
 
        When you call pcre2_match(), as well as testing for invalid options, a number of other sanity
        checks are performed on the arguments. For example, if the subject pointer is NULL but the
@@ -369,7 +370,7 @@ AUTHOR
 
 REVISION
 
-       Last updated: 22 August 2024
+       Last updated: 08 August 2026
        Copyright (c) 1997-2024 University of Cambridge.
 
-PCRE2 10.48-DEV                            22 August 2024                                PCRE2JIT(3)
+PCRE2 10.49                                08 August 2026                                PCRE2JIT(3)

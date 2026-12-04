@@ -4,6 +4,13 @@
 
 - **Project**: [libsodium](https://github.com/jedisct1/libsodium) — modern, easy-to-use software library for encryption, decryption, signatures, password hashing, and more
 - **Version**: 1.0.23 (library version 30.0)
+- **Snapshot**: libsodium master commit `7014b204` (2026-07-12). The sources say 1.0.23,
+  which has no release tag, and no release follows this commit. The nearest release,
+  1.0.22, is on the `stable` branch, which diverged from master in 2019. It lacks the
+  hash-to-curve functions (`crypto_core_ed25519_from_string`,
+  `crypto_core_ristretto255_from_string`, ...) and master's cofactored Ed25519
+  verification, which the suite tests (`core_ed25519_h2c`, `core_ristretto255_h2c`,
+  `sign2`), so the test case stays on this commit.
 - **License**: ISC (library and tests)
 - **Author**: Frank Denis
 

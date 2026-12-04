@@ -545,10 +545,13 @@ static void js_pushrune(js_State *J, Rune rune)
 void jsR_unflattenarray(js_State *J, js_Object *obj) {
 	if (obj->type == JS_CARRAY && obj->u.a.simple) {
 		js_Property *ref;
-		int i;
+		volatile int i;
+		int k;
 		char name[32];
 		if (js_try(J)) {
-			obj->properties = NULL;
+			/* delete any array entries that were migrated to the property tree */
+			for (k = 0; k < i; ++k)
+				jsV_delproperty(J, obj, js_itoa(name, i));
 			js_throw(J);
 		}
 		for (i = 0; i < obj->u.a.flat_length; ++i) {
@@ -670,6 +673,7 @@ static void jsR_getindex(js_State *J, js_Object *obj, int k)
 static void jsR_setarrayindex(js_State *J, js_Object *obj, int k, js_Value *value)
 {
 	int newlen = k + 1;
+	assert(obj->type == JS_CARRAY);
 	assert(obj->u.a.simple);
 	assert(k >= 0);
 	if (newlen > JS_ARRAYLIMIT)
@@ -1566,8 +1570,10 @@ static int jsR_isindex(js_State *J, int idx, int *k)
 {
 	js_Value *v = stackidx(J, idx);
 	if (v->t.type == JS_TNUMBER) {
-		*k = v->u.number;
-		return *k == v->u.number && *k >= 0;
+		if (v->u.number >= 0 && v->u.number <= INT_MAX) {
+			*k = v->u.number;
+			return *k == v->u.number;
+		}
 	}
 	return 0;
 }

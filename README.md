@@ -43,19 +43,19 @@ GoogleTest at configure time and needs no files outside its directory.
 |---|---|---:|---|---:|---:|---:|
 | jansson | 2.15.0 | 10.0 | lib | 135 | 135 | 0 |
 | lz4 | 1.10.0 | 11.9 | lib+bin | 149 | 58 | 91 |
-| mujs | 1.3.8 (untagged) | 16.0 | lib | 260 | 260 | 0 |
-| libpng | 1.6.59.git (untagged) | 24.4 | lib | 6,521 | 6,521 | 0 |
-| libsodium | 1.0.23 (untagged) | 41.4 | lib | 104 | 104 | 0 |
-| pcre2 | 10.48-DEV (untagged) | 55.3 | lib+bin | 7,542 | 7,353 | 189 |
+| mujs | 1.3.11 | 16.0 | lib | 260 | 260 | 0 |
+| libpng | 1.6.59 | 24.5 | lib | 6,521 | 6,521 | 0 |
+| libsodium | 1.0.23 (snapshot 7014b204) | 41.4 | lib | 104 | 104 | 0 |
+| pcre2 | 10.49 | 55.4 | lib+bin | 7,555 | 7,361 | 194 |
 | zstd | 1.5.7 | 58.8 | lib+bin | 415 | 310 | 105 |
 | gsl | 2.8 | 165.9 | lib+bin | 70 | 57 | 13 |
-| sqlite | 3.54.0 (untagged) | 178.5 | lib+bin | 1,278 | 1,188 | 90 |
+| sqlite | 3.54.0 (snapshot 924626e6) | 178.5 | lib+bin | 1,278 | 1,188 | 90 |
 | tcl | 9.1.0 | 218.6 | bin | 46,812 | 0 | 46,812 |
 | php | 8.4.27 | 453.1 | bin | 11,074 | 0 | 11,074 |
 
-Version: the version that the sources of `test_case/` report (the version
-macros or strings of the program); "untagged" marks a snapshot between
-releases. k SLOC: thousands of code lines (no blanks, no comments) of the C
+Version: the upstream release of the sources of `test_case/`; for sources that
+are not a release, the version that they report (the version macros or strings
+of the program) and the upstream commit ("snapshot"). k SLOC: thousands of code lines (no blanks, no comments) of the C
 sources and headers in `test_case/`, without `test_case/doc/`, counted by
 cloc 2.06 (`--include-lang=C,"C/C++ Header"`). Type: the artifacts that the manifest's
 `program` block declares. Tests: the gtest cases of the suite, split into
