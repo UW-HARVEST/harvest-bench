@@ -19,6 +19,19 @@ target_compile_definitions(pcre2 PRIVATE
 
 target_compile_options(pcre2 PRIVATE -w)
 
+# Export control of upstream's build: symbols are hidden by default (upstream
+# CMakeLists.txt sets CMAKE_C_VISIBILITY_PRESET to hidden) and every function
+# of the public API carries PCRE2_EXP_DECL or PCRE2_EXP_DEFN, which name the
+# default-visibility attribute. Upstream's configured config.h supplies the
+# attribute through PCRE2_EXPORT; src/config.h is config.h.generic, where
+# PCRE2_EXPORT is empty, so the two macros get the same value here.
+# pcre2_internal.h keeps a definition that the command line gives.
+set_target_properties(pcre2 PROPERTIES C_VISIBILITY_PRESET hidden)
+target_compile_definitions(pcre2 PRIVATE
+    "PCRE2_EXP_DECL=extern __attribute__((visibility(\"default\")))"
+    "PCRE2_EXP_DEFN=extern __attribute__((visibility(\"default\")))"
+)
+
 # Output the shared library to the build directory root (expected by the runner)
 set_target_properties(pcre2 PROPERTIES
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"

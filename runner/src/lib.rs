@@ -34,7 +34,10 @@
 //! `HARVEST_TEST_TMPDIR` and removed afterwards (see [`Scratch`]).
 
 mod cmake_api;
+mod exports;
 mod program;
+
+pub use exports::{exported_symbols, write_export_lists, ArtifactExports};
 
 pub use program::{
     resolve_artifacts, Artifacts, BinSpec, Dimension, LibSpec, ProgramSpec, ResolvedArtifacts,
@@ -498,6 +501,10 @@ pub struct RunReport {
     /// are recorded as failed with [`FailureCause::MissingArtifact`].
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub missing_artifacts: Vec<Dimension>,
+    /// The exported symbols of the reference C artifacts. Only
+    /// [`verify_test_dir`] fills it.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub exports: Vec<ArtifactExports>,
     pub plan: ExecutionPlan,
     pub outcomes: Vec<InvocationOutcome>,
     pub verdicts: Vec<TestVerdict>,
@@ -603,6 +610,33 @@ impl std::fmt::Display for RunReport {
 // ---------------------------------------------------------------------------
 // CMake plumbing
 
+/// Environment variable that sets the number of parallel build jobs.
+const BUILD_JOBS_ENV: &str = "CMAKE_BUILD_PARALLEL_LEVEL";
+
+/// Number of parallel build jobs: the value of `CMAKE_BUILD_PARALLEL_LEVEL`
+/// if it is a positive number, else the number of processors available.
+fn build_jobs() -> usize {
+    std::env::var(BUILD_JOBS_ENV)
+        .ok()
+        .and_then(|v| v.trim().parse::<usize>().ok())
+        .filter(|&jobs| jobs > 0)
+        .unwrap_or_else(|| std::thread::available_parallelism().map_or(1, |n| n.get()))
+}
+
+/// Builds a configured tree with [`build_jobs`] jobs. The number is always
+/// given: `cmake --build --parallel` without one lets `make` start an
+/// unlimited number of jobs.
+fn cmake_build(build_dir: &Path, what: &str) -> Result<()> {
+    let mut build = Command::new("cmake");
+    build
+        .arg("--build")
+        .arg(build_dir)
+        .arg("--parallel")
+        .arg(build_jobs().to_string());
+    run_command(build, what)?;
+    Ok(())
+}
+
 fn run_command(mut cmd: Command, what: &str) -> Result<Output> {
     let output = cmd
         .stdin(Stdio::null())
@@ -661,10 +695,7 @@ pub fn build_suite(
         None => configure.arg("-UTEST_BIN_NAME"),
     };
     run_command(configure, "cmake configure (suite)")?;
-
-    let mut build = Command::new("cmake");
-    build.arg("--build").arg(build_dir).arg("--parallel");
-    run_command(build, "cmake build (suite)")?;
+    cmake_build(build_dir, "cmake build (suite)")?;
 
     let bin = build_dir.join(GTEST_BINARY_NAME);
     if !bin.exists() {
@@ -700,10 +731,7 @@ pub fn build_c_reference(
         .arg("-DCMAKE_BUILD_TYPE=Release")
         .arg("-DCMAKE_POLICY_VERSION_MINIMUM=3.10");
     run_command(configure, "cmake configure (test_case)")?;
-
-    let mut build = Command::new("cmake");
-    build.arg("--build").arg(build_dir).arg("--parallel");
-    run_command(build, "cmake build (test_case)")?;
+    cmake_build(build_dir, "cmake build (test_case)")?;
 
     cmake_api::locate_artifacts(build_dir, program)
 }
@@ -1100,6 +1128,9 @@ fn parse_gtest_json_report(raw: &str) -> Result<Vec<(String, JsonVerdict)>> {
 /// are not breaking changes.
 #[non_exhaustive]
 pub enum Event<'a> {
+    /// The exported symbols of one artifact of the reference C build were
+    /// counted and their list was written.
+    ExportsCounted { exports: &'a ArtifactExports },
     /// The run was not given a declared artifact; the suite gets a
     /// placeholder path instead and the artifact's tests count as failed.
     ArtifactMissing { artifact: Dimension },
@@ -1152,6 +1183,13 @@ fn type_tag(test_type: &Option<Dimension>) -> &'static str {
 /// None for events the default display keeps silent.
 pub fn default_event_line(event: &Event) -> Option<String> {
     match event {
+        Event::ExportsCounted { exports } => Some(format!(
+            "[c ref] {} {}: {} exported symbols (list: {})",
+            exports.artifact,
+            exports.path.file_name().unwrap_or_default().to_string_lossy(),
+            exports.count,
+            exports.list.display()
+        )),
         Event::ArtifactMissing { artifact } => Some(format!(
             "[warn ] no {0} artifact given: the {0} tests run against a placeholder and count as failed",
             artifact
@@ -1500,6 +1538,7 @@ fn execute(
     RunReport {
         program: None,
         missing_artifacts: types.missing.clone(),
+        exports: Vec::new(),
         plan,
         outcomes,
         verdicts: all_verdicts,
@@ -1594,14 +1633,23 @@ pub fn is_test_dir(path: &Path) -> bool {
     path.join("test_case").is_dir() && path.join("gtest_suite").is_dir()
 }
 
-/// Builds the reference C program of a test directory and runs its suite
-/// against it. Build trees go under `<test_dir>/build/`. The reference must
-/// provide every artifact the program declares.
-pub fn verify_test_dir(
-    test_dir: &Path,
-    fallback_timeout: u64,
-    on_event: impl FnMut(&Event),
-) -> Result<RunReport> {
+/// A test directory's reference C build: what [`build_reference`] returns.
+struct Reference {
+    suite_dir: PathBuf,
+    manifest: Option<Manifest>,
+    program: ProgramSpec,
+    artifacts: Artifacts,
+    exports: Vec<ArtifactExports>,
+}
+
+/// Directory, inside the build directory of a reference C program, that
+/// holds the lists of its exported symbols.
+const C_EXPORTS_DIR: &str = "exports";
+
+/// Builds the reference C program of a test directory under
+/// `<test_dir>/build/c/`, then counts the exported symbols of each declared
+/// artifact and writes their lists to `<test_dir>/build/c/exports/`.
+fn build_reference(test_dir: &Path) -> Result<Reference> {
     if !is_test_dir(test_dir) {
         return Err(format!(
             "{} is not a test directory (needs test_case/ and gtest_suite/)",
@@ -1611,14 +1659,52 @@ pub fn verify_test_dir(
     }
     let suite_dir = test_dir.join("gtest_suite");
     let (manifest, program) = load_program(&suite_dir)?;
-    let artifacts = build_c_reference(&test_dir.join("test_case"), &test_dir.join("build").join("c"), &program)?;
-    let config = RunConfig {
+    let c_build_dir = test_dir.join("build").join("c");
+    let artifacts = build_c_reference(&test_dir.join("test_case"), &c_build_dir, &program)?;
+    let exports = write_export_lists(&artifacts, &c_build_dir.join(C_EXPORTS_DIR))?;
+    Ok(Reference {
         suite_dir,
+        manifest,
+        program,
         artifacts,
+        exports,
+    })
+}
+
+/// Builds the reference C program of a test directory and counts the
+/// exported symbols of each artifact the program declares (see
+/// [`exported_symbols`]). The lists go to
+/// `<test_dir>/build/c/exports/<artifact file name>.txt`. This is the first
+/// step of [`verify_test_dir`], without the suite run.
+pub fn reference_exports(test_dir: &Path) -> Result<Vec<ArtifactExports>> {
+    Ok(build_reference(test_dir)?.exports)
+}
+
+/// Builds the reference C program of a test directory and runs its suite
+/// against it. Build trees go under `<test_dir>/build/`. The reference must
+/// provide every artifact the program declares.
+///
+/// Before the suite runs, the exported symbols of each declared artifact are
+/// counted (see [`exported_symbols`]) and listed in
+/// `<test_dir>/build/c/exports/<artifact file name>.txt`.
+pub fn verify_test_dir(
+    test_dir: &Path,
+    fallback_timeout: u64,
+    mut on_event: impl FnMut(&Event),
+) -> Result<RunReport> {
+    let reference = build_reference(test_dir)?;
+    for exports in &reference.exports {
+        on_event(&Event::ExportsCounted { exports });
+    }
+    let config = RunConfig {
+        suite_dir: reference.suite_dir,
+        artifacts: reference.artifacts,
         build_dir: test_dir.join("build").join("gtest"),
         fallback_timeout,
     };
-    run_loaded(&config, manifest, &program, on_event)
+    let mut report = run_loaded(&config, reference.manifest, &reference.program, on_event)?;
+    report.exports = reference.exports;
+    Ok(report)
 }
 
 // ---------------------------------------------------------------------------

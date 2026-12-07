@@ -26,8 +26,10 @@ foreach(d ${LIBSODIUM_SUBDIRS})
     endif()
 endforeach()
 
-# libsodium builds with SODIUM_STATIC-free default visibility for the public
-# API; the SODIUM_EXPORT macro handles export annotations. Nothing extra needed.
+# Export control of upstream's build: configure.ac adds -fvisibility=hidden,
+# and the headers mark the public API with SODIUM_EXPORT (include/sodium/
+# export.h), which gives those symbols default visibility.
+set_target_properties(sodium PROPERTIES C_VISIBILITY_PRESET hidden)
 
 # Emit the shared library to the build-dir root as liblibsodium... no: the
 # runner locates the single .so in the build root. Name it to match the target.

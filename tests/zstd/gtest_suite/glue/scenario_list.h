@@ -7,6 +7,10 @@
 // reported scenarios — and therefore the harness's denominator — independently
 // of how far a given library under test actually gets.
 //
+// The fuzzer table leaves out upstream's scenarios 206 and 207 (regression
+// tests of FSE_normalizeCount and FSE_writeNCount): they call internal
+// functions that the library does not export (see glue_fuzzer.c).
+//
 // C++ only: the translation units that include upstream sources are C and do
 // not need these tables. Descriptions are string literals, so `.data()` is
 // NUL-terminated and safe to hand back across the C interface in scenarios.cc.
@@ -21,7 +25,7 @@ struct Scenario {
   std::string_view desc;
 };
 
-inline constexpr std::array<Scenario, 205> kFuzzerScenarios{{
+inline constexpr std::array<Scenario, 203> kFuzzerScenarios{{
     {0, "ZSTD_getErrorName"},
     {1, "ZSTD_getErrorName with wrong value"},
     {2, "min compression level"},
@@ -224,8 +228,6 @@ inline constexpr std::array<Scenario, 205> kFuzzerScenarios{{
     {203, "ZSTD_getFrameHeader on skippable frame"},
     {204, "testing ZSTD error code strings"},
     {205, "testing ZSTD dictionary sizes"},
-    {206, "testing FSE_normalizeCount() PR#1255: OK"},
-    {207, "testing FSE_writeNCount() PR#2779: OK"},
     {208, "testing bitwise intrinsics PR#3045: OK"},
 }};
 

@@ -43,10 +43,15 @@ set(UPSTREAM_GLUE
     glue/glue_decompress_partial.c
     glue/glue_decompress_partial_dict.c
 )
-# Match the flags the upstream tests are built with (tests/Makefile): the
-# xxhash symbol namespace must agree with the library under test, and the
+# The upstream tests check their results with xxhash, which is a helper of
+# the tests and not a function under test. The library does not export it
+# (upstream never installs xxhash.h), so the suite compiles its own copy, as
+# upstream's tests/Makefile does.
+set(UPSTREAM_XXHASH upstream/lib/xxhash.c)
+# The flags that upstream's tests/Makefile builds the tests with:
+# XXH_NAMESPACE gives the xxhash functions their LZ4_ names. -w, because the
 # upstream files are not warning-clean under this project's defaults.
-set_source_files_properties(${UPSTREAM_GLUE} PROPERTIES
+set_source_files_properties(${UPSTREAM_GLUE} ${UPSTREAM_XXHASH} PROPERTIES
     COMPILE_DEFINITIONS "XXH_NAMESPACE=LZ4_"
     COMPILE_OPTIONS "-w"
 )
@@ -63,6 +68,7 @@ add_executable(harvest_gtest
     upstream_tests.cc
     ${GLUE_CXX}
     ${UPSTREAM_GLUE}
+    ${UPSTREAM_XXHASH}
 )
 target_include_directories(harvest_gtest PRIVATE
     glue

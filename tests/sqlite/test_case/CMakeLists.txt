@@ -263,6 +263,22 @@ if(SQLITE_BUILD_SHARED)
   set_target_properties(sqlite3_shared PROPERTIES OUTPUT_NAME sqlite3)
   target_link_libraries(sqlite3_shared PRIVATE ${SQLITE_LIBS})
 
+  # Export control. Upstream SQLite builds its library from one generated
+  # file in which every internal function is static, and its makefile checks
+  # (main.mk, target checksymbols) that the result exports only names with
+  # the prefixes sqlite3_, sqlite3changeset_, sqlite3changegroup_,
+  # sqlite3session_ and sqlite3rebaser_. This build compiles the source files
+  # one by one, so the internal functions are not static; a linker version
+  # script applies the same prefix rule. The Tcl test code has entry points
+  # with other names, so a build with SQLITE_TEST exports everything.
+  if(NOT SQLITE_TEST)
+    set(SQLITE_EXPORT_RULE "${CMAKE_CURRENT_BINARY_DIR}/sqlite3_exports.map")
+    file(WRITE "${SQLITE_EXPORT_RULE}"
+      "{ global: sqlite3_*; sqlite3changeset_*; sqlite3changegroup_*; sqlite3session_*; sqlite3rebaser_*; local: *; };\n")
+    target_link_options(sqlite3_shared PRIVATE "-Wl,--version-script=${SQLITE_EXPORT_RULE}")
+    set_target_properties(sqlite3_shared PROPERTIES LINK_DEPENDS "${SQLITE_EXPORT_RULE}")
+  endif()
+
   if(SQLITE_TEST)
     find_package(TCL)
     target_sources(sqlite3_shared PRIVATE ${SQLITE_TCL_TEST_SOURCES})

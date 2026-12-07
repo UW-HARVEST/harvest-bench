@@ -13,9 +13,9 @@ The zstd library and the `zstd` command-line program, for C-to-Rust
 translation. The program has both artifacts (`manifest.json`: `lib` is the
 CMake target `zstd`, `bin` is the target `zstd_cli`, named `zstd`).
 
-- **Library** (`libzstd.so`): the translated cdylib must export the **full
-  public C ABI** of the library. The library tests link against individual
-  public symbols directly (single-shot and streaming
+- **Library** (`libzstd.so`): the translated cdylib must export the symbols
+  that the C library exports (see Exported symbols). The library tests link
+  against individual symbols directly (single-shot and streaming
   compression/decompression, contexts and advanced parameters, dictionary
   APIs, `ZDICT_*` training, error helpers, ...).
 - **Executable** (`zstd`): the upstream command-line program. The executable
@@ -69,12 +69,40 @@ artifact that the library tests verify rather than a second copy of it.
 - gzip, xz/lzma and lz4 formats off (no `ZSTD_GZ*`, `ZSTD_LZMA*`, `ZSTD_LZ4*`), as in upstream's CMake default; turned on, they would need the C libraries zlib, liblzma and liblz4.
 - `zstd-frugal` (a second executable of upstream's CMake build, not installed) is not built: the program has one executable.
 - `--trace` stays on: `zstdcli_trace.c` defines the `ZSTD_trace_*` hooks, which the library declares weak; the dynamic linker binds them to the executable's definitions at load time, so `--trace FILE` writes its CSV with the shared library too.
-- The executable uses library internals that `libzstd.so` exports: `POOL_*` (synchronous without `ZSTD_MULTITHREAD`), `XXH64` (as `ZSTD_XXH64`), and the static-linking-only API.
+- The executable uses three library internals that `libzstd.so` does not export: the thread pool `POOL_*` (synchronous without `ZSTD_MULTITHREAD`), the threading layer, and `XXH64` (as `ZSTD_XXH64`). It compiles `lib/common/pool.c`, `threading.c` and `xxhash.c` itself, as upstream's `zstd-dll` target does (`programs/Makefile`: `ZSTDLIB_LOCAL_SRC = xxhash.c pool.c threading.c`). So these three files are part of both artifacts. The rest of what the executable uses is exported, including the static-linking-only API.
+
+## Exported symbols
+
+`libzstd.so` exports 206 symbols. The build uses upstream's export control:
+the library is compiled with hidden visibility (`-fvisibility=hidden`, as
+upstream `lib/Makefile` does for the shared library), and the headers give
+default visibility to the functions that they mark with `ZSTDLIB_API`,
+`ZSTDLIB_STATIC_API`, `ZDICTLIB_API`, `ZDICTLIB_STATIC_API` and
+`ZSTDERRORLIB_API`.
+
+- 173 `ZSTD_*` and 12 `ZDICT_*` functions: the stable API and the
+  static-linking-only API of `zstd.h`, `zdict.h` and `zstd_errors.h`.
+  Upstream exports the static-linking-only API from the shared library by
+  default.
+- 21 `ZBUFF_*` functions, the deprecated buffered streaming API of
+  `lib/deprecated/zbuff.h`. Upstream's default library build does not compile
+  `lib/deprecated/` (185 exports). This test case compiles it, so the
+  functions are part of the translation and of the exports.
+- Not exported: the internal functions that have no export macro. They are
+  the legacy decoders (`ZSTDv01_*` to `ZSTDv07_*` and their `FSEv*`, `HUFv*`
+  and `ZBUFFv*` helpers), internal `ZSTD_*` functions, the entropy coders
+  (`FSE_*`, `HUF_*`, `HIST_*`), `ZSTDMT_*`, `POOL_*`, xxhash (`ZSTD_XXH*`),
+  and the dictionary builder internals (`COVER_*`, `divsufsort`). None of
+  them is declared in the three installed headers.
+
+The executable `zstd` exports 4 symbols: the `ZSTD_trace_*` hooks that
+`zstdcli_trace.c` defines for the library (see Build switches of the
+executable).
 
 ## Tests: `gtest_suite/`
 
 Validation is a GoogleTest suite that the repository runner executes against
-the shared library and the executable (C build or translation). It has 310
+the shared library and the executable (C build or translation). It has 308
 library tests and 105 executable tests.
 
 ### Library tests
@@ -204,6 +232,17 @@ late one.
 
 ### Deliberately not ported
 
+- Scenarios 206 and 207 of `fuzzer.c` `basicUnitTests` ("testing
+  FSE_normalizeCount() PR#1255" and "testing FSE_writeNCount() PR#2779").
+  They call the internal functions `FSE_normalizeCount` and
+  `FSE_writeNCount` of `lib/common/fse.h`, which the library does not export
+  (see Exported symbols). Upstream builds `fuzzer` from the library sources;
+  its build against the shared library (`tests/Makefile`, target `dll`) has
+  the note "broken : requires symbols unavailable from dynamic library". The
+  public API reaches the FSE coder in every compression. The other 203
+  scenarios of `basicUnitTests` stay. `basicUnitTests` runs as a whole, so
+  `glue/glue_fuzzer.c` gives the two calls local functions that do nothing,
+  and `glue/scenario_list.h` does not list the two scenarios.
 - `bigdict.c` — streaming compression and decompression of 11 GB of generated data in 1 GB steps with a 2 GiB window (`windowLog` 31), using 1 GiB and 2 GiB buffers; it needs about 7.9 GB of memory on the C reference, over the benchmark's 5 GB limit. The file stays in `upstream/cli/tests/` as a dictionary training sample of `playTests.sh`.
 - `largeDictionary.c` — the same program as `bigdict.c` except for its error cleanup; about 7.9 GB of memory on the C reference, over the 5 GB limit. The file stays in `upstream/cli/tests/` as a training sample.
 - `legacy.c` — its embedded test input is a single concatenated stream that

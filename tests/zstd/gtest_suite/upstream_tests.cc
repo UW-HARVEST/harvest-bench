@@ -92,8 +92,8 @@ TEST(UpstreamUnitTestRecording, ZstreamBasic) {
 // fuzzer.c: single-shot, block-level, cctx-reuse, dictionary and advanced-
 // parameter unit tests. Upstream runs this with constant seed 0.
 //
-// Its ~205 scenarios are reported individually even though the upstream
-// function executes only once per library: the glue records scenario
+// Its 203 scenarios in the suite are reported individually even though the
+// upstream function executes only once per library: the glue records scenario
 // boundaries while a forked child runs it, and the cases below read that
 // record (see glue/scenario_record.h). A scenario upstream never reached,
 // because an earlier one aborted the run, is a failure rather than a skip —

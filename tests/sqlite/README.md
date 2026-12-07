@@ -57,7 +57,9 @@ VFS through the library. No expected result was changed.
 
 **Build** (`test_case/CMakeLists.txt`; the C sources are unchanged): FTS3 on;
 standalone dynamic extension targets and engine-side Tcl off; new option
-`SQLITE_SHELL_ENABLE_RECOVER` (default ON) enables the shell's `.recover`.
+`SQLITE_SHELL_ENABLE_RECOVER` (default ON) enables the shell's `.recover`;
+a linker version script limits what `libsqlite3.so` exports (see Exported
+symbols).
 The default build makes `libsqlite3.so` (target `sqlite3_shared`) and the
 shell `driver` (target `sqlite3_cli`, engine linked statically).
 `configuration.json` has no variables: one feature configuration is tested.
@@ -78,7 +80,8 @@ UTC. `fts5secure3` takes rowids from a test-side xorshift64 `random()`
 
 **ABI**: every library scene checks that the library exports all 368 public
 symbols in `public_abi.h`, including symbols it does not call. The Tcl bridge
-uses only the public API.
+uses only the public API. The C library exports these 368 and 2 more (see
+Exported symbols).
 
 **CLI tests**: upstream scripts start the shell themselves with Tcl `exec`.
 `glue/cli.h` gives each scene a private directory with a link named
@@ -91,6 +94,46 @@ the suite requires it.
 
 Budgets are measured C times, scaled by the manifest's `default_factor`, with a
 10-second floor; one `case` entry covers all CLI scenes.
+
+## Exported symbols
+
+`libsqlite3.so` exports 370 symbols. The shell exports none.
+
+**Rule.** Upstream SQLite builds its library from one generated file (the
+amalgamation `sqlite3.c`), in which every internal function is `static`. Its
+makefile checks the result (`main.mk`, target `checksymbols`): the library
+may export only names that start with `sqlite3_`, `sqlite3changeset_`,
+`sqlite3changegroup_`, `sqlite3session_` or `sqlite3rebaser_`. This test case
+compiles the source files one by one, so the internal functions are external
+symbols. `test_case/CMakeLists.txt` writes the same five-prefix rule as a
+linker version script into the build directory and links the library with
+it. The DARPA header `include/sqlite3.h` defines `SQLITE_API` as empty, so a
+rule with visibility attributes would need a source change. A build with the
+option `SQLITE_TEST` does not use the script, because the Tcl test code has
+entry points with other names.
+
+**What the 370 are.**
+
+- 325 are declared with `SQLITE_API` in `include/sqlite3.h`. (The header
+  declares 11 more that this configuration does not compile, for example the
+  column metadata and scan status functions.)
+- 43 are functions of extensions that upstream does not put in its library;
+  upstream compiles these extensions into the shell and into its test
+  program. The DARPA adaptation compiles them into the library, so they are
+  part of its interface, and the suite calls them: 32 extension entry points
+  `sqlite3_<name>_init` of `src/ext/misc/` (most are declared in
+  `include/tclext.h`), the 8 `sqlite3_recover_*` functions, and 3 functions
+  of `src/ext/qrf/` (`sqlite3_format_query_result`, `sqlite3_qrf_wcwidth`,
+  `sqlite3_qrf_wcswidth`). These 325 and 43 are the 368 names of
+  `gtest_suite/public_abi.h`.
+- 2 more match the prefix rule and are not in `public_abi.h`:
+  `sqlite3_dbdata_init` (the entry point of `src/ext/recover/dbdata.c`, which
+  `sqlite3recover.c` calls) and `sqlite3_qrf_decode_utf8` (a function of
+  `qrf.c` that no header declares). The suite does not require them.
+
+**Not exported**: 1,203 internal symbols, for example the core functions
+`sqlite3VdbeExec`, `sqlite3BtreeOpen` (names `sqlite3` + capital letter) and
+the internals of FTS3 and FTS5 (`sqlite3Fts3*`, `sqlite3Fts5*`).
 
 ## Build and run
 

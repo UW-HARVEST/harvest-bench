@@ -31,11 +31,6 @@
     },
     {
       "mode": "case",
-      "filter": "UpstreamFuzzer.FuzzLoopSeed42",
-      "budget": 1.8
-    },
-    {
-      "mode": "case",
       "filter": "UpstreamFrametest.*",
       "budget": 0.1
     },

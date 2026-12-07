@@ -22,6 +22,18 @@ target_include_directories(lz4_objs
 target_compile_definitions(lz4_objs PRIVATE XXH_NAMESPACE=LZ4_)
 # Match lz4's own build flags for correctness
 target_compile_definitions(lz4_objs PRIVATE LZ4_HEAPMODE=0 LZ4F_HEAPMODE=0)
+# Export control of upstream's shared library: symbols are hidden by default
+# (lib/Makefile builds liblz4 with -fvisibility=hidden) and the headers mark
+# the exported functions with LZ4LIB_API and LZ4FLIB_API. The two
+# PUBLISH_STATIC_FUNCTIONS macros also export the functions that the headers
+# declare with LZ4LIB_STATIC_API and LZ4FLIB_STATIC_API; upstream builds the
+# shared library this way for programs that link it (programs/Makefile,
+# target liblz4).
+set_target_properties(lz4_objs PROPERTIES C_VISIBILITY_PRESET hidden)
+target_compile_definitions(lz4_objs PRIVATE
+    LZ4_PUBLISH_STATIC_FUNCTIONS
+    LZ4F_PUBLISH_STATIC_FUNCTIONS
+)
 
 add_library(lz4 SHARED $<TARGET_OBJECTS:lz4_objs>)
 target_include_directories(lz4 PUBLIC include)

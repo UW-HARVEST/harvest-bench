@@ -13,7 +13,8 @@ The complete libpng library for C-to-Rust translation. `test_case/` contains
 **only** verbatim upstream library sources and upstream API documentation
 (`doc/`). There is no dispatch wrapper and no
 other adaptation code in the translation input. The translated Rust cdylib must
-export the **full public C ABI** of the library (`png_create_read_struct`,
+export the symbols that the C library exports (see Exported Symbols:
+`png_create_read_struct`,
 `png_read_info`, `png_read_image`, `png_create_write_struct`, `png_write_*`,
 `png_set_*` transform setup, `png_get_*`, ...). The program is the library only
 (`gtest_suite/manifest.json`, `program` block, CMake target `png`).
@@ -30,8 +31,41 @@ Verbatim upstream libpng library sources (15 `.c` + headers). The test driver
 `pngtest.c` and the doc sample `example.c` are **excluded** — they are not part
 of the library. `include/pnglibconf.h` is the prebuilt config header shipped
 upstream in `scripts/pnglibconf.h.prebuilt` (normally produced at configure
-time). The only non-upstream file is `test_case/CMakeLists.txt`, which builds
+time). `scripts/vers.c` and `scripts/dfn.awk` are the two upstream files that
+generate the linker version script (see Exported Symbols). The only
+non-upstream file is `test_case/CMakeLists.txt`, which builds
 the sources into one shared library (`libpng.so`, linked against zlib).
+
+## Exported Symbols
+
+`libpng.so` exports 256 symbols: the functions that `png.h` declares with
+`PNG_EXPORT` or `PNG_EXPORTA` and that `pnglibconf.h` enables.
+
+The build uses upstream's export control, a linker version script
+(`libpng.vers`) that is generated at build time from `png.h`, as upstream's
+CMake build does:
+
+1. The C preprocessor expands `scripts/vers.c`. This file includes `png.h`
+   with `PNG_EXPORTA` redefined, so each exported function becomes one line
+   of the script.
+2. `scripts/dfn.awk` cleans the preprocessor output into
+   `build/c/libpng.vers` (`PNG16_0 {global: png_access_version_number; ...
+   local: *; };`).
+3. The library is linked with `-Wl,--version-script`.
+
+The preprocessor options are those of upstream's
+`scripts/cmake/genout.cmake.in`. The build needs `awk`. `vers.c` includes
+`"../png.h"`; here `png.h` is in `include/`, so the build copies both files
+into the upstream layout inside the build directory before step 1.
+
+- The exported symbols have the version node `PNG16_0`, as in an upstream
+  library. The node is a property of the C build only: the export count and
+  the suite ignore it, and a translation does not need it.
+- Not exported: the 128 internal functions and tables of `pngpriv.h`
+  (`png_do_*`, `png_push_*`, `png_write_*` chunk writers, ...). libpng
+  declares them with `PNG_INTERNAL_FUNCTION`, which hides nothing by itself
+  on Linux; only the version script limits the exports.
+- The library file name is `libpng.so`; upstream names it `libpng16.so`.
 
 ## API Documentation: `test_case/doc/`
 

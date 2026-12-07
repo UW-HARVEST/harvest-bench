@@ -25,7 +25,6 @@ extern "C" {
 int harvest_fuzzer_unit_tests_recorded(int compressionLevel, const char *tag);
 int harvest_fuzzer_unit_scenario_count(void);
 const char *harvest_fuzzer_unit_scenario_name(int i);
-int harvest_fuzzer_fuzz(unsigned seed, unsigned nbCycles, int compressibilityPct);
 int harvest_frametest_unit_tests(unsigned seed, int compressibilityPct);
 int harvest_frametest_fuzz(unsigned seed, unsigned nbTests, int compressibilityPct);
 int harvest_roundtrip(int clevel, size_t size, unsigned seed);
@@ -35,8 +34,7 @@ int harvest_decompress_partial_dict(void);
 
 namespace {
 
-// Upstream defaults: fuzzer.c -P 60, frametest.c -P 50.
-constexpr int kFuzzerCompressibility = 60;
+// Upstream default: frametest.c -P 50.
 constexpr int kFrametestCompressibility = 50;
 constexpr unsigned kSeed = 335;
 
@@ -141,12 +139,9 @@ INSTANTIATE_TEST_SUITE_P(
       return ScenarioLabel(i.param.index);
     });
 
-// Fixed-seed randomized differential loop over the block API. Upstream CI
-// runs this time-boxed with a time-derived seed; here the seed is pinned and
-// the workload is a fixed cycle count.
-TEST(UpstreamFuzzer, FuzzLoopSeed42) {
-  EXPECT_EQ(harvest_fuzzer_fuzz(kSeed, 256, kFuzzerCompressibility), 0);
-}
+// The fuzz loop of fuzzer.c (FUZ_test) has no test: it calls
+// LZ4_compress_destSize_extState, which a shared library with upstream's
+// export control does not export (see ../README.md).
 
 // Deterministic unit-test section of frametest.c (LZ4F begin/update/end
 // cascades, dictionaries, bug regressions). Takes the seed explicitly.

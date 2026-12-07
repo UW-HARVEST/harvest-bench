@@ -20,8 +20,8 @@ The complete libsodium library for C-to-Rust translation. `test_case/` contains
 **only** verbatim upstream library sources (`src/libsodium/`) and upstream API
 documentation (`doc/`). There is no
 dispatch wrapper and no other adaptation code in the translation input. The
-translated Rust cdylib must therefore export the **full public C ABI** of the
-library. The test suite links against the public symbols directly
+translated Rust cdylib must therefore export the symbols that the C library
+exports (see Exported Symbols). The test suite links against the public symbols directly
 (`crypto_box`, `crypto_secretbox`, `crypto_sign` (Ed25519), `crypto_aead_*`,
 `crypto_generichash` (BLAKE2b), SHA-2/SHA-3, `crypto_pwhash` (Argon2/scrypt),
 `crypto_scalarmult` (X25519), `crypto_kx`, `crypto_kem` (ML-KEM-768, X-Wing),
@@ -47,6 +47,20 @@ reference semantics; SIMD/hardware variants are not exercised.
 
 The only non-upstream file is `test_case/CMakeLists.txt`, which builds the
 sources into a single shared library (`libsodium.so`).
+
+## Exported Symbols
+
+`libsodium.so` exports 758 symbols: the functions and data that the public
+headers mark with `SODIUM_EXPORT` or `SODIUM_EXPORT_WEAK`.
+
+The build uses upstream's export control: the library is compiled with hidden
+visibility (`configure.ac` adds `-fvisibility=hidden`), and `SODIUM_EXPORT`
+(`include/sodium/export.h`) gives the marked symbols default visibility.
+
+- Not exported: the 132 internal symbols that are shared between the
+  library's source files. Most have a leading underscore (`_sodium_*`,
+  `_crypto_*`); the rest are implementation tables and internal functions
+  such as `crypto_*_implementation` structures.
 
 ## API Documentation: `test_case/doc/`
 

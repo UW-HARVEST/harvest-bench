@@ -23,7 +23,7 @@ wrapper and no other adaptation code in the translation input. The program has t
 artifacts (`gtest_suite/manifest.json`, `program` block):
 
 - **Library** (CMake target `pcre2`, `libpcre2.so`). The translated Rust cdylib must
-  export the **full public C ABI** of the library. The test suite links against it
+  export the symbols that the C library exports (see Exported Symbols). The test suite links against it
   directly (`pcre2_compile_8`, `pcre2_match_8`, `pcre2_dfa_match_8`,
   `pcre2_substitute_8`, ...).
 - **Executable** (CMake target `pcre2grep`, program name `pcre2grep`): the grep program
@@ -64,8 +64,35 @@ Changes made to the upstream source to fit the test corpus:
 - **`test_case/src/config.h`**: upstream generates `config.h` from `src/config-cmake.h.in`
   via CMake substitution. We used `config.h.generic` as-is instead, built with
   `-DHAVE_CONFIG_H`. Its defaults — `LINK_SIZE`, `MATCH_LIMIT`, `MAX_NAME_SIZE`,
-  `NEWLINE_DEFAULT`, `PARENS_NEST_LIMIT`, `HEAP_LIMIT`, `PCRE2_EXPORT`, etc. — are all
+  `NEWLINE_DEFAULT`, `PARENS_NEST_LIMIT`, `HEAP_LIMIT`, etc. — are all
   self-contained `#ifndef`-guarded defaults designed for exactly this scenario.
+  Its `PCRE2_EXPORT` is empty; see Exported Symbols for what the build does about it.
+
+## Exported Symbols
+
+`libpcre2.so` exports 79 symbols, the functions of the public 8-bit API in
+`pcre2.h` (`pcre2_*_8`). `pcre2grep` exports none. The set is the same as the
+list in upstream's `src/libpcre2-8.sym.in`.
+
+The build uses upstream's export control: hidden visibility for the library
+(upstream `CMakeLists.txt` sets `CMAKE_C_VISIBILITY_PRESET` to `hidden`), and
+default visibility for the functions that carry `PCRE2_EXP_DECL` or
+`PCRE2_EXP_DEFN`. In upstream's configured builds these two macros get the
+visibility attribute from `PCRE2_EXPORT` in the generated `config.h`.
+`config.h.generic` defines `PCRE2_EXPORT` as empty and without `#ifndef`, so
+`test_case/CMakeLists.txt` defines `PCRE2_EXP_DECL` and `PCRE2_EXP_DEFN` on
+the command line with the value that upstream's builds give them
+(`extern __attribute__((visibility("default")))`). `pcre2_internal.h` keeps
+definitions that are already set. No source file is changed.
+
+- Not exported: the 65 internal functions and tables that are shared between
+  the library's source files (`_pcre2_*_8`).
+- Upstream's CMake build also links the library with a version script made
+  from `src/libpcre2-8.sym.in`, which gives the same 79 names version nodes
+  (`PCRE2_10.47`, ...). This build has no version nodes: the file is a symbol
+  list, and the exported names do not need it.
+- `pcre2test` (the test driver in the suite) uses internal functions, but it
+  compiles them itself by `#include`; it does not need them from the library.
 
 ## Source Files
 

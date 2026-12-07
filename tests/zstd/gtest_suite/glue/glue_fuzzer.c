@@ -3,7 +3,7 @@
  * entry points are exposed for the gtest wrappers. Upstream itself runs
  * basicUnitTests with constant seed 0 "for predictability".
  *
- * basicUnitTests() packs ~205 independent scenarios into one function and
+ * basicUnitTests() packs about 200 independent scenarios into one function and
  * aborts at the first failure. To report them individually (see
  * ../upstream_tests.cc) this TU intercepts the `test%3i : ...` banners
  * upstream already prints and records scenario boundaries; see
@@ -24,11 +24,41 @@ void harvest_fuzzer_on_banner(const char *text);
 
 static int harvest_display_hook(FILE *stream, const char *fmt, ...);
 
+/* Two scenarios of basicUnitTests call FSE_normalizeCount and
+ * FSE_writeNCount. They are internal functions (lib/common/fse.h is not an
+ * installed header), so a library with upstream's export control does not
+ * export them. The suite does not report these two scenarios (see
+ * scenario_list.h). basicUnitTests still runs through them, so their calls
+ * go to the two functions below, which do nothing; the scenarios do not use
+ * the return values. */
+#define FSE_normalizeCount harvest_fuzzer_not_exported_normalizeCount
+#define FSE_writeNCount    harvest_fuzzer_not_exported_writeNCount
+
 #define fprintf harvest_display_hook
 #define main    zstd_upstream_fuzzer_unused_main
 #include "fuzzer.c"
 #undef main
 #undef fprintf
+#undef FSE_normalizeCount
+#undef FSE_writeNCount
+
+size_t harvest_fuzzer_not_exported_normalizeCount(
+    short *normalizedCounter, unsigned tableLog, const unsigned *count,
+    size_t srcSize, unsigned maxSymbolValue, unsigned useLowProbCount)
+{
+    (void)normalizedCounter; (void)tableLog; (void)count; (void)srcSize;
+    (void)maxSymbolValue; (void)useLowProbCount;
+    return 0;
+}
+
+size_t harvest_fuzzer_not_exported_writeNCount(
+    void *buffer, size_t bufferSize, const short *normalizedCounter,
+    unsigned maxSymbolValue, unsigned tableLog)
+{
+    (void)buffer; (void)bufferSize; (void)normalizedCounter;
+    (void)maxSymbolValue; (void)tableLog;
+    return 0;
+}
 
 static int harvest_display_hook(FILE *stream, const char *fmt, ...)
 {

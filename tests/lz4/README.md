@@ -18,11 +18,11 @@ The program has two dimensions, both built from `test_case/`:
 
 `test_case/` contains **only** verbatim upstream sources plus its
 `CMakeLists.txt`. There is no dispatch wrapper and no other adaptation code
-in the translation input. The translated Rust cdylib must export the **full
-public C ABI** of the library. The test
-suite links against individual public symbols directly
+in the translation input. The translated Rust cdylib must export the symbols
+that the C library exports (see Exported symbols). The test
+suite links against individual symbols directly
 (`LZ4_compress_default`, `LZ4_compress_HC`, streaming/dictionary APIs,
-`LZ4F_*` frame APIs, `LZ4_XXH32`/`LZ4_XXH64`, ...).
+`LZ4F_*` frame APIs, ...).
 
 ## Source Files
 
@@ -58,10 +58,43 @@ at run time; upstream's CMake build also compiles the library sources into
 the program. The program is built single-threaded (`LZ4IO_MULTITHREAD=0`,
 no pthread), as upstream's CMake build does and as the library is.
 
+## Exported symbols
+
+`liblz4.so` exports 116 symbols; the program `lz4` exports none. The build
+uses upstream's export control: the library objects are compiled with hidden
+visibility (`-fvisibility=hidden`, as upstream `lib/Makefile` does for the
+shared library), and the headers give default visibility to the functions
+that they mark with `LZ4LIB_API` and `LZ4FLIB_API`.
+
+- **Static-linking-only section.** `lz4.h`, `lz4hc.h`, `lz4frame.h` and
+  `lz4file.h` declare 16 functions with `LZ4LIB_STATIC_API` or
+  `LZ4FLIB_STATIC_API` (for example `LZ4F_createCompressionContext_advanced`,
+  `LZ4F_uncompressedUpdate`, `LZ4_setCompressionLevel`, and the `lz4file.h`
+  functions). A plain upstream shared library hides them (100 exports). The
+  build defines `LZ4_PUBLISH_STATIC_FUNCTIONS` and
+  `LZ4F_PUBLISH_STATIC_FUNCTIONS`, which export them (116). Upstream builds
+  the shared library with these two macros for programs that link it
+  (`programs/Makefile`, target `liblz4`; meson option `unstable`). Reason:
+  the upstream tests `frametest.c` and `fuzzer.c` call these functions.
+- **xxhash is not exported.** The 19 `LZ4_XXH*` functions of `xxhash.c` are
+  internal: `xxhash.h` has no export macro and upstream does not install it.
+  The suite needs xxhash only to check results, so it compiles its own copy
+  (see Tests).
+- **`LZ4_compress_destSize_extState` is not exported.** `lz4.h` declares it
+  in the static-linking-only section, but without `LZ4LIB_STATIC_API`, so no
+  upstream shared library exports it. The build makes no exception for it.
+  One upstream test needs it and is not in the suite (see Deliberately not
+  ported).
+- The other 7 hidden functions are internal helpers
+  (`LZ4_loadDict_internal`, `LZ4_compress_forceExtDict`,
+  `LZ4_decompress_safe_forceExtDict`,
+  `LZ4_decompress_safe_partial_forceExtDict`, `LZ4HC_searchExtDict`,
+  `LZ4F_compressBegin_internal`, `LZ4F_compressBegin_usingDictOnce`).
+
 ## Tests: `gtest_suite/`
 
 Validation is a GoogleTest suite that the repository runner executes against
-the shared library and the executable (C build or translation). It has 58
+the shared library and the executable (C build or translation). It has 57
 library tests and 91 executable tests (`Lz4Cli*`, see below).
 
 ### Library tests
@@ -75,22 +108,29 @@ LZ4F frame API, and a 17-level round-trip sweep.
 
 | File | Origin | Role |
 |---|---|---|
-| `fuzzer.c` | `tests/fuzzer.c` | Block/HC/stream API tests (unit section + fixed-seed fuzz loop) |
+| `fuzzer.c` | `tests/fuzzer.c` | Block/HC/stream API tests (unit section) |
 | `frametest.c` | `tests/frametest.c` | LZ4F frame API tests (unit section + fixed-seed fuzz loop) |
 | `roundTripTest.c` | `tests/roundTripTest.c` | Compress/decompress round trip (pinned level + pinned buffer) |
 | `decompress-partial.c` | `tests/decompress-partial.c` | Partial-decode checks |
 | `decompress-partial-usingDict.c` | `tests/decompress-partial-usingDict.c` | Partial-decode with dictionary |
 | `util.h`, `platform.h` | `programs/` | Self-contained helper headers the tests include |
 | `include/*.h` | copies of `test_case/include/` | Public lz4 headers (the suite must build without `test_case/`) |
+| `lib/xxhash.c` | `lib/xxhash.c` | The suite's own xxhash (see below) |
+
+The upstream tests compute xxhash checksums of their data to compare results.
+xxhash is a helper of the tests here, not a function under test, and the
+library does not export it. The suite therefore compiles
+`upstream/lib/xxhash.c` into the test binary (`XXH_NAMESPACE=LZ4_`, as
+upstream's `tests/Makefile` builds its tests with `xxhash.o`).
 
 ### Determinism
 
-All randomness is pinned. Fuzz loops take an explicit seed (42) with the
-wall-clock cutoff disabled. The round-trip test uses a fixed LCG buffer and
+All randomness is pinned. The fuzz loop of `frametest.c` takes an explicit
+seed with the wall-clock cutoff disabled. The round-trip test uses a fixed LCG buffer and
 explicit compression levels. Upstream's default picks the level from a
 content hash. Upstream gates the `fuzzer.c` unit-test section behind "no
-seed given", which would randomize the subsequent loop. The glue calls the
-section directly instead, which keeps both parts deterministic.
+seed given". The glue calls the section directly instead, which keeps it
+deterministic.
 
 ### Scenario-level reporting for the unit-test monoliths
 
@@ -198,6 +238,41 @@ under test.
 
 ### Deliberately not ported
 
+- **`UpstreamFuzzer.FuzzLoopSeed42`, the fuzz loop of `fuzzer.c`
+  (`FUZ_test`, the randomized loop over the block API).** The suite had this
+  test and no longer has it.
+  - Reason: `FUZ_test` calls `LZ4_compress_destSize_extState`. `lz4.h`
+    declares this function without an export macro, so no shared library of
+    upstream exports it (see Exported symbols); upstream builds `fuzzer` from
+    the library objects. The call uses acceleration 8, and no exported
+    function takes an acceleration for a destination-size compression
+    (`LZ4_compress_destSize` always uses 1), so no exported function can
+    replace it.
+  - Coverage that is lost: 14 exported functions, and
+    `LZ4_compress_destSize_extState` itself, now have no library test that
+    calls them directly.
+    - 10 still run inside functions that the library tests call:
+      `LZ4_compress_fast_extState` (from `LZ4_compress_default`),
+      `LZ4_compress_HC_extStateHC` (from `LZ4_compress_HC`),
+      `LZ4_decompress_fast` (from `LZ4_decompress_fast_continue`), and from
+      the frame API `LZ4_compress_fast_extState_fastReset`,
+      `LZ4_compress_HC_extStateHC_fastReset`, `LZ4_attach_dictionary`,
+      `LZ4_attach_HC_dictionary`, `LZ4_loadDict`, `LZ4_sizeofState`,
+      `LZ4_sizeofStateHC`. No test checks their own arguments and return
+      values.
+    - 4 are not called by any test or by the library:
+      `LZ4_compress_HC_continue_destSize`, `LZ4_decompress_fast_usingDict`,
+      `LZ4_createHC`, `LZ4_freeHC`.
+    - The executable tests do not cover the gap for the library: the program
+      has its own copy of the library code. Of these functions, the program
+      sources call only `LZ4_attach_dictionary` and
+      `LZ4_attach_HC_dictionary` (`bench.c`, benchmark with a dictionary);
+      the program reaches the others only through the same inner calls as
+      above.
+  - What stays: the unit section of `fuzzer.c` (`FUZ_unitTests`, 17
+    scenarios at two compression levels).
+  - `fuzzer.c` is compiled as a whole, so `glue/glue_fuzzer.c` gives the
+    loop's call a local function that no test reaches.
 - `test-lz4-fast-hugefile.sh`, `test-lz4hc-hugefile.sh` — stream 4-6 GB and
   write two 3 GB sparse files.
 - Makefile `test-interop-32-64`, `test-lz4c32`, `test-lz4c32-basic` — need a
@@ -231,8 +306,8 @@ lz4 library itself (BSD 2-Clause). `test_case/` therefore contains GPL
 sources (`programs/`). In the suite, `upstream/lorem.c` and `upstream/lorem.h`
 are copies of `programs/` files (GPL-2.0-or-later); the copied `include/`
 headers and the library sources in `upstream/lib/` (`lz4.c`, `lz4hc.c`,
-`lz4frame.c`, `xxhash.c`, built into `checkFrame`) are from the library and
-stay BSD 2-Clause.
+`lz4frame.c`, `xxhash.c`, built into `checkFrame`; `xxhash.c` also into the
+test binary) are from the library and stay BSD 2-Clause.
 
 ## Build
 

@@ -1,13 +1,13 @@
 //! Command-line interface of the Harvest Bench runner.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
 use harvest_bench::{
-    build_suite, default_event_line, is_test_dir, list_gtest_tests, load_program,
-    resolve_artifacts, run_suite_streaming, verify_test_dir, Artifacts, Event, RunConfig,
-    RunReport, Scratch,
+    build_suite, default_event_line, exported_symbols, is_test_dir, list_gtest_tests,
+    load_program, reference_exports, resolve_artifacts, run_suite_streaming, verify_test_dir, Artifacts, Event,
+    RunConfig, RunReport, Scratch,
 };
 
 #[derive(Parser)]
@@ -46,6 +46,9 @@ enum Cmd {
     },
     /// Build the reference C program of one or more test directories and run
     /// each suite against it. Every test must pass.
+    ///
+    /// Also reports how many symbols each artifact of the reference exports
+    /// and lists them in <test dir>/build/c/exports/.
     Verify {
         /// Test directories, or a directory that contains test directories.
         paths: Vec<PathBuf>,
@@ -55,6 +58,20 @@ enum Cmd {
         /// Write the full per-test report to this JSON file.
         #[arg(long)]
         json: Option<PathBuf>,
+    },
+    /// Count exported symbols, by the rule that `verify` uses.
+    ///
+    /// For a test directory (or a directory that contains test directories):
+    /// build the reference C program and report the count of each artifact
+    /// that the program declares, as the first step of `verify` does. For a
+    /// file (a shared library or an executable, for example your own
+    /// implementation): report its count.
+    Exports {
+        /// Test directories, directories of test directories, or files.
+        paths: Vec<PathBuf>,
+        /// For a file, also print the symbol names, one per line.
+        #[arg(long)]
+        list: bool,
     },
     /// Run a suite once against the reference artifacts and write a starting
     /// manifest.json with measured per-test baselines (case mode). Group
@@ -124,12 +141,9 @@ fn cmd_run(
     Ok(report.all_passed())
 }
 
-fn cmd_verify(
-    paths: Vec<PathBuf>,
-    timeout: u64,
-    json: Option<PathBuf>,
-) -> harvest_bench::Result<bool> {
-    // Expand roots into test directories.
+/// Expands the given paths into test directories: a test directory itself,
+/// or the test directories directly inside a directory.
+fn expand_test_dirs(paths: Vec<PathBuf>) -> harvest_bench::Result<Vec<PathBuf>> {
     let mut test_dirs = Vec::new();
     for path in paths {
         if is_test_dir(&path) {
@@ -149,14 +163,47 @@ fn cmd_verify(
             return Err(format!("{} is not a directory", path.display()).into());
         }
     }
+    Ok(test_dirs)
+}
 
+fn test_name(dir: &Path) -> String {
+    dir.file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_else(|| dir.display().to_string())
+}
+
+fn cmd_exports(paths: Vec<PathBuf>, list: bool) -> harvest_bench::Result<bool> {
+    for path in paths {
+        if path.is_file() {
+            let symbols = exported_symbols(&path)?;
+            println!("{}: {} exported symbols", path.display(), symbols.len());
+            if list {
+                for symbol in &symbols {
+                    println!("{}", symbol);
+                }
+            }
+            continue;
+        }
+        for dir in &expand_test_dirs(vec![path])? {
+            println!("=== {} ===", test_name(dir));
+            for exports in &reference_exports(dir)? {
+                print_event(&Event::ExportsCounted { exports });
+            }
+        }
+    }
+    Ok(true)
+}
+
+fn cmd_verify(
+    paths: Vec<PathBuf>,
+    timeout: u64,
+    json: Option<PathBuf>,
+) -> harvest_bench::Result<bool> {
+    let test_dirs = expand_test_dirs(paths)?;
     let mut all_ok = true;
     let mut reports = Vec::new();
     for dir in &test_dirs {
-        let name = dir
-            .file_name()
-            .map(|n| n.to_string_lossy().into_owned())
-            .unwrap_or_else(|| dir.display().to_string());
+        let name = test_name(dir);
         println!("=== {} ===", name);
         let report = verify_test_dir(dir, timeout, print_event)?;
         print!("{}", report);
@@ -300,6 +347,7 @@ fn main() -> ExitCode {
             timeout,
             json,
         } => cmd_verify(paths, timeout, json),
+        Cmd::Exports { paths, list } => cmd_exports(paths, list),
         Cmd::GenManifest {
             suite,
             lib,

@@ -13,8 +13,8 @@ The complete jansson library for C-to-Rust translation. `test_case/` contains
 **only** verbatim upstream library sources and upstream API documentation
 (`doc/`). There is no dispatch wrapper and
 no other adaptation code in the translation input. The translated Rust cdylib
-must therefore export the **full public C ABI** of the
-library. The test suite calls individual public symbols directly (parse,
+must therefore export the symbols that the C library exports (see Exported
+Symbols). The test suite calls individual public symbols directly (parse,
 serialize, value/object/array APIs, `json_pack`/`json_unpack`/`json_sprintf`,
 copy/equal, custom allocators, dtoa-backed real formatting, ...). The program is
 the library only (`gtest_suite/manifest.json`, `program` block, CMake target
@@ -48,6 +48,26 @@ modifications** (byte-identical to upstream `src/`).
 The only non-upstream file is `test_case/CMakeLists.txt`, which builds the
 sources into a single shared library (`libjansson.so`, `HAVE_CONFIG_H`, dtoa
 enabled).
+
+## Exported Symbols
+
+`libjansson.so` exports 83 symbols: the functions whose names start with
+`json_` or `jansson_`. The set is the same as the list in upstream's
+`src/jansson.def`.
+
+jansson has no export macros. Upstream's autotools build limits the exports
+at link time with `-export-symbols-regex '^json_|^jansson_'`
+(`src/Makefile.am`); upstream's CMake build has no such limit and exports
+every external function. `test_case/CMakeLists.txt` follows the autotools
+build: it writes the same two-prefix rule as a linker version script
+(`{ global: json_*; jansson_*; local: *; };`) into the build directory and
+links the library with it.
+
+- Not exported: the 47 internal functions that are shared between the
+  library's source files (`hashtable_*`, `jsonp_*`, `strbuffer_*`, `utf8_*`,
+  and the functions of `dtoa.c`).
+- Upstream's autotools build also gives each exported symbol a version node
+  (`--default-symver`). This build has no version nodes.
 
 ## API Documentation: `test_case/doc/`
 

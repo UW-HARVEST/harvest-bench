@@ -31,11 +31,28 @@ void harvest_fuzzer_reset_banners(void);
 
 static int harvest_display_hook(FILE *stream, const char *fmt, ...);
 
+/* The fuzz loop of fuzzer.c (FUZ_test) calls LZ4_compress_destSize_extState.
+ * lz4.h declares that function without an export macro, so a shared library
+ * with upstream's export control does not export it. The suite does not run
+ * the loop. The loop is still compiled as part of fuzzer.c, so its call goes
+ * to the function below, which keeps the symbol out of the link. */
+#define LZ4_compress_destSize_extState harvest_fuzzer_not_exported
+
 #define fprintf harvest_display_hook
 #define main    lz4_upstream_fuzzer_unused_main
 #include "fuzzer.c"
 #undef main
 #undef fprintf
+#undef LZ4_compress_destSize_extState
+
+int harvest_fuzzer_not_exported(void *state, const char *src, char *dst,
+                                int *srcSizePtr, int targetDstSize,
+                                int acceleration)
+{
+    (void)state; (void)src; (void)dst; (void)srcSizePtr;
+    (void)targetDstSize; (void)acceleration;
+    abort(); /* no test reaches the fuzz loop */
+}
 
 static int harvest_display_hook(FILE *stream, const char *fmt, ...)
 {
@@ -73,14 +90,4 @@ int harvest_fuzzer_unit_tests_recorded(int compressionLevel, const char *tag)
     setvbuf(stdout, NULL, _IONBF, 0);
     g_unit_level = compressionLevel;
     return sr_run_once(tag, run_unit_tests, (void *)(size_t)LZ4_versionNumber);
-}
-
-/* Fixed-seed fuzz loop. compressibilityPct matches upstream -P# (percent).
- * duration_s = 0 disables the wall-clock cutoff so the cycle count alone
- * determines the workload. */
-int harvest_fuzzer_fuzz(unsigned seed, unsigned nbCycles, int compressibilityPct)
-{
-    g_displayLevel = 3; /* banners let a failure pinpoint the cycle */
-    return FUZ_test((U32)seed, (U32)nbCycles, 0,
-                    (double)compressibilityPct / 100.0, 0);
 }

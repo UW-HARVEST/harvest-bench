@@ -85,6 +85,32 @@ An artifact that the program does not declare is an error, and so is a given
 path that does not exist. `verify` and `gen-manifest` need every declared
 artifact.
 
+## Exported symbols of the reference
+
+`verify` builds the reference C program with the default configuration of
+`test_case/` and, before it runs the suite, counts the exported symbols of
+each artifact that the program declares. It prints one line per artifact,
+writes the names to `tests/<name>/build/c/exports/<file name>.txt` (one per
+line, sorted), and puts the counts in the JSON report (`exports`). The lists
+are for readers: no build and no test reads them. A shared library that the
+build makes but the program does not declare is not counted.
+
+The rule is `exported_symbols` in `runner/src/exports.rs`, the same for every
+program. It needs `nm` of GNU binutils. An artifact's exported symbols are
+the defined symbols of its dynamic symbol table (`nm -D --defined-only`),
+functions and data, with these changes:
+
+- Absolute symbols are left out. The linker makes one for each version node
+  of a version script.
+- Symbols with a `GLIBC_` version are left out. They are copies of glibc
+  variables (`stdout`, `environ`, ...) that the linker puts into an
+  executable. Only glibc copies are recognized: a copy of a data symbol of
+  another library would count. None of the programs here has one.
+- Version suffixes (`@VERSION`) are removed from the names.
+- The names that the linker and the C runtime start files define (`_start`,
+  `main`, `_edata`, ...) are left out. `RUNTIME_SYMBOLS` in
+  `runner/src/exports.rs` is the list.
+
 ## Measuring budgets
 
 Write the `program` block before you run `gen-manifest`, and give `--bin`

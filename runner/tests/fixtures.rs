@@ -1,10 +1,14 @@
-//! End-to-end regression test of the runner on the toy fixture in
-//! `runner/fixtures/toy/`: a program with a library and an executable, run
-//! against its C reference, with misbehaving executables, without its
-//! executable, and through `gen-manifest`.
+//! Regression tests of the runner on the toy fixture in
+//! `runner/fixtures/toy/`, a program with a library and an executable.
 //!
-//! It builds C and C++ code and fetches GoogleTest, so it is ignored by
-//! default. Run it with:
+//! `toy_reference_exports` builds only the C reference and counts its
+//! exported symbols. It needs CMake, a C compiler and `nm`, and runs by
+//! default.
+//!
+//! `toy_fixture` is the end-to-end test: the suite against the C reference,
+//! with misbehaving executables, without its executable, and through
+//! `gen-manifest`. It builds C and C++ code and fetches GoogleTest, so it is
+//! ignored by default. Run it with:
 //!
 //! ```text
 //! cargo test --release --test fixtures -- --ignored --nocapture
@@ -12,14 +16,44 @@
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::sync::Mutex;
 
 use harvest_bench::{
-    run_suite, verify_test_dir, Artifacts, Dimension, FailureCause, RunConfig, RunReport,
-    TestStatus,
+    exported_symbols, reference_exports, run_suite, verify_test_dir, Artifacts, Dimension,
+    FailureCause, RunConfig, RunReport, TestStatus,
 };
 
 fn toy() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/toy")
+}
+
+/// Both tests build the C reference in the fixture's own build directory, so
+/// they must not run at the same time.
+static TOY_BUILD: Mutex<()> = Mutex::new(());
+
+/// The toy reference exports `toy_upper` from its library and nothing from
+/// its executable: the second library (`aplugin_marker`) is not a declared
+/// artifact, and the executable's linker, C runtime and glibc symbols do not
+/// count. A list of an earlier run that no artifact has now is removed.
+#[test]
+fn toy_reference_exports() {
+    let _build = TOY_BUILD.lock().unwrap_or_else(|e| e.into_inner());
+    let stale = toy().join("build/c/exports/stale.txt");
+    std::fs::create_dir_all(stale.parent().unwrap()).unwrap();
+    std::fs::write(&stale, "old_symbol\n").unwrap();
+
+    let exports = reference_exports(&toy()).unwrap();
+    let [lib, bin] = exports.as_slice() else {
+        panic!("expected a lib and a bin entry, got {exports:?}");
+    };
+    assert_eq!((lib.artifact, lib.count), (Dimension::Lib, 1));
+    assert!(lib.list.ends_with("build/c/exports/libtoy.so.txt"), "{}", lib.list.display());
+    assert_eq!(std::fs::read_to_string(&lib.list).unwrap(), "toy_upper\n");
+    assert_eq!(exported_symbols(&lib.path).unwrap(), ["toy_upper"]);
+    assert_eq!((bin.artifact, bin.count), (Dimension::Bin, 0));
+    assert!(bin.list.ends_with("build/c/exports/driver.txt"), "{}", bin.list.display());
+    assert_eq!(std::fs::read_to_string(&bin.list).unwrap(), "");
+    assert!(!stale.exists(), "stale list was not removed");
 }
 
 fn status_of<'a>(report: &'a RunReport, name: &str) -> &'a TestStatus {
@@ -48,6 +82,7 @@ fn processes_with(marker: &str) -> Vec<String> {
 #[test]
 #[ignore = "builds the fixture and fetches GoogleTest; run with --ignored"]
 fn toy_fixture() {
+    let _build = TOY_BUILD.lock().unwrap_or_else(|e| e.into_inner());
     let work = Path::new(env!("CARGO_TARGET_TMPDIR")).join("toy_fixture");
     let suite = toy().join("gtest_suite");
     let run = |artifacts: Artifacts, build: &str| {
@@ -72,10 +107,14 @@ fn toy_fixture() {
     assert_eq!((by_type[0].0, by_type[0].1.passed), (Dimension::Lib, 1));
     assert_eq!(by_type[1].0, Dimension::Bin);
     assert_eq!((by_type[1].1.passed, by_type[1].1.skipped), (11, 3));
+    // The counts themselves are checked by toy_reference_exports.
+    assert_eq!(reference.exports.len(), 2);
 
     // The JSON report carries the new fields, and only those.
     let json = serde_json::to_value(&reference).unwrap();
     assert!(json["program"]["lib"].as_str().unwrap().ends_with("libtoy.so"));
+    assert_eq!(json["exports"][0]["artifact"], "lib");
+    assert_eq!(json["exports"][0]["count"], 1);
     let usage = json["verdicts"]
         .as_array()
         .unwrap()

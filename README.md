@@ -39,27 +39,39 @@ GoogleTest at configure time and needs no files outside its directory.
 
 ## Programs
 
-| Program | Version | k SLOC | Type | Tests | Lib tests | Bin tests |
-|---|---|---:|---|---:|---:|---:|
-| jansson | 2.15.0 | 10.0 | lib | 135 | 135 | 0 |
-| lz4 | 1.10.0 | 11.9 | lib+bin | 149 | 58 | 91 |
-| mujs | 1.3.11 | 16.0 | lib | 260 | 260 | 0 |
-| libpng | 1.6.59 | 24.5 | lib | 6,521 | 6,521 | 0 |
-| libsodium | 1.0.23 (snapshot 7014b204) | 41.4 | lib | 104 | 104 | 0 |
-| pcre2 | 10.49 | 55.4 | lib+bin | 7,555 | 7,361 | 194 |
-| zstd | 1.5.7 | 58.8 | lib+bin | 415 | 310 | 105 |
-| gsl | 2.8 | 165.9 | lib+bin | 70 | 57 | 13 |
-| sqlite | 3.54.0 (snapshot 924626e6) | 178.5 | lib+bin | 1,278 | 1,188 | 90 |
-| tcl | 9.1.0 | 218.6 | bin | 46,812 | 0 | 46,812 |
-| php | 8.4.27 | 453.1 | bin | 11,074 | 0 | 11,074 |
+| Program | Version | k SLOC | Type | Lib exports | Bin exports | Tests | Lib tests | Bin tests |
+|---|---|---:|---|---:|---:|---:|---:|---:|
+| jansson | 2.15.0 | 10.0 | lib | 83 | - | 135 | 135 | 0 |
+| lz4 | 1.10.0 | 11.9 | lib+bin | 116 | 0 | 148 | 57 | 91 |
+| mujs | 1.3.11 | 16.0 | lib | 240 | - | 260 | 260 | 0 |
+| libpng | 1.6.59 | 24.5 | lib | 256 | - | 6,521 | 6,521 | 0 |
+| libsodium | 1.0.23 (snapshot 7014b204) | 41.4 | lib | 758 | - | 104 | 104 | 0 |
+| pcre2 | 10.49 | 55.4 | lib+bin | 79 | 0 | 7,555 | 7,361 | 194 |
+| zstd | 1.5.7 | 58.8 | lib+bin | 206 | 4 | 413 | 308 | 105 |
+| gsl | 2.8 | 165.9 | lib+bin | 5,683 | 0 | 70 | 57 | 13 |
+| sqlite | 3.54.0 (snapshot 924626e6) | 178.5 | lib+bin | 370 | 0 | 1,278 | 1,188 | 90 |
+| tcl | 9.1.0 | 218.6 | bin | - | 4 | 46,812 | 0 | 46,812 |
+| php | 8.4.27 | 453.1 | bin | - | 2,320 | 11,074 | 0 | 11,074 |
 
 Version: the upstream release of the sources of `test_case/`; for sources that
 are not a release, the version that they report (the version macros or strings
 of the program) and the upstream commit ("snapshot"). k SLOC: thousands of code lines (no blanks, no comments) of the C
 sources and headers in `test_case/`, without `test_case/doc/`, counted by
 cloc 2.06 (`--include-lang=C,"C/C++ Header"`). Type: the artifacts that the manifest's
-`program` block declares. Tests: the gtest cases of the suite, split into
+`program` block declares. Lib exports, Bin exports: the exported symbols of the
+library and of the executable (see [Exported symbols](#exported-symbols)).
+Tests: the gtest cases of the suite, split into
 library and executable tests by the manifest's `test_types`.
+
+### Exported symbols
+
+The export count of an artifact is the number of defined symbols (functions
+and data) in its dynamic symbol table, without the symbols of the linker, the
+C runtime start files and glibc.
+
+The default build of each `test_case/` uses the export control of the
+upstream project's own build. The README
+of each program states the rule and its special cases.
 
 ## Where the tests come from
 
@@ -100,6 +112,19 @@ To check every test in the repository:
 
 ```bash
 harvest-bench verify tests/
+```
+
+The runner builds with one job for each available processor. Set the
+environment variable `CMAKE_BUILD_PARALLEL_LEVEL` to use another number.
+
+`verify` also prints how many symbols each artifact of the reference exports
+(see [Exported symbols](#exported-symbols)) and writes their names to
+`tests/<name>/build/c/exports/`. `exports` gives these counts without the
+suite run, and counts any library or executable file that you give it:
+
+```bash
+harvest-bench exports tests/lz4
+harvest-bench exports --list /path/to/your/liblz4.so
 ```
 
 To score your own implementation, point the runner at your shared library,
@@ -167,6 +192,8 @@ the executable in its own directory with a timeout.
   offline builds, pre-populate the source once and pass
   `-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=/path/to/googletest-1.17.0`.
 - Rust 1.99 for the runner (pinned in `rust-toolchain.toml`).
+- `nm` of GNU binutils, for the export counts.
+- `awk` for `libpng` (its build generates the linker version script).
 - Tcl 8.6 runtime and development headers for `sqlite`.
 - zlib development files (`zlib.h` and `libz.so`) for `pcre2` (`pcre2grep`)
   and `libpng`.
