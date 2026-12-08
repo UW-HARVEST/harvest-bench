@@ -353,6 +353,7 @@
     }
   ],
   "min_seconds": 10,
+  "c_code_lines": 165873,
   "program": {
     "bin": {
       "c_target": "gsl-histogram",

@@ -111,11 +111,37 @@ functions and data, with these changes:
   `main`, `_edata`, ...) are left out. `RUNTIME_SYMBOLS` in
   `runner/src/exports.rs` is the list.
 
+## C code lines of the source
+
+The top-level field `c_code_lines` of the manifest is the number of C code
+lines of `test_case/`, the size of the program:
+
+```json
+{
+  "c_code_lines": 10006,
+  "program": { ... }
+}
+```
+
+The number is the code count of the `SUM` entry that cloc 2.06 reports for
+this command (`c_code_lines` in `runner/src/code_lines.rs` runs it):
+
+```bash
+cloc --quiet --json --include-lang=C,"C/C++ Header" --exclude-dir=doc tests/<name>/test_case
+```
+
+`gen-manifest` counts `<suite>/../test_case` and writes the field. `verify`
+counts `test_case/` again, prints the number and the cloc version, and fails
+the test directory when the field is absent or has a different value. The
+message gives the value to write. The JSON report of `verify` has the two
+numbers and the version (`c_code_lines.counted`, `c_code_lines.manifest`,
+`c_code_lines.counter`). A run (`harvest-bench run`) does not use the field.
+
 ## Measuring budgets
 
 Write the `program` block before you run `gen-manifest`, and give `--bin`
 too. `gen-manifest` keeps the `program` and `test_types` of the existing
-manifest; write the result with `--out`.
+manifest and counts `c_code_lines`; write the result with `--out`.
 
 To write the executable tests themselves, see
 [executable-tests.md](executable-tests.md).

@@ -5,7 +5,7 @@ use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
 use harvest_bench::{
-    build_suite, default_event_line, exported_symbols, is_test_dir, list_gtest_tests,
+    build_suite, c_code_lines, default_event_line, exported_symbols, is_test_dir, list_gtest_tests,
     load_program, reference_exports, resolve_artifacts, run_suite_streaming, verify_test_dir, Artifacts, Event,
     RunConfig, RunReport, Scratch,
 };
@@ -48,7 +48,9 @@ enum Cmd {
     /// each suite against it. Every test must pass.
     ///
     /// Also reports how many symbols each artifact of the reference exports
-    /// and lists them in <test dir>/build/c/exports/.
+    /// and lists them in <test dir>/build/c/exports/, and checks that the
+    /// manifest's c_code_lines is the count that cloc gives for
+    /// <test dir>/test_case/.
     Verify {
         /// Test directories, or a directory that contains test directories.
         paths: Vec<PathBuf>,
@@ -76,7 +78,8 @@ enum Cmd {
     /// Run a suite once against the reference artifacts and write a starting
     /// manifest.json with measured per-test baselines (case mode). Group
     /// aggregate suites into `suite` entries by hand afterwards. The program
-    /// and test_types of an existing manifest are carried over.
+    /// and test_types of an existing manifest are carried over. The
+    /// c_code_lines field is counted by cloc from <suite>/../test_case.
     GenManifest {
         /// The suite directory.
         #[arg(long)]
@@ -206,7 +209,7 @@ fn cmd_verify(
         let name = test_name(dir);
         println!("=== {} ===", name);
         let report = verify_test_dir(dir, timeout, print_event)?;
-        print!("{}{}", report, report.skip_lines());
+        print!("{}{}{}", report, report.skip_lines(), report.c_code_lines_line());
         all_ok &= report.reference_passed();
         reports.push((name, report));
     }
@@ -233,6 +236,9 @@ fn cmd_gen_manifest(
         )
         .into());
     }
+    // The manifest records the size of the program's C source, which sits
+    // next to the suite.
+    let code_lines = c_code_lines(&suite.join("..").join("test_case"))?.count;
     let (existing, program) = load_program(&suite)?;
     if existing.is_some() {
         // Reachable only with --out; keep the measurement honest anyway.
@@ -312,6 +318,7 @@ fn cmd_gen_manifest(
     );
 
     let mut manifest = serde_json::json!({
+        "c_code_lines": code_lines,
         "default_factor": harvest_bench::DEFAULT_FACTOR,
         "min_seconds": harvest_bench::DEFAULT_MIN_SECONDS,
         "invocations": entries,

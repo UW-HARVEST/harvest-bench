@@ -1,6 +1,7 @@
 {
   "default_factor": 10,
   "min_seconds": 10,
+  "c_code_lines": 218625,
   "program": {
     "bin": {
       "c_target": "tcltest",

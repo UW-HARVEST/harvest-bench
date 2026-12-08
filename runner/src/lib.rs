@@ -34,8 +34,11 @@
 //! `HARVEST_TEST_TMPDIR` and removed afterwards (see [`Scratch`]).
 
 mod cmake_api;
+mod code_lines;
 mod exports;
 mod program;
+
+pub use code_lines::{c_code_lines, CCodeLines};
 
 pub use exports::{exported_symbols, write_export_lists, ArtifactExports};
 
@@ -126,6 +129,11 @@ pub struct Manifest {
     /// matching entry; unmatched tests get [`ProgramSpec::default_test_type`].
     #[serde(default)]
     pub test_types: Vec<TestTypeSpec>,
+    /// The C code lines of the program's source, `../test_case` (see
+    /// [`c_code_lines`]). `gen-manifest` writes it and [`verify_test_dir`]
+    /// checks it; a run does not use it.
+    #[serde(default)]
+    pub c_code_lines: Option<usize>,
     /// Free-form remark for suite authors; the runner ignores it.
     #[serde(default)]
     pub note: Option<String>,
@@ -505,9 +513,41 @@ pub struct RunReport {
     /// [`verify_test_dir`] fills it.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub exports: Vec<ArtifactExports>,
+    /// The C code lines of the reference source against the manifest's
+    /// record. Only [`verify_test_dir`] fills it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub c_code_lines: Option<CCodeLinesCheck>,
     pub plan: ExecutionPlan,
     pub outcomes: Vec<InvocationOutcome>,
     pub verdicts: Vec<TestVerdict>,
+}
+
+/// The C code lines of a test directory's `test_case/` (see
+/// [`c_code_lines`]) next to the manifest's `c_code_lines`.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+pub struct CCodeLinesCheck {
+    /// The count of `test_case/` as it is now.
+    pub counted: usize,
+    /// The program that counted and its version, for example `cloc 2.06`.
+    pub counter: String,
+    /// What the manifest records; None when it has no `c_code_lines`.
+    pub manifest: Option<usize>,
+}
+
+impl CCodeLinesCheck {
+    /// What is wrong with the manifest's record and the value that it must
+    /// have; None when the record is right.
+    pub fn problem(&self) -> Option<String> {
+        let found = match self.manifest {
+            Some(recorded) if recorded == self.counted => return None,
+            Some(recorded) => format!("has \"c_code_lines\": {}", recorded),
+            None => "has no \"c_code_lines\"".to_string(),
+        };
+        Some(format!(
+            "{} {}; expected \"c_code_lines\": {} ({} on test_case/)",
+            MANIFEST_FILE, found, self.counted, self.counter
+        ))
+    }
 }
 
 /// Verdict counts of one test type.
@@ -564,10 +604,28 @@ impl RunReport {
     }
 
     /// Whether the report is a good run of the reference build: no test
-    /// failed and no test skipped. A test that skips on the reference skips
-    /// for every implementation, so it scores nothing: an error of the suite.
+    /// failed, no test skipped, and the manifest records the C code lines of
+    /// the source. A test that skips on the reference skips for every
+    /// implementation, so it scores nothing: an error of the suite.
     pub fn reference_passed(&self) -> bool {
-        self.all_passed() && self.skipped() == 0
+        self.all_passed()
+            && self.skipped() == 0
+            && self
+                .c_code_lines
+                .as_ref()
+                .is_none_or(|check| check.problem().is_none())
+    }
+
+    /// One line when the manifest's `c_code_lines` is missing or wrong, with
+    /// the value that it must have, in the form of the summary's failure
+    /// lines, for the check of the reference build. Empty when the record is
+    /// right or was not checked.
+    pub fn c_code_lines_line(&self) -> String {
+        self.c_code_lines
+            .as_ref()
+            .and_then(|check| check.problem())
+            .map(|problem| format!("  FAIL [c_code_lines] {}\n", problem))
+            .unwrap_or_default()
     }
 
     /// One line for each skipped test, in the form of the summary's failure
@@ -1155,6 +1213,9 @@ pub enum Event<'a> {
     /// The exported symbols of one artifact of the reference C build were
     /// counted and their list was written.
     ExportsCounted { exports: &'a ArtifactExports },
+    /// The C code lines of the reference source were counted and compared
+    /// with the manifest's record.
+    CCodeLinesCounted { check: &'a CCodeLinesCheck },
     /// The run was not given a declared artifact; the suite gets a
     /// placeholder path instead and the artifact's tests count as failed.
     ArtifactMissing { artifact: Dimension },
@@ -1214,6 +1275,16 @@ pub fn default_event_line(event: &Event) -> Option<String> {
             exports.count,
             exports.list.display()
         )),
+        Event::CCodeLinesCounted { check } => Some(match check.problem() {
+            None => format!(
+                "[c ref] {} C code lines ({}; as in {})",
+                check.counted, check.counter, MANIFEST_FILE
+            ),
+            Some(problem) => format!(
+                "[c ref] {} C code lines ({}); {}",
+                check.counted, check.counter, problem
+            ),
+        }),
         Event::ArtifactMissing { artifact } => Some(format!(
             "[warn ] no {0} artifact given: the {0} tests run against a placeholder and count as failed",
             artifact
@@ -1563,6 +1634,7 @@ fn execute(
         program: None,
         missing_artifacts: types.missing.clone(),
         exports: Vec::new(),
+        c_code_lines: None,
         plan,
         outcomes,
         verdicts: all_verdicts,
@@ -1710,7 +1782,11 @@ pub fn reference_exports(test_dir: &Path) -> Result<Vec<ArtifactExports>> {
 ///
 /// Before the suite runs, the exported symbols of each declared artifact are
 /// counted (see [`exported_symbols`]) and listed in
-/// `<test_dir>/build/c/exports/<artifact file name>.txt`.
+/// `<test_dir>/build/c/exports/<artifact file name>.txt`, and the C code
+/// lines of `<test_dir>/test_case/` are counted (see [`c_code_lines`]) and
+/// compared with the manifest's `c_code_lines`. A missing or different
+/// record does not stop the suite run; the report carries it (see
+/// [`RunReport::reference_passed`]).
 pub fn verify_test_dir(
     test_dir: &Path,
     fallback_timeout: u64,
@@ -1720,6 +1796,13 @@ pub fn verify_test_dir(
     for exports in &reference.exports {
         on_event(&Event::ExportsCounted { exports });
     }
+    let counted = c_code_lines(&test_dir.join("test_case"))?;
+    let check = CCodeLinesCheck {
+        counted: counted.count,
+        counter: counted.counter,
+        manifest: reference.manifest.as_ref().and_then(|m| m.c_code_lines),
+    };
+    on_event(&Event::CCodeLinesCounted { check: &check });
     let config = RunConfig {
         suite_dir: reference.suite_dir,
         artifacts: reference.artifacts,
@@ -1728,6 +1811,7 @@ pub fn verify_test_dir(
     };
     let mut report = run_loaded(&config, reference.manifest, &reference.program, on_event)?;
     report.exports = reference.exports;
+    report.c_code_lines = Some(check);
     Ok(report)
 }
 
@@ -1761,6 +1845,7 @@ mod tests {
         let manifest = Manifest {
             program: None,
             test_types: Vec::new(),
+            c_code_lines: None,
             note: None,
             default_factor: 10.0,
             min_seconds: 10.0,

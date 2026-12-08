@@ -1,6 +1,7 @@
 {
   "default_factor": 10.0,
   "min_seconds": 10,
+  "c_code_lines": 11942,
   "program": {
     "lib": {
       "c_target": "lz4"

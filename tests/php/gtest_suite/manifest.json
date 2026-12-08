@@ -1083,6 +1083,7 @@
     }
   ],
   "min_seconds": 10.0,
+  "c_code_lines": 453090,
   "program": {
     "bin": {
       "c_target": "php",

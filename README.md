@@ -55,13 +55,25 @@ GoogleTest at configure time and needs no files outside its directory.
 
 Version: the upstream release of the sources of `test_case/`; for sources that
 are not a release, the version that they report (the version macros or strings
-of the program) and the upstream commit ("snapshot"). k SLOC: thousands of code lines (no blanks, no comments) of the C
-sources and headers in `test_case/`, without `test_case/doc/`, counted by
-cloc 2.06 (`--include-lang=C,"C/C++ Header"`). Type: the artifacts that the manifest's
-`program` block declares. Lib exports, Bin exports: the exported symbols of the
+of the program) and the upstream commit ("snapshot"). k SLOC: thousands of C
+code lines of `test_case/` (see [C code lines](#c-code-lines)). Type: the
+artifacts that the manifest's `program` block declares. Lib exports, Bin exports: the exported symbols of the
 library and of the executable (see [Exported symbols](#exported-symbols)).
 Tests: the gtest cases of the suite, split into
 library and executable tests by the manifest's `test_types`.
+
+### C code lines
+
+The C code lines of a program are the code lines (`SUM`, `code`) that
+cloc 2.06 reports for this command:
+
+```bash
+cloc --quiet --json --include-lang=C,"C/C++ Header" --exclude-dir=doc tests/<name>/test_case
+```
+
+The `c_code_lines` field of `gtest_suite/manifest.json` holds the exact
+number. `gen-manifest` writes it and `verify` checks it against a new count
+of `test_case/`.
 
 ### Exported symbols
 
@@ -121,7 +133,10 @@ environment variable `CMAKE_BUILD_PARALLEL_LEVEL` to use another number.
 
 `verify` also prints how many symbols each artifact of the reference exports
 (see [Exported symbols](#exported-symbols)) and writes their names to
-`tests/<name>/build/c/exports/`. `exports` gives these counts without the
+`tests/<name>/build/c/exports/`, and prints the C code lines of `test_case/`
+with the cloc version (see [C code lines](#c-code-lines)). It fails when the manifest's
+`c_code_lines` is absent or is not that number; the message gives the number
+to write. `exports` gives the export counts without the
 suite run, and counts any library or executable file that you give it:
 
 ```bash
@@ -195,6 +210,7 @@ the executable in its own directory with a timeout.
   `-DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=/path/to/googletest-1.17.0`.
 - Rust 1.99 for the runner (pinned in `rust-toolchain.toml`).
 - `nm` of GNU binutils, for the export counts.
+- cloc 2.06, for the C code lines (`verify` and `gen-manifest`).
 - `awk` for `libpng` (its build generates the linker version script).
 - Tcl 8.6 runtime and development headers for `sqlite`.
 - zlib development files (`zlib.h` and `libz.so`) for `pcre2` (`pcre2grep`)
@@ -220,8 +236,11 @@ To add a test program:
    program with an executable, also see
    [Programs with an executable](#programs-with-an-executable).
 3. Run `harvest-bench gen-manifest` against the C build to measure baseline
-   budgets, then group aggregate suites into `suite` entries by hand.
+   budgets and to count `c_code_lines`, then group aggregate suites into
+   `suite` entries by hand.
 4. Run `harvest-bench verify tests/<name>` and make sure every test passes.
+   After a change to the C files of `test_case/`, `verify` gives the new
+   value of `c_code_lines`; write it into the manifest.
 5. Document provenance, exclusions, and adaptations in `tests/<name>/README.md`.
 6. Keep every test within the
    [resource requirements](#resource-requirements) (5 GB of memory, 10 GB of

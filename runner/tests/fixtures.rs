@@ -7,8 +7,8 @@
 //!
 //! `toy_fixture` is the end-to-end test: the suite against the C reference,
 //! with misbehaving executables, without its executable, and through
-//! `gen-manifest`. It builds C and C++ code and fetches GoogleTest, so it is
-//! ignored by default. Run it with:
+//! `gen-manifest`. It builds C and C++ code, fetches GoogleTest and runs
+//! cloc, so it is ignored by default. Run it with:
 //!
 //! ```text
 //! cargo test --release --test fixtures -- --ignored --nocapture
@@ -109,6 +109,9 @@ fn toy_fixture() {
     assert_eq!((by_type[1].1.passed, by_type[1].1.skipped), (11, 3));
     // The counts themselves are checked by toy_reference_exports.
     assert_eq!(reference.exports.len(), 2);
+    // The manifest records the C code lines of test_case/ (needs cloc).
+    let code_lines = reference.c_code_lines.as_ref().unwrap();
+    assert_eq!(code_lines.manifest, Some(code_lines.counted));
 
     // The JSON report carries the new fields, and only those.
     let json = serde_json::to_value(&reference).unwrap();
@@ -184,8 +187,8 @@ fn toy_fixture() {
         usage.failure
     );
 
-    // gen-manifest measures against every declared artifact and keeps the
-    // authored program and test_types.
+    // gen-manifest measures against every declared artifact, keeps the
+    // authored program and test_types, and counts the C code lines.
     let generated = work.join("generated_manifest.json");
     let _ = std::fs::remove_file(&generated);
     let status = Command::new(env!("CARGO_BIN_EXE_harvest-bench"))
@@ -208,5 +211,6 @@ fn toy_fixture() {
         serde_json::from_str(&std::fs::read_to_string(suite.join("manifest.json")).unwrap()).unwrap();
     assert_eq!(generated["program"], authored["program"]);
     assert_eq!(generated["test_types"], authored["test_types"]);
+    assert_eq!(generated["c_code_lines"], authored["c_code_lines"]);
     assert_eq!(generated["invocations"].as_array().unwrap().len(), 15);
 }
