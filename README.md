@@ -41,7 +41,7 @@ GoogleTest at configure time and needs no files outside its directory.
 
 | Program | Version | k SLOC | Type | Lib exports | Bin exports | Tests | Lib tests | Bin tests |
 |---|---|---:|---|---:|---:|---:|---:|---:|
-| jansson | 2.15.0 | 10.0 | lib | 83 | - | 135 | 135 | 0 |
+| jansson | 2.15.0 | 10.0 | lib | 83 | - | 134 | 134 | 0 |
 | lz4 | 1.10.0 | 11.9 | lib+bin | 116 | 0 | 148 | 57 | 91 |
 | mujs | 1.3.11 | 16.0 | lib | 240 | - | 260 | 260 | 0 |
 | libpng | 1.6.59 | 24.5 | lib | 256 | - | 6,521 | 6,521 | 0 |
@@ -51,7 +51,7 @@ GoogleTest at configure time and needs no files outside its directory.
 | gsl | 2.8 | 165.9 | lib+bin | 5,683 | 0 | 70 | 57 | 13 |
 | sqlite | 3.54.0 (snapshot 924626e6) | 178.5 | lib+bin | 370 | 0 | 1,278 | 1,188 | 90 |
 | tcl | 9.1.0 | 218.6 | bin | - | 4 | 46,812 | 0 | 46,812 |
-| php | 8.4.27 | 453.1 | bin | - | 2,320 | 11,074 | 0 | 11,074 |
+| php | 8.4.27 | 453.1 | bin | - | 2,320 | 11,073 | 0 | 11,073 |
 
 Version: the upstream release of the sources of `test_case/`; for sources that
 are not a release, the version that they report (the version macros or strings
@@ -107,6 +107,8 @@ To check that a test passes against its reference C library:
 ```bash
 harvest-bench verify tests/lz4
 ```
+
+`verify` fails when a test fails or skips on the reference.
 
 To check every test in the repository:
 

@@ -6,10 +6,10 @@
 // (with any `env` config) and compare against the expected `output` (valid)
 // or `error` (invalid) file.
 //
-// Both the "normal" and "strip" variants upstream runs are exercised. Cases
-// carrying a skip_unless_dtoa / skip_if_dtoa marker are gated on the library
-// build's dtoa support (this corpus builds with DTOA_ENABLED, so *_unless_
-// runs and *_if_ skips).
+// Both the "normal" and "strip" variants upstream runs are exercised. A case
+// carrying a skip_unless_dtoa / skip_if_dtoa marker that excludes it on this
+// build is not registered (this corpus builds with DTOA_ENABLED, so *_unless_
+// cases run and *_if_ cases are left out).
 //
 // The suite root is baked in at configure time via JANSSON_GTEST_DATA_DIR.
 
@@ -44,13 +44,24 @@ std::string ParamName(const std::string& stem) {
   return out.empty() ? "case" : out;
 }
 
+// Whether a case runs on this build: upstream's `run` skips a case marked
+// skip_unless_dtoa on a build without dtoa and one marked skip_if_dtoa on a
+// build with it. Such a case would skip for every library under test, so it
+// is not registered.
+bool RunsOnThisBuild(const fs::path& dir) {
+  if (fs::exists(dir / "skip_unless_dtoa") && !kDtoaEnabled) return false;
+  if (fs::exists(dir / "skip_if_dtoa") && kDtoaEnabled) return false;
+  return true;
+}
+
 // (suite subdir, case name) pairs, discovered at static-init time.
 std::vector<std::pair<std::string, std::string>> CasesIn(const std::string& suite) {
   std::vector<std::pair<std::string, std::string>> cases;
   const fs::path root = fs::path(DataDir()) / suite;
   if (!fs::is_directory(root)) return cases;
   for (const auto& e : fs::directory_iterator(root)) {
-    if (e.is_directory() && fs::exists(e.path() / "input")) {
+    if (e.is_directory() && fs::exists(e.path() / "input") &&
+        RunsOnThisBuild(e.path())) {
       cases.emplace_back(suite, e.path().filename().string());
     }
   }
@@ -75,13 +86,6 @@ TEST_P(JanssonDataSuite, MatchesExpected) {
   const std::string suite = GetParam().first;
   const std::string name = GetParam().second;
   const fs::path dir = fs::path(DataDir()) / suite / name;
-
-  if (fs::exists(dir / "skip_unless_dtoa") && !kDtoaEnabled) {
-    GTEST_SKIP() << "requires dtoa support";
-  }
-  if (fs::exists(dir / "skip_if_dtoa") && kDtoaEnabled) {
-    GTEST_SKIP() << "excluded when dtoa is enabled";
-  }
 
   const std::string path = dir.string();
   // Upstream runs both the normal and the leading/trailing-whitespace-stripped

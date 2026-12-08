@@ -562,6 +562,30 @@ impl RunReport {
     pub fn all_passed(&self) -> bool {
         self.failed() == 0
     }
+
+    /// Whether the report is a good run of the reference build: no test
+    /// failed and no test skipped. A test that skips on the reference skips
+    /// for every implementation, so it scores nothing: an error of the suite.
+    pub fn reference_passed(&self) -> bool {
+        self.all_passed() && self.skipped() == 0
+    }
+
+    /// One line for each skipped test, in the form of the summary's failure
+    /// lines, for the check of the reference build.
+    pub fn skip_lines(&self) -> String {
+        let shows_types = self.shows_types();
+        self.verdicts
+            .iter()
+            .filter(|v| v.skipped())
+            .map(|v| {
+                if shows_types {
+                    format!("  SKIP [{}] {} - the reference must run every test\n", v.test_type, v.name)
+                } else {
+                    format!("  SKIP {} - the reference must run every test\n", v.name)
+                }
+            })
+            .collect()
+    }
 }
 
 impl std::fmt::Display for RunReport {
@@ -1914,6 +1938,32 @@ mod tests {
         assert!(text.contains("  bin: 1 tests, 0 passed, 1 failed, 0 skipped\n"), "{text}");
         assert!(text.contains("  MISSING bin artifact"), "{text}");
         assert!(text.contains("  FAIL [missing-artifact] [bin] Exe.Usage - no bin artifact"), "{text}");
+    }
+
+    #[test]
+    fn a_skip_fails_the_reference_check_but_not_a_run() {
+        let verdict = |name: &str, status| TestVerdict {
+            name: name.to_string(),
+            test_type: Dimension::Lib,
+            status,
+            failure: String::new(),
+            time_secs: None,
+            invocation: 0,
+        };
+        let report = RunReport {
+            verdicts: vec![verdict("A.Pass", TestStatus::Passed), verdict("A.Skip", TestStatus::Skipped)],
+            ..RunReport::default()
+        };
+        assert!(report.all_passed());
+        assert!(!report.reference_passed());
+        assert_eq!(report.skip_lines(), "  SKIP A.Skip - the reference must run every test\n");
+
+        let clean = RunReport {
+            verdicts: vec![verdict("A.Pass", TestStatus::Passed)],
+            ..RunReport::default()
+        };
+        assert!(clean.reference_passed());
+        assert_eq!(clean.skip_lines(), "");
     }
 
     #[test]

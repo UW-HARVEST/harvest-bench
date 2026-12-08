@@ -45,7 +45,7 @@ matches the stock build: the same functions, classes, constants, ini defaults an
 
 ## Tests: `gtest_suite/`
 
-One gtest case per upstream `.phpt` file: `Upstream/Phpt_Test.Run/<path with _>`, **11,074 tests**.
+One gtest case per upstream `.phpt` file: `Upstream/Phpt_Test.Run/<path with _>`, **11,073 tests**.
 `upstream/` has the `.phpt` files and their support files byte for byte as upstream, with the same
 relative layout (15 MB, apparent size).
 
@@ -60,15 +60,25 @@ tests, which write files next to themselves, never touch `upstream/`. A test who
 counts as a failure (the suite lists only tests that run on this build).
 
 The suite must run as a user that is not root: as root, 30 listed tests that check file
-permissions skip (root can read and write every file), which counts as a failure.
+permissions skip (root can read and write every file), so as root `harvest_gtest` exits with an
+error without running or listing a test.
 
 `ext/standard/tests/file/bug81145.phpt` copies a file larger than 4 GB and needs about 8.5 GB of
 free disk in the scratch directory. Its `SKIPIF` skips when less than 0x220000000 bytes are free,
 which counts as a failure: on a host with less free disk this test fails for the C build and a
 translation alike.
 
+Other listed tests skip, and so fail for the C build and a translation alike, on a host without:
+
+- more than 4.1 GB of free disk in the scratch directory (`ext/standard/tests/file/ftruncate_bug76422.phpt`);
+- the `C.UTF-8` locale (`ext/pcre/tests/bug76850.phpt`: `php` sets `LC_CTYPE` to it, and the test
+  skips in the `C` locale);
+- `/bin/cat` (3 tests), `/proc/self/fd` (3 tests), `/etc/services` (3 tests), `/etc/protocols` (2 tests);
+- the programs `ps` (`ext/standard/tests/general_functions/proc_nice_basic.phpt`) and `locale`
+  (`ext/standard/tests/strings/setlocale_variation2.phpt`).
+
 `manifest.json`: 216 `suite` invocations, each a name-prefix group of at most 296 tests (one process
-per group, since 11,074 processes would each copy a test tree).
+per group, since 11,073 processes would each copy a test tree).
 
 Time limits:
 
@@ -79,11 +89,13 @@ Time limits:
   divided by `default_factor`, so a slow or hung test fails alone and does not use up the time of
   the others. As with `harvest_bin.h`, no test runs past the group's timeout less 1 s.
 
-### Excluded (`excluded.txt`, 92 of the 11,166 candidates)
+### Excluded (`excluded.txt`, 93 of the 11,166 candidates)
 
 - 85 tests that need the network or a socket peer;
 - 4 tests that exhaust memory on purpose;
 - 1 test that was observed to be flaky: it compares the access time of a directory;
+- 1 test that skips when a file system of the host is mounted with `noatime` (it reads the
+  output of `mount`);
 - 2 tests that use `%r` regex with PCRE-only syntax that `std::regex` cannot run.
 
 Other upstream tests that are not in `tests.candidates.txt`: tests with a section that `tests.cc` does

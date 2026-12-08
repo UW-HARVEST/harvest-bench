@@ -167,4 +167,4 @@ target_compile_definitions(harvest_gtest PRIVATE
     TCLT_UPSTREAM_DIR="${UP}"
     TCLT_DLTEST_DIR="${CMAKE_BINARY_DIR}/dltest"
     TCLT_LIST_PATH="${CMAKE_CURRENT_SOURCE_DIR}/tests.txt")
-target_link_libraries(harvest_gtest PRIVATE GTest::gtest_main)
+target_link_libraries(harvest_gtest PRIVATE GTest::gtest)

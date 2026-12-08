@@ -554,10 +554,6 @@ void CheckWholeFile(const FileEntry& fe, const Record& rec) {
 class TclFile : public ::testing::TestWithParam<FileEntry> {};
 
 TEST_P(TclFile, Run) {
-  // Root runs sub-tests that the list (made as a non-root user) does not
-  // have, and skips others that it has.
-  ASSERT_NE(geteuid(), 0u) << "the suite must run as a non-root user: the list of scored "
-                              "sub-tests is for a non-root user";
   const FileEntry& fe = GetParam();
   const Record& rec = GetRecord(fe.file);
   EXPECT_TRUE(rec.health.empty()) << fe.file << ": " << rec.health;
@@ -586,3 +582,16 @@ INSTANTIATE_TEST_SUITE_P(Upstream, TclSubTest, ::testing::ValuesIn(GetList().sub
                          [](const auto& i) { return i.param.id; });
 
 }  // namespace
+
+// The list of scored sub-tests is made as a non-root user. Root runs sub-tests
+// that the list does not have and skips others that it has, so the suite does
+// not run (or list its tests) as root.
+int main(int argc, char** argv) {
+  if (geteuid() == 0) {
+    fprintf(stderr, "harvest_gtest: run the tcl suite as a non-root user: the list of "
+                    "scored sub-tests is for a non-root user\n");
+    return 1;
+  }
+  ::testing::InitGoogleTest(&argc, argv);
+  return RUN_ALL_TESTS();
+}

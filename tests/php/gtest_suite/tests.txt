@@ -8682,7 +8682,6 @@ ext_standard_tests_file_lstat_stat_variation22	ext/standard/tests/file/lstat_sta
 ext_standard_tests_file_lstat_stat_variation3	ext/standard/tests/file/lstat_stat_variation3.phpt	0.010
 ext_standard_tests_file_lstat_stat_variation4	ext/standard/tests/file/lstat_stat_variation4.phpt	1.011
 ext_standard_tests_file_lstat_stat_variation5	ext/standard/tests/file/lstat_stat_variation5.phpt	1.011
-ext_standard_tests_file_lstat_stat_variation6	ext/standard/tests/file/lstat_stat_variation6.phpt	2.013
 ext_standard_tests_file_lstat_stat_variation7	ext/standard/tests/file/lstat_stat_variation7.phpt	0.007
 ext_standard_tests_file_lstat_stat_variation8	ext/standard/tests/file/lstat_stat_variation8.phpt	1.012
 ext_standard_tests_file_mkdir_001	ext/standard/tests/file/mkdir-001.phpt	0.004

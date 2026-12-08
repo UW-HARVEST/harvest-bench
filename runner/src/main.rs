@@ -206,8 +206,8 @@ fn cmd_verify(
         let name = test_name(dir);
         println!("=== {} ===", name);
         let report = verify_test_dir(dir, timeout, print_event)?;
-        print!("{}", report);
-        all_ok &= report.all_passed();
+        print!("{}{}", report, report.skip_lines());
+        all_ok &= report.reference_passed();
         reports.push((name, report));
     }
 

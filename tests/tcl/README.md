@@ -102,15 +102,19 @@ only `tcltest` has; `tclsh` skips them, and they fail.
 as a non-root user (the second run from a copy of the suite in another directory), and scores a
 sub-test only if it passes in all three runs under the same name. Root changes which
 sub-tests run (the `notRoot` and `root` constraints), so the list is for a non-root user, and
-`TclFile.Run` fails under root. `manifest.json` has one `suite` invocation per file; its budget
-is the longest of the three runs, with `default_factor` 10 and `min_seconds` 10. To make the
-three files again (about 12 minutes), from `tests/tcl` with the suite built against the C build
-in `build/gtest`: `python3 tools/baseline.py --gtest build/gtest/harvest_gtest --work <dir>`.
+as root `harvest_gtest` exits with an error without running or listing a test.
+`manifest.json` has one `suite` invocation per file; its budget is the longest of the three runs,
+with `default_factor` 10 and `min_seconds` 10. To make the three files again (about 12 minutes),
+from `tests/tcl` with the suite built against the C build in `build/gtest`:
+`python3 tools/baseline.py --gtest build/gtest/harvest_gtest --work <dir>`.
 
 `binary.test` needs the most memory of the suite, 4.4 GB: sub-test `binary-80.5`, which builds a
 2 GB string, needs 4.3 GB alone, and `binary-17.4`, which builds a 2 GB binary string, 2.2 GB. When
 `binary-80.5` cannot allocate the string, or `ulimit -d` is 4,400,000 KB or less, it skips,
 which counts as a failure: on such a host it fails for the C build and a translation alike.
+
+Some sub-tests start programs of the host through `PATH` (`cat`, `ps`, `grep`, `sleep`, `sh`, `ls`,
+`echo`); on a host without them these sub-tests fail for the C build and a translation alike.
 
 `excluded.txt` (21 files and 1,516 sub-tests):
 

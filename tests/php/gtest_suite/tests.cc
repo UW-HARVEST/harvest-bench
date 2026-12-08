@@ -36,6 +36,7 @@
 #include <cerrno>
 #include <chrono>
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
@@ -846,3 +847,16 @@ INSTANTIATE_TEST_SUITE_P(Upstream, Phpt_Test, ::testing::ValuesIn(LoadList()),
                          [](const ::testing::TestParamInfo<Case>& i) { return i.param.name; });
 
 }  // namespace
+
+// The list holds the tests that the reference build runs as a non-root user.
+// As root, the tests that check file permissions skip, which fails them, so
+// the suite does not run (or list its tests) as root.
+int main(int argc, char** argv) {
+  if (geteuid() == 0) {
+    fprintf(stderr, "harvest_gtest: run the php suite as a non-root user: as root, "
+                    "the tests that check file permissions skip and fail\n");
+    return 1;
+  }
+  ::testing::InitGoogleTest(&argc, argv);
+  return RUN_ALL_TESTS();
+}

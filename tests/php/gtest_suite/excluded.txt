@@ -91,3 +91,4 @@ tests_basic_bug67198	tests/basic/bug67198.phpt	network: opens sockets or needs t
 tests_output_gh15179	tests/output/gh15179.phpt	memory exhaustion / process killed by a signal
 tests_output_gh20352	tests/output/gh20352.phpt	uses a %r regex section (PCRE) that this suite's std::regex fallback cannot match
 ext_standard_tests_file_touch_variation5	ext/standard/tests/file/touch_variation5.phpt	observed flaky: compares a directory's access time
+ext_standard_tests_file_lstat_stat_variation6	ext/standard/tests/file/lstat_stat_variation6.phpt	depends on the host: skips when a file system is mounted with noatime

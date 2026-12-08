@@ -51,4 +51,4 @@ target_compile_definitions(harvest_gtest PRIVATE
     PHPT_UPSTREAM_DIR="${CMAKE_CURRENT_SOURCE_DIR}/upstream"
     PHPT_LIST_PATH="${CMAKE_CURRENT_SOURCE_DIR}/tests.txt"
     PHPT_TIME_FACTOR=${PHPT_TIME_FACTOR})
-target_link_libraries(harvest_gtest PRIVATE GTest::gtest_main)
+target_link_libraries(harvest_gtest PRIVATE GTest::gtest)

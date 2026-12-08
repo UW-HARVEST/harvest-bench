@@ -97,16 +97,16 @@ over a 4-operation dispatch wrapper) and covers far more of the library:
   set/append/insert), `json_equal`, number edge cases, custom-allocator
   hooks, and deterministic allocation-failure injection (`test_chaos`).
 - `data_tests.cc` + `upstream/{valid,invalid,invalid-unicode,encoding-flags}`
-  — the 119 upstream data-suite cases. The upstream `json_process` helper
+  — 114 of the 115 upstream data-suite cases. The upstream `json_process` helper
   drives them: it parses `input` with the optional `env` config and compares
   the result to the expected `output`/`error`. This adds the entire
   **error-path** surface (invalid and invalid-unicode inputs) that the
   state-equality vector format could not express.
 
 All tests are deterministic (insertion-order object output, fixed inputs).
-The suite honors the upstream `nostrip` and `skip_*_dtoa` markers. The full C
-baseline is **135/135 green** (one `no_dtoa` variant self-skips on this
-dtoa-enabled build) and runs in well under one second.
+The suite honors the upstream `nostrip` and `skip_*_dtoa` markers: the one
+case marked `skip_if_dtoa` is not a test on this dtoa-enabled build. The full C
+baseline is **134/134 green** and runs in well under one second.
 
 ## Build
 

@@ -38,9 +38,9 @@ exposes a `harvest_*` entry point that `../upstream_tests.cc` (API programs) or
   upstream runs. Cases whose `input` contains an embedded NUL carry a `nostrip`
   marker (the strip path is C-string/`strlen`-based and would truncate at the
   NUL). The data test honors that marker exactly as upstream's `run` does.
-- Cases with `skip_unless_dtoa` / `skip_if_dtoa` are gated on the library
-  build's dtoa support via `GTEST_SKIP()`. This corpus builds with
-  `DTOA_ENABLED`.
+- A case with a `skip_unless_dtoa` / `skip_if_dtoa` marker that excludes it
+  on this build is not registered. This corpus builds with `DTOA_ENABLED`, so
+  `valid/real-exponent-no-dtoa` (`skip_if_dtoa`) is not a test.
 - The API tests install process-global allocator hooks (`json_set_alloc_funcs`
   in the memory-func and chaos tests). They stay isolated because the runner
   starts one process per test. A run of the whole binary in a single process

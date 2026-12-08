@@ -822,7 +822,7 @@
       "mode": "suite"
     },
     {
-      "budget": 26.5,
+      "budget": 24.3,
       "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_l*",
       "mode": "suite"
     },
