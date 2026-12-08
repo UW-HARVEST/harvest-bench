@@ -237,7 +237,8 @@ To add a test program:
    [Programs with an executable](#programs-with-an-executable).
 3. Run `harvest-bench gen-manifest` against the C build to measure baseline
    budgets and to count `c_code_lines`, then group aggregate suites into
-   `suite` entries by hand.
+   `suite` entries by hand. A new run of `gen-manifest` keeps these
+   batches (see [doc/programs.md](doc/programs.md#measuring-budgets)).
 4. Run `harvest-bench verify tests/<name>` and make sure every test passes.
    After a change to the C files of `test_case/`, `verify` gives the new
    value of `c_code_lines`; write it into the manifest.

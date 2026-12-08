@@ -5,9 +5,10 @@ use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
 use harvest_bench::{
-    build_suite, c_code_lines, default_event_line, exported_symbols, is_test_dir, list_gtest_tests,
-    load_program, reference_exports, resolve_artifacts, run_suite_streaming, verify_test_dir, Artifacts, Event,
-    RunConfig, RunReport, Scratch,
+    build_execution_plan, build_suite, c_code_lines, default_event_line, execute_plan, exported_symbols,
+    is_test_dir, list_gtest_tests, load_program, reference_exports, resolve_artifacts, run_suite_streaming,
+    verify_test_dir, Artifacts, Event, InvocationMode, InvocationOutcome, PlannedInvocation, RunConfig,
+    RunReport,
 };
 
 #[derive(Parser)]
@@ -75,11 +76,14 @@ enum Cmd {
         #[arg(long)]
         list: bool,
     },
-    /// Run a suite once against the reference artifacts and write a starting
-    /// manifest.json with measured per-test baselines (case mode). Group
-    /// aggregate suites into `suite` entries by hand afterwards. The program
-    /// and test_types of an existing manifest are carried over. The
-    /// c_code_lines field is counted by cloc from <suite>/../test_case.
+    /// Run a suite against the reference artifacts as `run` does and write a
+    /// manifest.json with the measured wall time of each invocation as its
+    /// budget: one `case` entry per test, and the `suite` entries of an
+    /// existing manifest as batches. Group aggregate suites into `suite`
+    /// entries by hand afterwards. Every test must pass, or no manifest is
+    /// written. The program and test_types of an existing manifest are
+    /// carried over. The c_code_lines field is counted by cloc from
+    /// <suite>/../test_case.
     GenManifest {
         /// The suite directory.
         #[arg(long)]
@@ -222,6 +226,12 @@ fn cmd_verify(
     Ok(all_ok)
 }
 
+/// Timeout in seconds of each invocation while `gen-manifest` measures it.
+/// The budgets are not known yet, so every invocation gets this one limit:
+/// far above the C time of any test in this repository (the largest is about
+/// 75 s), so that it stops only a test that hangs on the reference.
+const MEASURE_TIMEOUT_SECS: u64 = 1800;
+
 fn cmd_gen_manifest(
     suite: PathBuf,
     artifacts: Artifacts,
@@ -241,15 +251,9 @@ fn cmd_gen_manifest(
     let code_lines = c_code_lines(&suite.join("..").join("test_case"))?.count;
     let (existing, program) = load_program(&suite)?;
     if existing.is_some() {
-        // Reachable only with --out; keep the measurement honest anyway.
-        println!("note: the suite already has a manifest; measuring afresh");
+        // Reachable only with --out.
+        println!("note: the suite already has a manifest; its suite entries stay batches, all budgets are measured afresh");
     }
-    // The program, test types and note are authored, not measured: carry
-    // them over. Measuring needs every declared artifact.
-    let (declared, test_types, note) = match existing {
-        Some(m) => (m.program, m.test_types, m.note),
-        None => (None, Vec::new(), None),
-    };
     let build_dir = build_dir.unwrap_or_else(|| default_build_dir(&suite));
     let artifacts = resolve_artifacts(&artifacts, &program, false)?;
 
@@ -257,65 +261,63 @@ fn cmd_gen_manifest(
     let ld = artifacts.ld_library_path();
     let tests = list_gtest_tests(&bin, &ld)?;
 
-    // One process, whole suite, JSON timings. Tests of the executable put
-    // their working directories under the scratch directory.
-    let json_path = build_dir.join("gen_manifest_report.json");
-    let scratch = Scratch::create(&build_dir)?;
-    let _ = std::fs::remove_file(&json_path);
-    let status = std::process::Command::new(&bin)
-        .arg(format!("--gtest_output=json:{}", json_path.display()))
-        .env("HARVEST_TEST_TMPDIR", scratch.path())
-        .env(
-            if cfg!(target_os = "macos") {
-                "DYLD_LIBRARY_PATH"
-            } else {
-                "LD_LIBRARY_PATH"
-            },
-            &ld,
+    // Run the plan that `run` and `verify` run, so that each budget is the
+    // wall time of the invocation that will be graded: one process per test,
+    // and the existing manifest's `suite` entries as batches. Only the
+    // timeouts change, because the budgets that give them are what is being
+    // measured.
+    let mut plan = build_execution_plan(&tests, existing.as_ref(), MEASURE_TIMEOUT_SECS);
+    for inv in &mut plan.invocations {
+        inv.timeout_secs = MEASURE_TIMEOUT_SECS;
+    }
+    let report = execute_plan(&bin, &ld, plan, print_event);
+    print!("{}{}", report, report.skip_lines());
+    if !report.reference_passed() {
+        return Err(format!(
+            "{} of {} tests failed or skipped on the reference (listed above); \
+             a budget needs a passing run, so no manifest was written",
+            report.failed() + report.skipped(),
+            report.verdicts.len()
         )
-        .status()
-        .map_err(|e| format!("failed to run suite: {}", e))?;
-    if let Err(e) = scratch.remove() {
-        println!("warning: {}", e);
+        .into());
     }
-    if !status.success() {
-        println!(
-            "note: the measurement run reported failures (status {:?}); baselines may be incomplete",
-            status.code()
-        );
-    }
-    let raw = std::fs::read_to_string(&json_path)
-        .map_err(|e| format!("no JSON report produced: {}", e))?;
-    let root: serde_json::Value = serde_json::from_str(&raw)?;
 
-    let mut entries = Vec::new();
-    if let Some(suites) = root.get("testsuites").and_then(|v| v.as_array()) {
-        for s in suites {
-            let sname = s.get("name").and_then(|v| v.as_str()).unwrap_or("");
-            if let Some(cases) = s.get("testsuite").and_then(|v| v.as_array()) {
-                for t in cases {
-                    let tname = t.get("name").and_then(|v| v.as_str()).unwrap_or("");
-                    let time = t
-                        .get("time")
-                        .and_then(|v| v.as_str())
-                        .and_then(|x| x.trim_end_matches('s').parse::<f64>().ok())
-                        .unwrap_or(0.0);
-                    // Round up to a readable value with a small floor.
-                    let budget = ((time * 10.0).ceil() / 10.0).max(0.1);
-                    entries.push(serde_json::json!({
-                        "mode": "case",
-                        "filter": format!("{}.{}", sname, tname),
-                        "budget": budget,
-                    }));
-                }
+    // A per-test entry names one test exactly, so it matches nothing else,
+    // and the cases go before the batches: the first match of each test in
+    // the new manifest is the invocation that measured it.
+    let entry = |inv: &PlannedInvocation, outcome: &InvocationOutcome| {
+        // Round up to a readable value with a small floor.
+        let budget = ((outcome.duration_secs * 10.0).ceil() / 10.0).max(0.1);
+        let mut entry = serde_json::json!({
+            "mode": inv.mode,
+            "filter": inv.filter,
+            "budget": budget,
+        });
+        if inv.mode == InvocationMode::Suite {
+            if let Some(note) = &inv.note {
+                entry["note"] = note.as_str().into();
             }
         }
-    }
+        entry
+    };
+    let invocations = || report.plan.invocations.iter().zip(&report.outcomes);
+    let entries: Vec<serde_json::Value> = invocations()
+        .filter(|(inv, _)| inv.mode == InvocationMode::Case)
+        .chain(invocations().filter(|(inv, _)| inv.mode == InvocationMode::Suite))
+        .map(|(inv, outcome)| entry(inv, outcome))
+        .collect();
     println!(
-        "measured {} of {} listed tests",
-        entries.len(),
-        tests.len()
+        "measured {} tests in {} invocations",
+        report.verdicts.len(),
+        entries.len()
     );
+
+    // The program, test types and note are authored, not measured: carry
+    // them over.
+    let (declared, test_types, note) = match existing {
+        Some(m) => (m.program, m.test_types, m.note),
+        None => (None, Vec::new(), None),
+    };
 
     let mut manifest = serde_json::json!({
         "c_code_lines": code_lines,

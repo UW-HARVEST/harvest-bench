@@ -191,20 +191,34 @@ fn toy_fixture() {
     // authored program and test_types, and counts the C code lines.
     let generated = work.join("generated_manifest.json");
     let _ = std::fs::remove_file(&generated);
-    let status = Command::new(env!("CARGO_BIN_EXE_harvest-bench"))
-        .args(["gen-manifest", "--suite"])
-        .arg(&suite)
-        .arg("--lib")
-        .arg(&c_lib)
-        .arg("--bin")
-        .arg(&c_bin)
-        .arg("--build-dir")
-        .arg(work.join("gen_manifest"))
-        .arg("--out")
-        .arg(&generated)
-        .status()
-        .unwrap();
-    assert!(status.success());
+    let gen_manifest = |gtest_filter: Option<&str>| {
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_harvest-bench"));
+        cmd.args(["gen-manifest", "--suite"])
+            .arg(&suite)
+            .arg("--lib")
+            .arg(&c_lib)
+            .arg("--bin")
+            .arg(&c_bin)
+            .arg("--build-dir")
+            .arg(work.join("gen_manifest"))
+            .arg("--out")
+            .arg(&generated);
+        if let Some(filter) = gtest_filter {
+            // gtest reads the variable when it lists the tests; the runner's
+            // own --gtest_filter of each invocation takes precedence over it.
+            cmd.env("GTEST_FILTER", filter);
+        }
+        cmd.output().unwrap()
+    };
+    // The abuse probes skip on the reference, so no budget is measured.
+    let skipped = gen_manifest(None);
+    let stdout = String::from_utf8_lossy(&skipped.stdout);
+    assert!(!skipped.status.success());
+    assert!(stdout.contains("SKIP ToyBinAbuse.HardTimeoutWithChild"), "{stdout}");
+    assert!(!generated.exists());
+    // Without them, every test passes and gets its own entry.
+    let output = gen_manifest(Some("-ToyBinAbuse.*"));
+    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stdout));
     let generated: serde_json::Value =
         serde_json::from_str(&std::fs::read_to_string(&generated).unwrap()).unwrap();
     let authored: serde_json::Value =
@@ -212,5 +226,5 @@ fn toy_fixture() {
     assert_eq!(generated["program"], authored["program"]);
     assert_eq!(generated["test_types"], authored["test_types"]);
     assert_eq!(generated["c_code_lines"], authored["c_code_lines"]);
-    assert_eq!(generated["invocations"].as_array().unwrap().len(), 15);
+    assert_eq!(generated["invocations"].as_array().unwrap().len(), 12);
 }

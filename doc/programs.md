@@ -143,5 +143,13 @@ Write the `program` block before you run `gen-manifest`, and give `--bin`
 too. `gen-manifest` keeps the `program` and `test_types` of the existing
 manifest and counts `c_code_lines`; write the result with `--out`.
 
+`gen-manifest` runs the suite as `run` does: each test in its own process,
+and each `suite` entry of the existing manifest as one batch. The budget of
+each invocation is its measured wall time, rounded up to a multiple of
+0.1 s. The result has one `case` entry for each test that is not in a
+batch, and the batches with their `filter` and `note`. Every test must pass
+on the reference: if a test fails or skips, `gen-manifest` names it and
+writes no manifest.
+
 To write the executable tests themselves, see
 [executable-tests.md](executable-tests.md).
