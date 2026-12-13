@@ -2,11 +2,11 @@
  * Upstream runs basicUnitTests with constant seed 0 "for predictability";
  * the fuzz loops take an explicit seed.
  *
- * Its basicUnitTests() packs ~84 scenarios into one function and aborts at the
- * first failure, so the banners it prints are intercepted and recorded to
+ * Its basicUnitTests() packs ~84 scenarios into one function and stops at the
+ * first failed check, so the banners it prints are intercepted and recorded to
  * report each scenario separately — see glue_fuzzer.c for how the `fprintf`
- * macro hook works, and scenario_record.h for the recording model.
- * zstreamtest.c itself is not modified.
+ * macro hook works and why the included file is the generated
+ * zstreamtest_split.c, and scenario_record.h for the recording model.
  */
 #include <stdarg.h>
 #include <stdio.h>
@@ -17,12 +17,13 @@
 
 /* Implemented in scenarios.cc. */
 void harvest_zstream_on_banner(const char *text);
+double harvest_zstream_scenario_limit(int id);
 
 static int harvest_zstream_hook(FILE *stream, const char *fmt, ...);
 
 #define fprintf harvest_zstream_hook
 #define main    zstd_upstream_zstream_unused_main
-#include "zstreamtest.c"
+#include "zstreamtest_split.c"
 #undef main
 #undef fprintf
 
@@ -68,8 +69,7 @@ static int run_basic(void)
 int harvest_zstream_basic_recorded(int bigTests)
 {
     g_zstream_big = bigTests;
-    return sr_run_once("zstream_basic", run_basic,
-                       (void *)(size_t)ZSTD_versionNumber);
+    return sr_run_once("zstream_basic", run_basic, harvest_zstream_scenario_limit);
 }
 
 int harvest_zstream_fuzz_old(unsigned seed, unsigned nbTests, int bigTests)

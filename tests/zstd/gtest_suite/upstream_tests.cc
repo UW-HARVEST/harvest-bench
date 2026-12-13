@@ -95,10 +95,11 @@ TEST(UpstreamUnitTestRecording, ZstreamBasic) {
 // Its 203 scenarios in the suite are reported individually even though the
 // upstream function executes only once per library: the glue records scenario
 // boundaries while a forked child runs it, and the cases below read that
-// record (see glue/scenario_record.h). A scenario upstream never reached,
-// because an earlier one aborted the run, is a failure rather than a skip —
-// skips leave the harness's denominator, which would let an early crash score
-// better than a late one.
+// record (see glue/scenario_record.h). A failed scenario does not stop the
+// ones after it: the run continues from a checkpoint taken before the failed
+// scenario. A scenario the recording never reached (the invocation's deadline,
+// or a failure before the first scenario) is a failure rather than a skip —
+// skips leave the harness's denominator.
 class FuzzerBasic : public testing::TestWithParam<int> {};
 
 TEST_P(FuzzerBasic, Scenario) {
@@ -108,9 +109,9 @@ TEST_P(FuzzerBasic, Scenario) {
   const std::string_view desc = harvest_fuzzer_scenario_desc(GetParam());
   switch (sr_verdict(id)) {
     case SR_PASSED: SUCCEED(); break;
-    case SR_FAILED: FAIL() << "upstream aborted in scenario " << id << ": " << desc; break;
+    case SR_FAILED: FAIL() << "scenario " << id << " failed: " << sr_failure(id) << ": " << desc; break;
     case SR_NOT_REACHED:
-      FAIL() << "not reached (an earlier scenario aborted the run): " << desc;
+      FAIL() << "not reached (the recording ended before this scenario): " << desc;
       break;
   }
 }
@@ -144,9 +145,9 @@ TEST_P(ZstreamBasic, Scenario) {
   const std::string_view desc = harvest_zstream_scenario_desc(GetParam());
   switch (sr_verdict(id)) {
     case SR_PASSED: SUCCEED(); break;
-    case SR_FAILED: FAIL() << "upstream aborted in scenario " << id << ": " << desc; break;
+    case SR_FAILED: FAIL() << "scenario " << id << " failed: " << sr_failure(id) << ": " << desc; break;
     case SR_NOT_REACHED:
-      FAIL() << "not reached (an earlier scenario aborted the run): " << desc;
+      FAIL() << "not reached (the recording ended before this scenario): " << desc;
       break;
   }
 }

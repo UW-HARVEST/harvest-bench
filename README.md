@@ -95,8 +95,9 @@ the exact provenance and what was excluded.
 We changed the upstream tests as little as possible. The largest change is a
 split of monolithic test programs into many small test cases. The split runs
 the upstream program once, records its progress, and parses the record into
-one verdict per scenario. The test logic stays identical to upstream. Fixed
-seeds replace time-based seeds, so every run is deterministic.
+one verdict per scenario. The checks of each scenario stay identical to
+upstream; the README of each test directory states what the split changes.
+Fixed seeds replace time-based seeds, so every run is deterministic.
 
 ## How to run the tests
 

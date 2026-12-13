@@ -3,14 +3,20 @@
  * entry points are exposed for the gtest wrappers. Upstream itself runs
  * basicUnitTests with constant seed 0 "for predictability".
  *
- * basicUnitTests() packs about 200 independent scenarios into one function and
- * aborts at the first failure. To report them individually (see
+ * basicUnitTests() packs about 200 scenarios into one function and stops at
+ * the first failed check. To report them individually (see
  * ../upstream_tests.cc) this TU intercepts the `test%3i : ...` banners
  * upstream already prints and records scenario boundaries; see
  * scenario_record.h. Interception works by defining `fprintf` as a macro
- * before including fuzzer.c: upstream's `#define DISPLAY(...)
+ * before including the upstream file: upstream's `#define DISPLAY(...)
  * fprintf(stderr, __VA_ARGS__)` is rescanned at each use site, so every
- * DISPLAY call routes through the hook. fuzzer.c itself is not modified.
+ * DISPLAY call routes through the hook.
+ *
+ * The included file is fuzzer_split.c, which tools/gen_split_sources.py
+ * writes from the pristine upstream/fuzzer.c: the same file with a resume
+ * point (sr_resume_point) in front of each scenario banner of basicUnitTests,
+ * so that a failed scenario does not stop the scenarios after it. Every line
+ * keeps its upstream line number.
  */
 #include <stdarg.h>
 #include <stdio.h>
@@ -21,6 +27,7 @@
 
 /* Implemented in scenarios.cc. */
 void harvest_fuzzer_on_banner(const char *text);
+double harvest_fuzzer_scenario_limit(int id);
 
 static int harvest_display_hook(FILE *stream, const char *fmt, ...);
 
@@ -36,7 +43,7 @@ static int harvest_display_hook(FILE *stream, const char *fmt, ...);
 
 #define fprintf harvest_display_hook
 #define main    zstd_upstream_fuzzer_unused_main
-#include "fuzzer.c"
+#include "fuzzer_split.c"
 #undef main
 #undef fprintf
 #undef FSE_normalizeCount
@@ -86,7 +93,7 @@ static int run_basic(void)
  * scenario; later calls reuse the record. */
 int harvest_fuzzer_basic_recorded(void)
 {
-    return sr_run_once("fuzzer_basic", run_basic, (void *)(size_t)ZSTD_versionNumber);
+    return sr_run_once("fuzzer_basic", run_basic, harvest_fuzzer_scenario_limit);
 }
 
 int harvest_fuzzer_long(void)

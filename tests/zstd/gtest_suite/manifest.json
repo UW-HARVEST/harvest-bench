@@ -21,14 +21,14 @@
     {
       "mode": "suite",
       "filter": "UpstreamUnitTestRecording.FuzzerBasic:UpstreamFuzzer/FuzzerBasic.*",
-      "budget": 4.0,
-      "note": "one fuzzer basicUnitTests recording + per-scenario reads"
+      "budget": 44.7,
+      "note": "one fuzzer basicUnitTests recording + per-scenario reads; budget = sum of the scenario time limits / default_factor (tools/scenario_times.py)"
     },
     {
       "mode": "suite",
       "filter": "UpstreamUnitTestRecording.ZstreamBasic:UpstreamZstream/ZstreamBasic.*",
-      "budget": 2.7,
-      "note": "one zstreamtest basicUnitTests recording + per-scenario reads"
+      "budget": 19.6,
+      "note": "one zstreamtest basicUnitTests recording + per-scenario reads; budget = sum of the scenario time limits / default_factor (tools/scenario_times.py)"
     },
     {
       "mode": "case",

@@ -58,6 +58,24 @@ set_source_files_properties(${UPSTREAM_C_SOURCES} PROPERTIES
     COMPILE_OPTIONS "-w"
 )
 
+# glue_fuzzer.c and glue_zstream.c include glue/fuzzer_split.c and
+# glue/zstreamtest_split.c: the upstream files with a resume point in front of
+# each scenario banner (see glue/scenario_record.h), written by
+# ../tools/gen_split_sources.py. Stop when upstream/ or a written file no
+# longer matches the hashes the generator recorded.
+include(glue/split_sources.cmake)
+foreach(pair "FUZZER;upstream/fuzzer.c;glue/fuzzer_split.c"
+             "ZSTREAMTEST;upstream/zstreamtest.c;glue/zstreamtest_split.c")
+  list(GET pair 0 var)
+  list(GET pair 1 source)
+  list(GET pair 2 split)
+  file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/${source}" source_hash)
+  file(SHA256 "${CMAKE_CURRENT_SOURCE_DIR}/${split}" split_hash)
+  if(NOT source_hash STREQUAL HARVEST_${var}_SHA256 OR NOT split_hash STREQUAL HARVEST_${var}_SPLIT_SHA256)
+    message(FATAL_ERROR "${split} does not match ${source}: run tests/zstd/tools/gen_split_sources.py")
+  endif()
+endforeach()
+
 # C++ side of the glue: recording machinery and the scenario tables. Kept out
 # of the C translation units above, which include upstream sources verbatim.
 set(GLUE_CXX

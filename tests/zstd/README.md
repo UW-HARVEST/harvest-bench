@@ -108,9 +108,11 @@ library tests and 105 executable tests.
 ### Library tests
 
 The suite wraps verbatim copies of the upstream zstd test programs (tag
-v1.5.7) through the `glue/glue_*.c` translation units. The upstream files are
-**unmodified**. Each glue TU includes one of them with `main` renamed and
-exposes deterministic `harvest_*` entry points. `upstream_tests.cc` wraps
+v1.5.7) through the `glue/glue_*.c` translation units. The files in
+`upstream/` are **unmodified**. Each glue TU includes one of them with `main`
+renamed and exposes deterministic `harvest_*` entry points (for `fuzzer.c`
+and `zstreamtest.c`, the generated copies described in "Scenario-level
+reporting" below). `upstream_tests.cc` wraps
 those entry points as test cases. `golden_tests.cc` drives the golden data
 sets through the library API directly. Upstream only consumes those data sets
 through CLI tests.
@@ -189,19 +191,20 @@ sections (threadPoolTests etc.) compile out.
 
 ### Scenario-level reporting for the unit-test monoliths
 
-Upstream packs dozens of independent scenarios into a single unit-test
-function that aborts at the first failure. One GoogleTest case per such
-function would collapse all of them into a single pass/fail bit. Each
-scenario is therefore exposed as its own test case. The runner enumerates
-them with `--gtest_list_tests`, which keeps one gtest case equal to one
-scoring point and needs no protocol change.
+Upstream packs dozens of scenarios into a single unit-test function that
+aborts at the first failure. One GoogleTest case per such function would
+collapse all of them into a single pass/fail bit, and one defect would hide
+every scenario after it. Each scenario is therefore exposed as its own test
+case, and a failed scenario does not stop the ones after it. The runner
+enumerates them with `--gtest_list_tests`, which keeps one gtest case equal
+to one scoring point and needs no protocol change.
 
 The upstream function still executes only once per library under test:
 
 - The glue TU intercepts the progress banners that upstream already prints,
   and records each scenario boundary. It defines `fprintf` as a macro before
   it includes the upstream file, so the upstream `DISPLAY` macro routes
-  through the hook. The upstream sources are not modified.
+  through the hook.
 - Language split: only the translation units that `#include` an upstream test
   source are C, because those sources are not valid C++ (implicit `void*`
   conversions, and whatever C-only constructs upstream may add later). Those
@@ -210,25 +213,39 @@ The upstream function still executes only once per library under test:
   files behind a plain C interface. Nothing may throw across that boundary.
   An exception that unwinds through upstream C frames is undefined behavior,
   so every entry point is `noexcept`.
-- The run happens in a **forked child** that appends to a record file and
-  flushes after every scenario. A crashing or hanging library still leaves a
-  usable partial record. The parent survives, so scenarios that already
-  succeeded still report as passing.
+- **Resume points.** The glue includes `glue/fuzzer_split.c` and
+  `glue/zstreamtest_split.c` instead of the files in `upstream/`.
+  `tools/gen_split_sources.py` generates them from the pristine upstream
+  files. The only change is a call to `sr_resume_point()` in front of each
+  scenario banner of `basicUnitTests`, on the same line, so upstream line
+  numbers stay valid. The checks are not changed. The generated files are
+  checked in, and the configure step stops when they no longer match
+  `upstream/` (re-run the generator after an upstream change).
+- **Checkpoints.** The function runs in a forked child that streams its
+  progress to the parent through a pipe. At each resume point the child
+  forks again: the parent stays as a checkpoint of the state before the
+  scenario, and its child runs the scenario. When the run ends inside a
+  scenario for any reason (a failed check, a non-zero return through
+  `goto _output_error`, an `assert`, a crash, or the scenario's time limit),
+  the checkpoint records the failure and continues after that scenario. A
+  failed check still ends its scenario at once, as upstream does, and no
+  scenario runs twice.
 - The runner computes the timeout of the current invocation from
-  `manifest.json` and exports it as `HARVEST_TEST_SOFT_TIMEOUT_SECS`. The
-  child uses that value as its deadline, so the partial record reaches disk
-  before the runner kills the process. `manifest.json` is the single
-  authority on time.
-- The record is keyed to the library under test (path, mtime, size) and
-  reused by later test processes. One recording therefore serves all
-  scenario reads, and `manifest.json` groups each monolith and its scenario
-  reads into one `suite`-mode process.
+  `manifest.json` and exports it as `HARVEST_TEST_SOFT_TIMEOUT_SECS`. Each
+  scenario also has its own time limit, derived from its time on the C
+  reference (`tools/scenario_times.py`), so a slow or hung scenario fails
+  alone. `manifest.json` groups each monolith and its scenario reads into one
+  `suite`-mode process.
 
-Verdicts: a scenario followed by another start (or by the run completing)
-passed. The last scenario that started before an abort failed. Scenarios
-that never started are reported as **failures, not skips**. Skipped tests
-leave the denominator, which would let an early crash score better than a
-late one.
+Verdicts: a scenario passes when the run reaches the next resume point (or
+the function returns 0 after it). It fails when the run ends inside it, also
+when the function returns non-zero. Scenarios that never started are reported
+as **failures, not skips**. Skipped tests leave the denominator, which would
+let an early crash score better than a late one.
+
+Scenarios are not fully independent: a few read a buffer or a context that
+an earlier scenario produced. The checkpoint continues with the state from
+before the failed scenario, so such a dependent scenario fails too.
 
 ### Deliberately not ported
 

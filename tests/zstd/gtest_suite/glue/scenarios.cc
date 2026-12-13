@@ -1,10 +1,12 @@
-// Banner parsing and the C-facing accessors for the zstd scenario tables.
+// Banner parsing, the time limits, and the C-facing accessors for the zstd
+// scenario tables.
 //
 // Kept out of glue_fuzzer.c / glue_zstream.c because those translation units
 // must be C (they include upstream sources verbatim, which are not valid C++).
 // Everything here is ordinary C++ exposed through a C interface; nothing may
 // throw across it. The tables themselves live in scenario_list.h.
 
+#include <algorithm>
 #include <charconv>
 #include <cstddef>
 #include <string_view>
@@ -13,6 +15,16 @@
 #include "scenario_record.h"
 
 namespace {
+
+// Time limit of a scenario: kFactor times its C time, at least kMinSeconds.
+// kFactor is the manifest's default_factor. The floor absorbs the cost of the
+// fork at each resume point and the noise of a loaded host on scenarios that
+// take milliseconds. The batch budget in manifest.json is the sum of these
+// limits divided by default_factor (tools/scenario_times.py writes both).
+constexpr double kFactor = 10.0;
+constexpr double kMinSeconds = 2.0;
+
+double Limit(double c_seconds) { return std::max(kMinSeconds, kFactor * c_seconds); }
 
 // Upstream banners are "test%3i : ", "test%3d: " or "test%3u : "; a three-digit
 // number fills the width and drops the leading space. Returns the scenario id,
@@ -33,9 +45,27 @@ int ParseScenarioId(std::string_view s) {
   return (!s.empty() && s.front() == ':') ? value : -1;
 }
 
-void OnBanner(std::string_view text) {
+template <std::size_t N>
+const Scenario* Find(const std::array<Scenario, N>& table, int id) {
+  for (const auto& s : table)
+    if (s.id == id) return &s;
+  return nullptr;
+}
+
+// A banner whose id has no table entry starts no scenario, so it folds into
+// the scenario before it.
+template <std::size_t N>
+void OnBanner(const std::array<Scenario, N>& table, const char* text) {
+  if (text == nullptr) return;
   const int id = ParseScenarioId(text);
-  if (id >= 0) sr_scenario_start(id);
+  if (id >= 0 && Find(table, id) != nullptr) sr_scenario_start(id);
+}
+
+template <std::size_t N>
+double LimitOf(const std::array<Scenario, N>& table, double setup_seconds, int id) {
+  if (id < 0) return Limit(setup_seconds);
+  const Scenario* s = Find(table, id);
+  return Limit(s != nullptr ? s->c_seconds : 0.0);
 }
 
 template <std::size_t N>
@@ -54,11 +84,19 @@ const char* DescAt(const std::array<Scenario, N>& table, int i) {
 
 // Called by the print hooks in the C glue for every line upstream emits.
 extern "C" void harvest_fuzzer_on_banner(const char* text) noexcept {
-  if (text != nullptr) OnBanner(text);
+  OnBanner(kFuzzerScenarios, text);
 }
 
 extern "C" void harvest_zstream_on_banner(const char* text) noexcept {
-  if (text != nullptr) OnBanner(text);
+  OnBanner(kZstreamScenarios, text);
+}
+
+extern "C" double harvest_fuzzer_scenario_limit(int id) noexcept {
+  return LimitOf(kFuzzerScenarios, kFuzzerSetupSeconds, id);
+}
+
+extern "C" double harvest_zstream_scenario_limit(int id) noexcept {
+  return LimitOf(kZstreamScenarios, kZstreamSetupSeconds, id);
 }
 
 extern "C" int harvest_fuzzer_scenario_count(void) noexcept {
