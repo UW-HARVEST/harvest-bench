@@ -1,0 +1,1244 @@
+{
+  "default_factor": 10,
+  "min_seconds": 10,
+  "c_code_lines": 648851,
+  "program": {
+    "bin": {
+      "c_target": "ruby",
+      "name": "ruby"
+    }
+  },
+  "note": "one suite invocation per RubySpec directory, per Test::Unit file and per bootstraptest file. A budget is not a measured time: it is the sum of the time limits of the files (or assertions) of the invocation, divided by default_factor. The limit of a file is its time on the C build (the longest of 3 runs) times default_factor, at least 10 s.",
+  "invocations": [
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_argf__*:Upstream/RubySpec.Passes/core_argf__*",
+      "budget": 34.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_array__*:Upstream/RubySpec.Passes/core_array__*",
+      "budget": 98.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_array_pack__*:Upstream/RubySpec.Passes/core_array_pack__*",
+      "budget": 26.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_basicobject__*:Upstream/RubySpec.Passes/core_basicobject__*",
+      "budget": 14.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_binding__*:Upstream/RubySpec.Passes/core_binding__*",
+      "budget": 9.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_builtin_constants__*:Upstream/RubySpec.Passes/core_builtin_constants__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_class__*:Upstream/RubySpec.Passes/core_class__*",
+      "budget": 8.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_comparable__*:Upstream/RubySpec.Passes/core_comparable__*",
+      "budget": 7.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_complex__*:Upstream/RubySpec.Passes/core_complex__*",
+      "budget": 43.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_conditionvariable__*:Upstream/RubySpec.Passes/core_conditionvariable__*",
+      "budget": 4.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_data__*:Upstream/RubySpec.Passes/core_data__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_dir__*:Upstream/RubySpec.Passes/core_dir__*",
+      "budget": 31.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_encoding__*:Upstream/RubySpec.Passes/core_encoding__*",
+      "budget": 15.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_encoding_converter__*:Upstream/RubySpec.Passes/core_encoding_converter__*",
+      "budget": 15.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_encoding_invalid_byte_sequence_error__*:Upstream/RubySpec.Passes/core_encoding_invalid_byte_sequence_error__*",
+      "budget": 7.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_encoding_undefined_conversion_error__*:Upstream/RubySpec.Passes/core_encoding_undefined_conversion_error__*",
+      "budget": 5.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_enumerable__*:Upstream/RubySpec.Passes/core_enumerable__*",
+      "budget": 60.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_enumerator_arithmetic_sequence__*:Upstream/RubySpec.Passes/core_enumerator_arithmetic_sequence__*",
+      "budget": 12.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_enumerator_chain__*:Upstream/RubySpec.Passes/core_enumerator_chain__*",
+      "budget": 5.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_enumerator__*:Upstream/RubySpec.Passes/core_enumerator__*",
+      "budget": 21.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_enumerator_generator__*:Upstream/RubySpec.Passes/core_enumerator_generator__*",
+      "budget": 2.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_enumerator_lazy__*:Upstream/RubySpec.Passes/core_enumerator_lazy__*",
+      "budget": 30.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_enumerator_yielder__*:Upstream/RubySpec.Passes/core_enumerator_yielder__*",
+      "budget": 4.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_env__*:Upstream/RubySpec.Passes/core_env__*",
+      "budget": 42.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_exception__*:Upstream/RubySpec.Passes/core_exception__*",
+      "budget": 37.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_false__*:Upstream/RubySpec.Passes/core_false__*",
+      "budget": 8.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_fiber__*:Upstream/RubySpec.Passes/core_fiber__*",
+      "budget": 6.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_file__*:Upstream/RubySpec.Passes/core_file__*",
+      "budget": 65.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_file_constants__*:Upstream/RubySpec.Passes/core_file_constants__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_file_stat__*:Upstream/RubySpec.Passes/core_file_stat__*",
+      "budget": 40.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_filetest__*:Upstream/RubySpec.Passes/core_filetest__*",
+      "budget": 17.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_float__*:Upstream/RubySpec.Passes/core_float__*",
+      "budget": 49.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_gc__*:Upstream/RubySpec.Passes/core_gc__*",
+      "budget": 10.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_gc_profiler__*:Upstream/RubySpec.Passes/core_gc_profiler__*",
+      "budget": 5.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_hash__*:Upstream/RubySpec.Passes/core_hash__*",
+      "budget": 69.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_integer__*:Upstream/RubySpec.Passes/core_integer__*",
+      "budget": 65.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_io__*:Upstream/RubySpec.Passes/core_io__*",
+      "budget": 78.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_kernel__*:Upstream/RubySpec.Passes/core_kernel__*",
+      "budget": 106.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_main__*:Upstream/RubySpec.Passes/core_main__*",
+      "budget": 7.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_marshal__*:Upstream/RubySpec.Passes/core_marshal__*",
+      "budget": 6.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_matchdata__*:Upstream/RubySpec.Passes/core_matchdata__*",
+      "budget": 23.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_math__*:Upstream/RubySpec.Passes/core_math__*",
+      "budget": 27.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_method__*:Upstream/RubySpec.Passes/core_method__*",
+      "budget": 21.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_module__*:Upstream/RubySpec.Passes/core_module__*",
+      "budget": 79.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_mutex__*:Upstream/RubySpec.Passes/core_mutex__*",
+      "budget": 7.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_nil__*:Upstream/RubySpec.Passes/core_nil__*",
+      "budget": 17.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_numeric__*:Upstream/RubySpec.Passes/core_numeric__*",
+      "budget": 46.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_objectspace__*:Upstream/RubySpec.Passes/core_objectspace__*",
+      "budget": 5.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_objectspace_weakmap__*:Upstream/RubySpec.Passes/core_objectspace_weakmap__*",
+      "budget": 14.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_proc__*:Upstream/RubySpec.Passes/core_proc__*",
+      "budget": 23.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_process__*:Upstream/RubySpec.Passes/core_process__*",
+      "budget": 33.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_process_status__*:Upstream/RubySpec.Passes/core_process_status__*",
+      "budget": 9.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_queue__*:Upstream/RubySpec.Passes/core_queue__*",
+      "budget": 14.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_random__*:Upstream/RubySpec.Passes/core_random__*",
+      "budget": 10.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_range__*:Upstream/RubySpec.Passes/core_range__*",
+      "budget": 30.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_rational__*:Upstream/RubySpec.Passes/core_rational__*",
+      "budget": 30.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_refinement__*:Upstream/RubySpec.Passes/core_refinement__*",
+      "budget": 6.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_regexp__*:Upstream/RubySpec.Passes/core_regexp__*",
+      "budget": 23.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_signal__*:Upstream/RubySpec.Passes/core_signal__*",
+      "budget": 3.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_sizedqueue__*:Upstream/RubySpec.Passes/core_sizedqueue__*",
+      "budget": 15.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_string__*:Upstream/RubySpec.Passes/core_string__*",
+      "budget": 110.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_string_unpack__*:Upstream/RubySpec.Passes/core_string_unpack__*",
+      "budget": 24.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_string_valid_encoding__*:Upstream/RubySpec.Passes/core_string_valid_encoding__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_struct__*:Upstream/RubySpec.Passes/core_struct__*",
+      "budget": 29.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_symbol__*:Upstream/RubySpec.Passes/core_symbol__*",
+      "budget": 29.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_systemexit__*:Upstream/RubySpec.Passes/core_systemexit__*",
+      "budget": 2.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_thread__*:Upstream/RubySpec.Passes/core_thread__*",
+      "budget": 41.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_thread_backtrace__*:Upstream/RubySpec.Passes/core_thread_backtrace__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_thread_backtrace_location__*:Upstream/RubySpec.Passes/core_thread_backtrace_location__*",
+      "budget": 7.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_threadgroup__*:Upstream/RubySpec.Passes/core_threadgroup__*",
+      "budget": 5.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_time__*:Upstream/RubySpec.Passes/core_time__*",
+      "budget": 58.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_tracepoint__*:Upstream/RubySpec.Passes/core_tracepoint__*",
+      "budget": 19.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_true__*:Upstream/RubySpec.Passes/core_true__*",
+      "budget": 8.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_unboundmethod__*:Upstream/RubySpec.Passes/core_unboundmethod__*",
+      "budget": 13.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/core_warning__*:Upstream/RubySpec.Passes/core_warning__*",
+      "budget": 3.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/language__*:Upstream/RubySpec.Passes/language__*",
+      "budget": 65.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/language_predefined__*:Upstream/RubySpec.Passes/language_predefined__*",
+      "budget": 2.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubySpecFile.Run/language_regexp__*:Upstream/RubySpec.Passes/language_regexp__*",
+      "budget": 11.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_big5:Upstream/RubyTest.Passes/ruby_enc__test_big5__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_case_mapping:Upstream/RubyTest.Passes/ruby_enc__test_case_mapping__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_case_options:Upstream/RubyTest.Passes/ruby_enc__test_case_options__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_cesu8:Upstream/RubyTest.Passes/ruby_enc__test_cesu8__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_cp949:Upstream/RubyTest.Passes/ruby_enc__test_cp949__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_emoji:Upstream/RubyTest.Passes/ruby_enc__test_emoji__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_euc_jp:Upstream/RubyTest.Passes/ruby_enc__test_euc_jp__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_euc_kr:Upstream/RubyTest.Passes/ruby_enc__test_euc_kr__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_euc_tw:Upstream/RubyTest.Passes/ruby_enc__test_euc_tw__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_gb18030:Upstream/RubyTest.Passes/ruby_enc__test_gb18030__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_gbk:Upstream/RubyTest.Passes/ruby_enc__test_gbk__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_iso_8859:Upstream/RubyTest.Passes/ruby_enc__test_iso_8859__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_koi8:Upstream/RubyTest.Passes/ruby_enc__test_koi8__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_shift_jis:Upstream/RubyTest.Passes/ruby_enc__test_shift_jis__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_utf16:Upstream/RubyTest.Passes/ruby_enc__test_utf16__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_utf32:Upstream/RubyTest.Passes/ruby_enc__test_utf32__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_windows_1251:Upstream/RubyTest.Passes/ruby_enc__test_windows_1251__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby_enc__test_windows_1252:Upstream/RubyTest.Passes/ruby_enc__test_windows_1252__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_alias:Upstream/RubyTest.Passes/ruby__test_alias__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_argf:Upstream/RubyTest.Passes/ruby__test_argf__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_arithmetic_sequence:Upstream/RubyTest.Passes/ruby__test_arithmetic_sequence__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_arity:Upstream/RubyTest.Passes/ruby__test_arity__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_array:Upstream/RubyTest.Passes/ruby__test_array__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_assignment:Upstream/RubyTest.Passes/ruby__test_assignment__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_ast:Upstream/RubyTest.Passes/ruby__test_ast__*",
+      "budget": 6.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_autoload:Upstream/RubyTest.Passes/ruby__test_autoload__*",
+      "budget": 3.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_backtrace:Upstream/RubyTest.Passes/ruby__test_backtrace__*",
+      "budget": 1.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_basicinstructions:Upstream/RubyTest.Passes/ruby__test_basicinstructions__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_beginendblock:Upstream/RubyTest.Passes/ruby__test_beginendblock__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_call:Upstream/RubyTest.Passes/ruby__test_call__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_case:Upstream/RubyTest.Passes/ruby__test_case__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_class:Upstream/RubyTest.Passes/ruby__test_class__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_clone:Upstream/RubyTest.Passes/ruby__test_clone__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_comparable:Upstream/RubyTest.Passes/ruby__test_comparable__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_complex:Upstream/RubyTest.Passes/ruby__test_complex__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_complex2:Upstream/RubyTest.Passes/ruby__test_complex2__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_complexrational:Upstream/RubyTest.Passes/ruby__test_complexrational__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_condition:Upstream/RubyTest.Passes/ruby__test_condition__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_const:Upstream/RubyTest.Passes/ruby__test_const__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_continuation:Upstream/RubyTest.Passes/ruby__test_continuation__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_data:Upstream/RubyTest.Passes/ruby__test_data__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_defined:Upstream/RubyTest.Passes/ruby__test_defined__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_dir:Upstream/RubyTest.Passes/ruby__test_dir__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_dup:Upstream/RubyTest.Passes/ruby__test_dup__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_econv:Upstream/RubyTest.Passes/ruby__test_econv__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_encoding:Upstream/RubyTest.Passes/ruby__test_encoding__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_enum:Upstream/RubyTest.Passes/ruby__test_enum__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_enumerator:Upstream/RubyTest.Passes/ruby__test_enumerator__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_env:Upstream/RubyTest.Passes/ruby__test_env__*",
+      "budget": 1.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_eval:Upstream/RubyTest.Passes/ruby__test_eval__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_exception:Upstream/RubyTest.Passes/ruby__test_exception__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_fiber:Upstream/RubyTest.Passes/ruby__test_fiber__*",
+      "budget": 6.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_fixnum:Upstream/RubyTest.Passes/ruby__test_fixnum__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_flip:Upstream/RubyTest.Passes/ruby__test_flip__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_float:Upstream/RubyTest.Passes/ruby__test_float__*",
+      "budget": 1.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_fnmatch:Upstream/RubyTest.Passes/ruby__test_fnmatch__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_frozen:Upstream/RubyTest.Passes/ruby__test_frozen__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_frozen_error:Upstream/RubyTest.Passes/ruby__test_frozen_error__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_gc:Upstream/RubyTest.Passes/ruby__test_gc__*",
+      "budget": 2.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_hash:Upstream/RubyTest.Passes/ruby__test_hash__*",
+      "budget": 3.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_ifunless:Upstream/RubyTest.Passes/ruby__test_ifunless__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_inlinecache:Upstream/RubyTest.Passes/ruby__test_inlinecache__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_insns_leaf:Upstream/RubyTest.Passes/ruby__test_insns_leaf__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_integer:Upstream/RubyTest.Passes/ruby__test_integer__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_integer_comb:Upstream/RubyTest.Passes/ruby__test_integer_comb__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_io:Upstream/RubyTest.Passes/ruby__test_io__*",
+      "budget": 4.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_io_buffer:Upstream/RubyTest.Passes/ruby__test_io_buffer__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_io_m17n:Upstream/RubyTest.Passes/ruby__test_io_m17n__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_iseq:Upstream/RubyTest.Passes/ruby__test_iseq__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_iterator:Upstream/RubyTest.Passes/ruby__test_iterator__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_key_error:Upstream/RubyTest.Passes/ruby__test_key_error__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_lambda:Upstream/RubyTest.Passes/ruby__test_lambda__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_lazy_enumerator:Upstream/RubyTest.Passes/ruby__test_lazy_enumerator__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_literal:Upstream/RubyTest.Passes/ruby__test_literal__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_m17n:Upstream/RubyTest.Passes/ruby__test_m17n__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_m17n_comb:Upstream/RubyTest.Passes/ruby__test_m17n_comb__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_marshal:Upstream/RubyTest.Passes/ruby__test_marshal__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_math:Upstream/RubyTest.Passes/ruby__test_math__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_metaclass:Upstream/RubyTest.Passes/ruby__test_metaclass__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_method:Upstream/RubyTest.Passes/ruby__test_method__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_method_cache:Upstream/RubyTest.Passes/ruby__test_method_cache__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_mixed_unicode_escapes:Upstream/RubyTest.Passes/ruby__test_mixed_unicode_escapes__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_module:Upstream/RubyTest.Passes/ruby__test_module__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_name_error:Upstream/RubyTest.Passes/ruby__test_name_error__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_nomethod_error:Upstream/RubyTest.Passes/ruby__test_nomethod_error__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_not:Upstream/RubyTest.Passes/ruby__test_not__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_numeric:Upstream/RubyTest.Passes/ruby__test_numeric__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_object:Upstream/RubyTest.Passes/ruby__test_object__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_objectspace:Upstream/RubyTest.Passes/ruby__test_objectspace__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_optimization:Upstream/RubyTest.Passes/ruby__test_optimization__*",
+      "budget": 3.8
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_pack:Upstream/RubyTest.Passes/ruby__test_pack__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_parse:Upstream/RubyTest.Passes/ruby__test_parse__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_path:Upstream/RubyTest.Passes/ruby__test_path__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_pattern_matching:Upstream/RubyTest.Passes/ruby__test_pattern_matching__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_pipe:Upstream/RubyTest.Passes/ruby__test_pipe__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_primitive:Upstream/RubyTest.Passes/ruby__test_primitive__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_proc:Upstream/RubyTest.Passes/ruby__test_proc__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_process:Upstream/RubyTest.Passes/ruby__test_process__*",
+      "budget": 4.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_rand:Upstream/RubyTest.Passes/ruby__test_rand__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_random_formatter:Upstream/RubyTest.Passes/ruby__test_random_formatter__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_rational:Upstream/RubyTest.Passes/ruby__test_rational__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_rational2:Upstream/RubyTest.Passes/ruby__test_rational2__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_readpartial:Upstream/RubyTest.Passes/ruby__test_readpartial__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_refinement:Upstream/RubyTest.Passes/ruby__test_refinement__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_regexp:Upstream/RubyTest.Passes/ruby__test_regexp__*",
+      "budget": 3.8
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_require:Upstream/RubyTest.Passes/ruby__test_require__*",
+      "budget": 2.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_rubyoptions:Upstream/RubyTest.Passes/ruby__test_rubyoptions__*",
+      "budget": 3.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_rubyvm:Upstream/RubyTest.Passes/ruby__test_rubyvm__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_settracefunc:Upstream/RubyTest.Passes/ruby__test_settracefunc__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_signal:Upstream/RubyTest.Passes/ruby__test_signal__*",
+      "budget": 2.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_sleep:Upstream/RubyTest.Passes/ruby__test_sleep__*",
+      "budget": 5.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_sprintf:Upstream/RubyTest.Passes/ruby__test_sprintf__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_sprintf_comb:Upstream/RubyTest.Passes/ruby__test_sprintf_comb__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_stack:Upstream/RubyTest.Passes/ruby__test_stack__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_string:Upstream/RubyTest.Passes/ruby__test_string__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_stringchar:Upstream/RubyTest.Passes/ruby__test_stringchar__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_struct:Upstream/RubyTest.Passes/ruby__test_struct__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_super:Upstream/RubyTest.Passes/ruby__test_super__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_symbol:Upstream/RubyTest.Passes/ruby__test_symbol__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_syntax:Upstream/RubyTest.Passes/ruby__test_syntax__*",
+      "budget": 2.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_system:Upstream/RubyTest.Passes/ruby__test_system__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_thread:Upstream/RubyTest.Passes/ruby__test_thread__*",
+      "budget": 8.8
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_thread_cv:Upstream/RubyTest.Passes/ruby__test_thread_cv__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_thread_queue:Upstream/RubyTest.Passes/ruby__test_thread_queue__*",
+      "budget": 4.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_threadgroup:Upstream/RubyTest.Passes/ruby__test_threadgroup__*",
+      "budget": 1.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_time:Upstream/RubyTest.Passes/ruby__test_time__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_trace:Upstream/RubyTest.Passes/ruby__test_trace__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_transcode:Upstream/RubyTest.Passes/ruby__test_transcode__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_undef:Upstream/RubyTest.Passes/ruby__test_undef__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_unicode_escape:Upstream/RubyTest.Passes/ruby__test_unicode_escape__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_variable:Upstream/RubyTest.Passes/ruby__test_variable__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_weakmap:Upstream/RubyTest.Passes/ruby__test_weakmap__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_whileuntil:Upstream/RubyTest.Passes/ruby__test_whileuntil__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyTestFile.Run/ruby__test_yield:Upstream/RubyTest.Passes/ruby__test_yield__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_attr__*",
+      "budget": 3.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_autoload__*",
+      "budget": 8.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_block__*",
+      "budget": 58.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_class__*",
+      "budget": 48.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_constant_cache__*",
+      "budget": 10.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_env__*",
+      "budget": 2.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_eval__*",
+      "budget": 40.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_exception__*",
+      "budget": 34.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_fiber__*",
+      "budget": 5.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_finalizer__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_flip__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_flow__*",
+      "budget": 62.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_fork__*",
+      "budget": 4.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_gc__*",
+      "budget": 2.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_insns__*",
+      "budget": 385.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_io__*",
+      "budget": 18.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_jump__*",
+      "budget": 29.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_literal__*",
+      "budget": 156.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_literal_suffix__*",
+      "budget": 48.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_load__*",
+      "budget": 2.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_marshal__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_massign__*",
+      "budget": 34.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_method__*",
+      "budget": 223.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_objectspace__*",
+      "budget": 6.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_proc__*",
+      "budget": 37.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_ractor__*",
+      "budget": 101.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_string__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_struct__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_syntax__*",
+      "budget": 156.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_thread__*",
+      "budget": 49.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_yjit__*",
+      "budget": 229.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_yjit_30k_ifelse__*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_yjit_30k_methods__*",
+      "budget": 2.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/RubyBootstrap.Passes/test_yjit_rust_port__*",
+      "budget": 38.5
+    }
+  ]
+}

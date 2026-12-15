@@ -1,0 +1,363 @@
+# Upstream tests that the suite does not score, made by
+# tests/ruby/tools/baseline.py. A test is scored only if it passes on the C
+# build in every run. Fields are separated by a tab.
+#   S|T|B <file> <reason>              a file that the suite does not run
+#   S|T <file> <item> <reason>         an example or a test method
+#   B <file> <line> <reason>           an assertion of bootstraptest
+S	core/argf/bytes_spec.rb	has no item that runs on the C build
+S	core/argf/chars_spec.rb	has no item that runs on the C build
+S	core/argf/codepoints_spec.rb	has no item that runs on the C build
+S	core/argf/lines_spec.rb	has no item that runs on the C build
+S	core/binding/irb_spec.rb	no item passes on the C build
+S	core/binding/irb_spec.rb	Binding#irb creates an IRB session with the binding in scope	does not pass on the C build
+S	core/dir/home_spec.rb	Dir.home raises an ArgumentError if the named user doesn't exist	depends on the user database of the host
+S	core/dir/home_spec.rb	Dir.home when called with the current user name returns the named user's home directory, from the user database	depends on the user database of the host
+S	core/dir/home_spec.rb	Dir.home when called without arguments works even if HOME is unset	depends on the user database of the host
+S	core/encoding/_dump_spec.rb	no item passes on the C build
+S	core/encoding/_dump_spec.rb	Encoding#_dump needs to be reviewed for spec completeness	does not pass on the C build
+S	core/encoding/_load_spec.rb	no item passes on the C build
+S	core/encoding/_load_spec.rb	Encoding._load needs to be reviewed for spec completeness	does not pass on the C build
+S	core/encoding/converter/insert_output_spec.rb	no item passes on the C build
+S	core/encoding/converter/insert_output_spec.rb	Encoding::Converter#insert_output needs to be reviewed for spec completeness	does not pass on the C build
+S	core/encoding/list_spec.rb	Encoding.list updates the list when #find is used to load a new encoding	does not pass on the C build
+S	core/env/index_spec.rb	has no item that runs on the C build
+S	core/env/indexes_spec.rb	has no item that runs on the C build
+S	core/env/indices_spec.rb	has no item that runs on the C build
+S	core/file/birthtime_spec.rb	has no item that runs on the C build
+S	core/file/expand_path_spec.rb	File.expand_path does not expand ~ENV['USER'] when it's not at the start	depends on the user database of the host
+S	core/file/expand_path_spec.rb	File.expand_path expands ~ENV['USER'] to the user's home directory	depends on the user database of the host
+S	core/file/expand_path_spec.rb	File.expand_path expands ~ENV['USER']/a to a in the user's home directory	depends on the user database of the host
+S	core/file/expand_path_spec.rb	File.expand_path raises an ArgumentError if the path is not valid	depends on the user database of the host
+S	core/file/expand_path_spec.rb	File.expand_path when HOME is not set raises an ArgumentError when passed '~' if HOME == ''	depends on the user database of the host
+S	core/file/expand_path_spec.rb	File.expand_path when HOME is not set uses the user database when passed '~' if HOME is nil	depends on the user database of the host
+S	core/file/expand_path_spec.rb	File.expand_path when HOME is not set uses the user database when passed '~/' if HOME is nil	depends on the user database of the host
+S	core/file/ftype_spec.rb	File.ftype returns 'socket' when the file is a socket	does not pass on the C build
+S	core/file/lchmod_spec.rb	has no item that runs on the C build
+S	core/file/lchown_spec.rb	has no item that runs on the C build
+S	core/file/lstat_spec.rb	File#lstat needs to be reviewed for spec completeness	does not pass on the C build
+S	core/file/owned_spec.rb	File.owned? accepts an object that has a #to_path method	does not pass on the C build
+S	core/file/pipe_spec.rb	File.pipe? accepts an object that has a #to_path method	does not pass on the C build
+S	core/file/socket_spec.rb	File.socket? accepts an object that has a #to_path method	does not pass on the C build
+S	core/file/socket_spec.rb	File.socket? returns true if the file is a socket	makes a UNIX socket in the scratch directory, whose path can be longer than a socket path (107 bytes)
+S	core/file/stat/ftype_spec.rb	File::Stat#ftype returns 'socket' when the file is a socket	does not pass on the C build
+S	core/file/stat/owned_spec.rb	File::Stat#owned? accepts an object that has a #to_path method	does not pass on the C build
+S	core/file/stat/pipe_spec.rb	File::Stat#pipe? accepts an object that has a #to_path method	does not pass on the C build
+S	core/file/stat/setgid_spec.rb	has no item that runs on the C build
+S	core/file/stat/setuid_spec.rb	has no item that runs on the C build
+S	core/file/stat/size_spec.rb	File::Stat#size needs to be reviewed for spec completeness	does not pass on the C build
+S	core/file/stat/size_spec.rb	File::Stat#size? needs to be reviewed for spec completeness	does not pass on the C build
+S	core/file/stat/socket_spec.rb	no item passes on the C build
+S	core/file/stat/socket_spec.rb	File::Stat#socket? accepts an object that has a #to_path method	does not pass on the C build
+S	core/file/stat/sticky_spec.rb	File::Stat#sticky? accepts an object that has a #to_path method	does not pass on the C build
+S	core/file/stat/world_readable_spec.rb	File::Stat#world_readable? needs to be reviewed for spec completeness	does not pass on the C build
+S	core/file/stat/world_writable_spec.rb	File::Stat#world_writable? needs to be reviewed for spec completeness	does not pass on the C build
+S	core/file/sticky_spec.rb	File.sticky? accepts an object that has a #to_path method	does not pass on the C build
+S	core/filetest/file_spec.rb	FileTest.file? needs to be reviewed for spec completeness	does not pass on the C build
+S	core/filetest/owned_spec.rb	no item passes on the C build
+S	core/filetest/owned_spec.rb	FileTest.owned? accepts an object that has a #to_path method	does not pass on the C build
+S	core/filetest/pipe_spec.rb	no item passes on the C build
+S	core/filetest/pipe_spec.rb	FileTest.pipe? accepts an object that has a #to_path method	does not pass on the C build
+S	core/filetest/setgid_spec.rb	has no item that runs on the C build
+S	core/filetest/setuid_spec.rb	has no item that runs on the C build
+S	core/filetest/socket_spec.rb	no item passes on the C build
+S	core/filetest/socket_spec.rb	FileTest.socket? accepts an object that has a #to_path method	does not pass on the C build
+S	core/filetest/sticky_spec.rb	FileTest.sticky? accepts an object that has a #to_path method	does not pass on the C build
+S	core/filetest/world_readable_spec.rb	no item passes on the C build
+S	core/filetest/world_readable_spec.rb	FileTest.world_readable? needs to be reviewed for spec completeness	does not pass on the C build
+S	core/filetest/world_writable_spec.rb	no item passes on the C build
+S	core/filetest/world_writable_spec.rb	FileTest.world_writable? needs to be reviewed for spec completeness	does not pass on the C build
+S	core/float/to_r_spec.rb	no item passes on the C build
+S	core/float/to_r_spec.rb	Float#to_r needs to be reviewed for spec completeness	does not pass on the C build
+S	core/gc/profiler/clear_spec.rb	no item passes on the C build
+S	core/gc/profiler/clear_spec.rb	GC::Profiler.clear needs to be reviewed for spec completeness	does not pass on the C build
+S	core/gc/profiler/report_spec.rb	no item passes on the C build
+S	core/gc/profiler/report_spec.rb	GC::Profiler.report needs to be reviewed for spec completeness	does not pass on the C build
+S	core/hash/index_spec.rb	has no item that runs on the C build
+S	core/integer/coerce_spec.rb	does not run on the C build: an exception outside of an example (in a hook or while the file loaded)
+S	core/io/bytes_spec.rb	has no item that runs on the C build
+S	core/io/chars_spec.rb	has no item that runs on the C build
+S	core/io/codepoints_spec.rb	has no item that runs on the C build
+S	core/io/fdatasync_spec.rb	no item passes on the C build
+S	core/io/fdatasync_spec.rb	IO#fdatasync needs to be reviewed for spec completeness	does not pass on the C build
+S	core/io/isatty_spec.rb	IO#isatty returns true if this stream is a terminal device (TTY)	needs a controlling terminal
+S	core/io/lines_spec.rb	has no item that runs on the C build
+S	core/io/nonblock_spec.rb	IO#nonblock? returns true for socket by default	needs the network: a TCP socket on the local host
+S	core/io/tty_spec.rb	IO#tty? returns true if this stream is a terminal device (TTY)	needs a controlling terminal
+S	core/kernel/Complex_spec.rb	Kernel.Complex() when passes [String, String] needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/at_exit_spec.rb	Kernel#at_exit needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/display_spec.rb	no item passes on the C build
+S	core/kernel/display_spec.rb	Kernel#display needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/enum_for_spec.rb	no item passes on the C build
+S	core/kernel/enum_for_spec.rb	Kernel#enum_for needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/fail_spec.rb	Kernel.fail needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/gets_spec.rb	Kernel.gets needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/global_variables_spec.rb	Kernel#global_variables needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/gsub_spec.rb	has no item that runs on the C build
+S	core/kernel/iterator_spec.rb	has no item that runs on the C build
+S	core/kernel/open_spec.rb	Kernel#open is not redefined by open-uri	does not pass on the C build
+S	core/kernel/open_spec.rb	Kernel.open needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/p_spec.rb	Kernel#p does not flush if receiver is not a TTY or a File	does not pass on the C build
+S	core/kernel/p_spec.rb	Kernel.p needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/print_spec.rb	Kernel.print needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/puts_spec.rb	Kernel.puts needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/raise_spec.rb	Kernel.raise needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/rand_spec.rb	Kernel.rand needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/readline_spec.rb	Kernel.readline needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/readlines_spec.rb	Kernel.readlines needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/set_trace_func_spec.rb	Kernel.set_trace_func needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/sleep_spec.rb	Kernel.sleep needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/srand_spec.rb	Kernel.srand needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/sub_spec.rb	has no item that runs on the C build
+S	core/kernel/syscall_spec.rb	Kernel.syscall needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/taint_spec.rb	has no item that runs on the C build
+S	core/kernel/tainted_spec.rb	has no item that runs on the C build
+S	core/kernel/test_spec.rb	Kernel.test needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/to_enum_spec.rb	no item passes on the C build
+S	core/kernel/to_enum_spec.rb	Kernel#to_enum needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/trust_spec.rb	has no item that runs on the C build
+S	core/kernel/untaint_spec.rb	has no item that runs on the C build
+S	core/kernel/untrace_var_spec.rb	Kernel.untrace_var needs to be reviewed for spec completeness	does not pass on the C build
+S	core/kernel/untrust_spec.rb	has no item that runs on the C build
+S	core/kernel/untrusted_spec.rb	has no item that runs on the C build
+S	core/matchdata/hash_spec.rb	no item passes on the C build
+S	core/matchdata/hash_spec.rb	MatchData#hash needs to be reviewed for spec completeness	does not pass on the C build
+S	core/math/lgamma_spec.rb	Math.lgamma returns [Infinity, 1] when passed -1	does not pass on the C build
+S	core/method/private_spec.rb	has no item that runs on the C build
+S	core/method/protected_spec.rb	has no item that runs on the C build
+S	core/method/public_spec.rb	has no item that runs on the C build
+S	core/module/freeze_spec.rb	no item passes on the C build
+S	core/module/freeze_spec.rb	Module#freeze needs to be reviewed for spec completeness	does not pass on the C build
+S	core/module/nesting_spec.rb	Module.nesting needs to be reviewed for spec completeness	does not pass on the C build
+S	core/objectspace/add_finalizer_spec.rb	no item passes on the C build
+S	core/objectspace/add_finalizer_spec.rb	ObjectSpace.add_finalizer needs to be reviewed for spec completeness	does not pass on the C build
+S	core/objectspace/call_finalizer_spec.rb	no item passes on the C build
+S	core/objectspace/call_finalizer_spec.rb	ObjectSpace.call_finalizer needs to be reviewed for spec completeness	does not pass on the C build
+S	core/objectspace/count_objects_spec.rb	no item passes on the C build
+S	core/objectspace/count_objects_spec.rb	ObjectSpace.count_objects needs to be reviewed for spec completeness	does not pass on the C build
+S	core/objectspace/finalizers_spec.rb	no item passes on the C build
+S	core/objectspace/finalizers_spec.rb	ObjectSpace.finalizers needs to be reviewed for spec completeness	does not pass on the C build
+S	core/objectspace/remove_finalizer_spec.rb	no item passes on the C build
+S	core/objectspace/remove_finalizer_spec.rb	ObjectSpace.remove_finalizer needs to be reviewed for spec completeness	does not pass on the C build
+S	core/objectspace/undefine_finalizer_spec.rb	no item passes on the C build
+S	core/objectspace/undefine_finalizer_spec.rb	ObjectSpace.undefine_finalizer needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/egid_spec.rb	Process.egid= raises Errno::ERPERM if run by a non superuser trying to set the group id from group name	depends on the user database of the host
+S	core/process/egid_spec.rb	Process.egid= sets the effective group id to its own gid if given the username corresponding to its own gid	depends on the user database of the host
+S	core/process/euid_spec.rb	Process.euid= raises Errno::ERPERM if run by a non superuser trying to set the superuser id	depends on the user database of the host
+S	core/process/euid_spec.rb	Process.euid= raises Errno::ERPERM if run by a non superuser trying to set the superuser id from username	depends on the user database of the host
+S	core/process/euid_spec.rb	Process.euid= sets the effective user id to its own uid if given the username corresponding to its own uid	depends on the user database of the host
+S	core/process/getpgrp_spec.rb	no item passes on the C build
+S	core/process/getpgrp_spec.rb	Process.getpgrp needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/gid/change_privilege_spec.rb	no item passes on the C build
+S	core/process/gid/change_privilege_spec.rb	Process::GID.change_privilege needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/gid/eid_spec.rb	no item passes on the C build
+S	core/process/gid/eid_spec.rb	Process::GID.eid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/gid/eid_spec.rb	Process::GID.eid= needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/gid/grant_privilege_spec.rb	no item passes on the C build
+S	core/process/gid/grant_privilege_spec.rb	Process::GID.grant_privilege needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/gid/re_exchange_spec.rb	no item passes on the C build
+S	core/process/gid/re_exchange_spec.rb	Process::GID.re_exchange needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/gid/re_exchangeable_spec.rb	no item passes on the C build
+S	core/process/gid/re_exchangeable_spec.rb	Process::GID.re_exchangeable? needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/gid/rid_spec.rb	no item passes on the C build
+S	core/process/gid/rid_spec.rb	Process::GID.rid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/gid/sid_available_spec.rb	no item passes on the C build
+S	core/process/gid/sid_available_spec.rb	Process::GID.sid_available? needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/gid/switch_spec.rb	no item passes on the C build
+S	core/process/gid/switch_spec.rb	Process::GID.switch needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/gid_spec.rb	Process.gid returns the correct gid for the user executing this process	depends on the user database of the host
+S	core/process/gid_spec.rb	Process.gid= needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/groups_spec.rb	Process.groups gets an Array of the gids of groups in the supplemental group access list	depends on the user database of the host
+S	core/process/initgroups_spec.rb	no item is scored
+S	core/process/initgroups_spec.rb	Process.initgroups initializes the supplemental group access list	depends on the user database of the host
+S	core/process/kill_spec.rb	Process.kill signals the process group if the PID is zero	does not pass on the C build
+S	core/process/kill_spec.rb	Process.kill signals the process group if the full signal name starts with a minus sign	does not pass on the C build
+S	core/process/kill_spec.rb	Process.kill signals the process group if the short signal name starts with a minus sign	does not pass on the C build
+S	core/process/kill_spec.rb	Process.kill signals the process group if the signal number is negative	does not pass on the C build
+S	core/process/set_proctitle_spec.rb	no item is scored
+S	core/process/set_proctitle_spec.rb	Process.setproctitle should set the process title	reads the process table of the host with ps or pgrep
+S	core/process/spawn_spec.rb	Process.spawn inside Dir.chdir does not create extra process without chdir	reads the process table of the host with ps or pgrep
+S	core/process/spawn_spec.rb	Process.spawn inside Dir.chdir kills extra chdir processes	reads the process table of the host with ps or pgrep
+S	core/process/status/bit_and_spec.rb	no item passes on the C build
+S	core/process/status/bit_and_spec.rb	Process::Status#& needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/status/coredump_spec.rb	no item passes on the C build
+S	core/process/status/coredump_spec.rb	Process::Status#coredump? needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/status/inspect_spec.rb	no item passes on the C build
+S	core/process/status/inspect_spec.rb	Process::Status#inspect needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/status/right_shift_spec.rb	no item passes on the C build
+S	core/process/status/right_shift_spec.rb	Process::Status#>> needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/status/stopped_spec.rb	no item passes on the C build
+S	core/process/status/stopped_spec.rb	Process::Status#stopped? needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/status/stopsig_spec.rb	no item passes on the C build
+S	core/process/status/stopsig_spec.rb	Process::Status#stopsig needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/status/to_int_spec.rb	no item passes on the C build
+S	core/process/status/to_int_spec.rb	Process::Status#to_int needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/status/to_s_spec.rb	no item passes on the C build
+S	core/process/status/to_s_spec.rb	Process::Status#to_s needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/getegid_spec.rb	no item passes on the C build
+S	core/process/sys/getegid_spec.rb	Process::Sys.getegid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/geteuid_spec.rb	no item passes on the C build
+S	core/process/sys/geteuid_spec.rb	Process::Sys.geteuid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/getgid_spec.rb	no item passes on the C build
+S	core/process/sys/getgid_spec.rb	Process::Sys.getgid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/getuid_spec.rb	no item passes on the C build
+S	core/process/sys/getuid_spec.rb	Process::Sys.getuid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/issetugid_spec.rb	no item passes on the C build
+S	core/process/sys/issetugid_spec.rb	Process::Sys.issetugid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/setegid_spec.rb	no item passes on the C build
+S	core/process/sys/setegid_spec.rb	Process::Sys.setegid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/seteuid_spec.rb	no item passes on the C build
+S	core/process/sys/seteuid_spec.rb	Process::Sys.seteuid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/setgid_spec.rb	no item passes on the C build
+S	core/process/sys/setgid_spec.rb	Process::Sys.setgid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/setregid_spec.rb	no item passes on the C build
+S	core/process/sys/setregid_spec.rb	Process::Sys.setregid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/setresgid_spec.rb	no item passes on the C build
+S	core/process/sys/setresgid_spec.rb	Process::Sys.setresgid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/setresuid_spec.rb	no item passes on the C build
+S	core/process/sys/setresuid_spec.rb	Process::Sys.setresuid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/setreuid_spec.rb	no item passes on the C build
+S	core/process/sys/setreuid_spec.rb	Process::Sys.setreuid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/setrgid_spec.rb	no item passes on the C build
+S	core/process/sys/setrgid_spec.rb	Process::Sys.setrgid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/setruid_spec.rb	no item passes on the C build
+S	core/process/sys/setruid_spec.rb	Process::Sys.setruid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/sys/setuid_spec.rb	no item passes on the C build
+S	core/process/sys/setuid_spec.rb	Process::Sys.setuid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/times_spec.rb	does not run on the C build: an exception outside of an example (in a hook or while the file loaded)
+S	core/process/uid/change_privilege_spec.rb	no item passes on the C build
+S	core/process/uid/change_privilege_spec.rb	Process::UID.change_privilege needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/uid/eid_spec.rb	no item passes on the C build
+S	core/process/uid/eid_spec.rb	Process::UID.eid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/uid/eid_spec.rb	Process::UID.eid= needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/uid/grant_privilege_spec.rb	no item passes on the C build
+S	core/process/uid/grant_privilege_spec.rb	Process::UID.grant_privilege needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/uid/re_exchange_spec.rb	no item passes on the C build
+S	core/process/uid/re_exchange_spec.rb	Process::UID.re_exchange needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/uid/re_exchangeable_spec.rb	no item passes on the C build
+S	core/process/uid/re_exchangeable_spec.rb	Process::UID.re_exchangeable? needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/uid/rid_spec.rb	no item passes on the C build
+S	core/process/uid/rid_spec.rb	Process::UID.rid needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/uid/sid_available_spec.rb	no item passes on the C build
+S	core/process/uid/sid_available_spec.rb	Process::UID.sid_available? needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/uid/switch_spec.rb	no item passes on the C build
+S	core/process/uid/switch_spec.rb	Process::UID.switch needs to be reviewed for spec completeness	does not pass on the C build
+S	core/process/uid_spec.rb	Process.uid returns the correct uid for the user executing this process	depends on the user database of the host
+S	core/process/uid_spec.rb	Process.uid= raises Errno::ERPERM if run by a non privileged user trying to set the superuser id	depends on the user database of the host
+S	core/process/uid_spec.rb	Process.uid= raises Errno::ERPERM if run by a non privileged user trying to set the superuser id from username	depends on the user database of the host
+S	core/process/waitpid2_spec.rb	no item passes on the C build
+S	core/process/waitpid2_spec.rb	Process.waitpid2 needs to be reviewed for spec completeness	does not pass on the C build
+S	core/rational/coerce_spec.rb	does not run on the C build: an exception outside of an example (in a hook or while the file loaded)
+S	core/rational/fdiv_spec.rb	no item passes on the C build
+S	core/rational/fdiv_spec.rb	Rational#fdiv needs to be reviewed for spec completeness	does not pass on the C build
+S	core/rational/remainder_spec.rb	no item passes on the C build
+S	core/rational/remainder_spec.rb	Rational#remainder needs to be reviewed for spec completeness	does not pass on the C build
+S	core/string/byteslice_spec.rb	String#byteslice needs to reviewed for spec completeness	does not pass on the C build
+S	core/thread/add_trace_func_spec.rb	no item passes on the C build
+S	core/thread/add_trace_func_spec.rb	Thread#add_trace_func needs to be reviewed for spec completeness	does not pass on the C build
+S	core/thread/exclusive_spec.rb	has no item that runs on the C build
+S	core/thread/exit_spec.rb	Thread#exit! needs to be reviewed for spec completeness	does not pass on the C build
+S	core/thread/group_spec.rb	no item passes on the C build
+S	core/thread/group_spec.rb	Thread#group needs to be reviewed for spec completeness	does not pass on the C build
+S	core/thread/kill_spec.rb	Thread#kill! needs to be reviewed for spec completeness	does not pass on the C build
+S	core/thread/set_trace_func_spec.rb	no item passes on the C build
+S	core/thread/set_trace_func_spec.rb	Thread#set_trace_func needs to be reviewed for spec completeness	does not pass on the C build
+S	core/time/at_spec.rb	Time.at passed Numeric passed BigDecimal doesn't round input value	does not pass on the C build
+S	core/time/dst_spec.rb	no item is scored
+S	core/time/dst_spec.rb	Time#dst? dst? returns whether time is during daylight saving time	needs the time zone database of the host
+S	core/time/getlocal_spec.rb	Time#getlocal returns a new time with the correct utc_offset according to the set timezone	needs the time zone database of the host
+S	core/time/gmt_offset_spec.rb	Time#gmt_offset returns the correct offset for Hawaii around daylight savings time change	needs the time zone database of the host
+S	core/time/gmt_offset_spec.rb	Time#gmt_offset returns the correct offset for New Zealand around daylight savings time change	needs the time zone database of the host
+S	core/time/gmt_offset_spec.rb	Time#gmt_offset returns the correct offset for US Eastern time zone around daylight savings time change	needs the time zone database of the host
+S	core/time/gmtoff_spec.rb	Time#gmtoff returns the correct offset for Hawaii around daylight savings time change	needs the time zone database of the host
+S	core/time/gmtoff_spec.rb	Time#gmtoff returns the correct offset for New Zealand around daylight savings time change	needs the time zone database of the host
+S	core/time/gmtoff_spec.rb	Time#gmtoff returns the correct offset for US Eastern time zone around daylight savings time change	needs the time zone database of the host
+S	core/time/isdst_spec.rb	no item is scored
+S	core/time/isdst_spec.rb	Time#isdst dst? returns whether time is during daylight saving time	needs the time zone database of the host
+S	core/time/local_spec.rb	Time.local creates the correct time just before dst change	needs the time zone database of the host
+S	core/time/local_spec.rb	Time.local uses the 'CET' timezone with TZ=Europe/Amsterdam in 1970	needs the time zone database of the host
+S	core/time/localtime_spec.rb	Time#localtime changes the timezone according to the set one	needs the time zone database of the host
+S	core/time/mktime_spec.rb	Time.mktime creates the correct time just before dst change	needs the time zone database of the host
+S	core/time/mktime_spec.rb	Time.mktime uses the 'CET' timezone with TZ=Europe/Amsterdam in 1970	needs the time zone database of the host
+S	core/time/new_spec.rb	Time.new uses the 'CET' timezone with TZ=Europe/Amsterdam in 1970	needs the time zone database of the host
+S	core/time/succ_spec.rb	has no item that runs on the C build
+S	core/time/to_a_spec.rb	no item is scored
+S	core/time/to_a_spec.rb	Time#to_a returns a 10 element array representing the deconstructed time	needs the time zone database of the host
+S	core/time/tv_nsec_spec.rb	no item passes on the C build
+S	core/time/tv_nsec_spec.rb	Time#tv_nsec needs to be reviewed for spec completeness	does not pass on the C build
+S	core/time/tv_usec_spec.rb	no item passes on the C build
+S	core/time/tv_usec_spec.rb	Time#tv_usec needs to be reviewed for spec completeness	does not pass on the C build
+S	core/time/utc_offset_spec.rb	Time#utc_offset returns the correct offset for Hawaii around daylight savings time change	needs the time zone database of the host
+S	core/time/utc_offset_spec.rb	Time#utc_offset returns the correct offset for New Zealand around daylight savings time change	needs the time zone database of the host
+S	core/time/utc_offset_spec.rb	Time#utc_offset returns the correct offset for US Eastern time zone around daylight savings time change	needs the time zone database of the host
+S	core/time/zone_spec.rb	Time#zone returns the time zone used for time	needs the time zone database of the host
+S	core/unboundmethod/eql_spec.rb	no item passes on the C build
+S	core/unboundmethod/eql_spec.rb	UnboundMethod#eql? needs to be reviewed for spec completeness	does not pass on the C build
+S	core/unboundmethod/parameters_spec.rb	no item passes on the C build
+S	core/unboundmethod/parameters_spec.rb	UnboundMethod#parameters needs to be reviewed for spec completeness	does not pass on the C build
+S	core/unboundmethod/private_spec.rb	has no item that runs on the C build
+S	core/unboundmethod/protected_spec.rb	has no item that runs on the C build
+S	core/unboundmethod/public_spec.rb	has no item that runs on the C build
+S	language/precedence_spec.rb	Operators && is left-associative	does not pass on the C build
+S	language/precedence_spec.rb	Operators defined? is non-associative	does not pass on the C build
+S	language/precedence_spec.rb	Operators if unless while until are non-associative	does not pass on the C build
+S	language/precedence_spec.rb	Operators or/and are left-associative	does not pass on the C build
+S	language/precedence_spec.rb	Operators rescue is left-associative	does not pass on the C build
+S	language/precedence_spec.rb	Operators || is left-associative	does not pass on the C build
+S	language/predefined_spec.rb	$LOAD_PATH.resolve_feature_path returns what will be loaded without actual loading, .so file	does not pass on the C build
+S	language/predefined_spec.rb	Execution variable $: default $LOAD_PATH entries until sitelibdir included have @gem_prelude_index set	does not pass on the C build
+S	language/predefined_spec.rb	Global variable $0 actually sets the program name	reads the process table of the host with ps or pgrep
+T	ruby/enc/test_case_comprehensive.rb	reads the Unicode data files, which the release does not have: without them its tests check nothing
+T	ruby/enc/test_emoji_breaks.rb	reads the Unicode data files, which the release does not have: without them its tests check nothing
+T	ruby/enc/test_grapheme_breaks.rb	reads the Unicode data files, which the release does not have: without them its tests check nothing
+T	ruby/enc/test_regex_casefold.rb	reads the Unicode data files, which the release does not have: without them its tests check nothing
+T	ruby/test_bignum.rb	needs a test extension of upstream ext/-test-, which is C code that uses the C API of the interpreter
+T	ruby/test_class.rb	TestClass#test_redefinition_mismatch	does not pass on the C build
+T	ruby/test_default_gems.rb	no item passes on the C build
+T	ruby/test_default_gems.rb	TestDefaultGems#test_validate_gemspec	runs git in the directory of the suite
+T	ruby/test_dir.rb	TestDir#test_home	depends on the user database of the host
+T	ruby/test_dir_m17n.rb	needs a test extension of upstream ext/-test-, which is C code that uses the C API of the interpreter
+T	ruby/test_exception.rb	TestException#test_warn_deprecated_backwards_compatibility_category	does not pass on the C build
+T	ruby/test_exception.rb	TestException#test_warn_deprecated_category	does not pass on the C build
+T	ruby/test_fiber.rb	TestFiber#test_fatal_in_fiber	does not pass on the C build
+T	ruby/test_file.rb	needs a test extension of upstream ext/-test-, which is C code that uses the C API of the interpreter
+T	ruby/test_file_exhaustive.rb	needs a test extension of upstream ext/-test-, which is C code that uses the C API of the interpreter
+T	ruby/test_gc.rb	TestGc#test_profiler_clear	does not pass on the C build
+T	ruby/test_gc_compact.rb	needs the extension fiddle, which the program does not have
+T	ruby/test_io.rb	TestIO#test_puts_parallel	does not pass on the C build
+T	ruby/test_io.rb	TestIO#test_seek	does not pass on the C build
+T	ruby/test_io.rb	TestIO#test_seek_symwhence	does not pass on the C build
+T	ruby/test_io.rb	TestIO#test_select_exceptfds	needs the network: a TCP socket on the local host
+T	ruby/test_io_timeout.rb	no item passes on the C build
+T	ruby/test_io_timeout.rb	TestIOTimeout#test_timeout_attribute	does not pass on the C build
+T	ruby/test_io_timeout.rb	TestIOTimeout#test_timeout_gets_exception	does not pass on the C build
+T	ruby/test_io_timeout.rb	TestIOTimeout#test_timeout_puts	does not pass on the C build
+T	ruby/test_io_timeout.rb	TestIOTimeout#test_timeout_read_exception	does not pass on the C build
+T	ruby/test_keyword.rb	needs a test extension of upstream ext/-test-, which is C code that uses the C API of the interpreter
+T	ruby/test_m17n.rb	TestM17N#test_object_inspect_external	does not pass on the C build
+T	ruby/test_memory_view.rb	needs a test extension of upstream ext/-test-, which is C code that uses the C API of the interpreter
+T	ruby/test_mjit.rb	tests a JIT compiler, which the program does not have
+T	ruby/test_mjit_debug.rb	tests a JIT compiler, which the program does not have
+T	ruby/test_process.rb	TestProcess#test_execopts_gid	depends on the user database of the host
+T	ruby/test_process.rb	TestProcess#test_execopts_uid	depends on the user database of the host
+T	ruby/test_process.rb	TestProcess#test_gid_from_name	depends on the user database of the host
+T	ruby/test_process.rb	TestProcess#test_setegid	depends on the user database of the host
+T	ruby/test_process.rb	TestProcess#test_seteuid	depends on the user database of the host
+T	ruby/test_process.rb	TestProcess#test_seteuid_name	depends on the user database of the host
+T	ruby/test_process.rb	TestProcess#test_uid_from_name	depends on the user database of the host
+T	ruby/test_range.rb	needs the extension bigdecimal, which the program does not have
+T	ruby/test_require_lib.rb	the names of its tests contain the directory of the suite
+T	ruby/test_rubyoptions.rb	TestRubyOptions#test_set_program_name	reads the process table of the host with ps or pgrep
+T	ruby/test_rubyoptions.rb	TestRubyOptions#test_setproctitle	reads the process table of the host with ps or pgrep
+T	ruby/test_rubyvm_mjit.rb	tests a JIT compiler, which the program does not have
+T	ruby/test_settracefunc.rb	TestSetTraceFunc#test_script_compiled	does not pass on the C build
+T	ruby/test_shapes.rb	has no item that runs on the C build
+T	ruby/test_time_tz.rb	needs a test extension of upstream ext/-test-, which is C code that uses the C API of the interpreter
+T	ruby/test_vm_dump.rb	no item passes on the C build
+T	ruby/test_vm_dump.rb	TestVMDump#test_darwin_invalid_access	does not pass on the C build
+T	ruby/test_vm_dump.rb	TestVMDump#test_darwin_invalid_call	does not pass on the C build
+T	ruby/test_vm_dump.rb	TestVMDump#test_darwin_segv_in_syscall	does not pass on the C build
+T	ruby/test_weakmap.rb	TestWeakMap#test_include?	does not pass on the C build
+T	ruby/test_weakmap.rb	TestWeakMap#test_key?	does not pass on the C build
+T	ruby/test_weakmap.rb	TestWeakMap#test_member?	does not pass on the C build
+T	ruby/test_yjit.rb	tests a JIT compiler, which the program does not have
+T	ruby/test_yjit_exit_locations.rb	tests a JIT compiler, which the program does not have

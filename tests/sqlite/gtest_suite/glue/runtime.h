@@ -13,6 +13,9 @@ extern "C" int Compare_Init(Tcl_Interp*);
 extern "C" int harvest_environment(void);
 extern "C" void harvest_environment_end(void);
 // Declare the directory before the interpreter, so Tcl closes files first.
+// The default is /tmp, not TMPDIR or HARVEST_TEST_TMPDIR: SQLite syncs its
+// files, which on a tmpfs costs nothing and on a disk can make a test 20-80
+// times slower. The budgets in manifest.json are measured on a tmpfs /tmp.
 struct Directory {
   std::filesystem::path saved=std::filesystem::current_path(), path;
   explicit Directory(const std::string &base="/tmp"){
