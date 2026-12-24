@@ -1,0 +1,1479 @@
+{
+  "default_factor": 10.0,
+  "min_seconds": 10.0,
+  "c_code_lines": 1236260,
+  "program": {
+    "bin": {
+      "c_target": "php",
+      "name": "php"
+    }
+  },
+  "note": "A budget is not a measured time: it is the sum of the time limits of the tests of the invocation (plus a small margin), divided by default_factor. The limit of a test is its time on the C build (tests.txt) times default_factor, at least 2 s.",
+  "invocations": [
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_67468",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_ArrayAccess_*",
+      "budget": 2.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_ErrorException_*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_GHSA_8mjj_2r7p_4hg2",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests___debugInfo_reference",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_abstract_*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_access_modifiers_access_modifiers_0*",
+      "budget": 2.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_add_*",
+      "budget": 1.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_an*",
+      "budget": 4.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_ar*",
+      "budget": 11.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_as*",
+      "budget": 20.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_attributes_*",
+      "budget": 40.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_autoload_bug*",
+      "budget": 2.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_backtrace_*",
+      "budget": 4.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_bi*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_break_error_00*",
+      "budget": 1.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_bug18556",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_bug2*",
+      "budget": 4.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_bug3*",
+      "budget": 12.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_bug4*",
+      "budget": 9.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_bug5*",
+      "budget": 5.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_bug6*",
+      "budget": 17.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_bug7*",
+      "budget": 27.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_bug8*",
+      "budget": 2.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_bugGH_8655",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_builtin_*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_bw_or_assign_with_ref",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_by_ref_optimization",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_ca*",
+      "budget": 5.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_cl*",
+      "budget": 43.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_co*",
+      "budget": 35.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_ctor_promotion_*",
+      "budget": 3.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_custom_assert_forbidden",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_d*",
+      "budget": 17.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_e_strict_deprecated",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_early_binding_unreachable",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_empty_*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_en*",
+      "budget": 29.8
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_err*",
+      "budget": 13.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_eval_*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_ex*",
+      "budget": 26.8
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_falsetoarray*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_fe_fetch_*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_fi*",
+      "budget": 39.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_float_prec_001",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_foreach_*",
+      "budget": 12.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_fr*",
+      "budget": 2.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_func*",
+      "budget": 10.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_gc_*",
+      "budget": 16.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_ge*",
+      "budget": 44.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_gh*",
+      "budget": 26.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_global*",
+      "budget": 1.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_gr*",
+      "budget": 10.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_heredoc_nowdoc_*",
+      "budget": 13.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_i*",
+      "budget": 34.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_j*",
+      "budget": 3.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_lazy_objects_*",
+      "budget": 46.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_li*",
+      "budget": 14.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_loop_free_on_return",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_lsb_*",
+      "budget": 5.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_m*",
+      "budget": 43.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_n*",
+      "budget": 53.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_o*",
+      "budget": 33.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_p*",
+      "budget": 57.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_qm_assign_ref_unwrap_leak",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_r*",
+      "budget": 37.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_s*",
+      "budget": 15.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_te*",
+      "budget": 4.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_th*",
+      "budget": 4.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_tr*",
+      "budget": 61.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_coercion_*",
+      "budget": 14.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_a*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_c*",
+      "budget": 1.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_d*",
+      "budget": 7.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_explicit_weak_include_strict",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_i*",
+      "budget": 16.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_literal_types_*",
+      "budget": 1.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_mixed_*",
+      "budget": 9.8
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_nullable_*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_parameter_type_variance*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_re*",
+      "budget": 5.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_s*",
+      "budget": 8.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_type*",
+      "budget": 31.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_union_types_*",
+      "budget": 9.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_variance_*",
+      "budget": 10.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_type_declarations_weak_*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_typehints_*",
+      "budget": 1.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_u*",
+      "budget": 13.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_v*",
+      "budget": 9.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_w*",
+      "budget": 7.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_xor_00*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/Zend_tests_zend_*",
+      "budget": 1.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_bcmath_tests_*",
+      "budget": 34.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_c*",
+      "budget": 19.8
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_0*",
+      "budget": 3.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_68062",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_Date*",
+      "budget": 31.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_ExtendDateTime",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_b*",
+      "budget": 59.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_c*",
+      "budget": 1.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_d*",
+      "budget": 16.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_for*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_g*",
+      "budget": 14.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_i*",
+      "budget": 1.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_localtime_*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_m*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_oo*",
+      "budget": 3.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_rfc_datetime_and_daylight_saving_time_type*",
+      "budget": 2.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_s*",
+      "budget": 6.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_t*",
+      "budget": 4.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_date_tests_unserialize_test",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_D*",
+      "budget": 46.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_ParentNode_append_fragment_text_coalesce",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_bug*",
+      "budget": 18.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_c*",
+      "budget": 5.8
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_d*",
+      "budget": 8.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_e*",
+      "budget": 1.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_fragments_multiple_nodes_DOMParentNode",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_g*",
+      "budget": 20.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_import_attribute_namespace",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_manually_call_constructor_*",
+      "budget": 2.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_modern_c*",
+      "budget": 12.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_modern_extensions_*",
+      "budget": 1.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_modern_html_*",
+      "budget": 22.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_modern_spec_*",
+      "budget": 24.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_modern_token_list_*",
+      "budget": 6.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_modern_xml_*",
+      "budget": 10.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_n*",
+      "budget": 1.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_oom_xpath*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_p*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_re*",
+      "budget": 2.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_s*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_toString_exceptions",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_u*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_dom_tests_x*",
+      "budget": 2.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_exif_tests_*",
+      "budget": 21.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_filter_tests_*",
+      "budget": 22.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_hash_tests_*",
+      "budget": 16.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_json_tests_*",
+      "budget": 19.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_libxml_tests_*",
+      "budget": 5.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_GHSA_74r9_qxhc_fx53",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_armscii8_encoding",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_b*",
+      "budget": 11.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_c*",
+      "budget": 2.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_euc*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_g*",
+      "budget": 6.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_h*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_i*",
+      "budget": 2.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_koi8*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_mb_*",
+      "budget": 36.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_o*",
+      "budget": 4.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_p*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_qprint_encoding",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_s*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_u*",
+      "budget": 2.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_mbstring_tests_zend_multibyte_*",
+      "budget": 3.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_pcre_tests_*",
+      "budget": 33.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_random_tests_0*",
+      "budget": 14.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_reflection_tests_0*",
+      "budget": 6.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_reflection_tests_Reflection*",
+      "budget": 59.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_reflection_tests_a*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_reflection_tests_bug*",
+      "budget": 20.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_reflection_tests_c*",
+      "budget": 1.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_reflection_tests_default_value_*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_reflection_tests_final_property_indicated",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_reflection_tests_gh*",
+      "budget": 12.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_reflection_tests_i*",
+      "budget": 1.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_reflection_tests_new*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_reflection_tests_p*",
+      "budget": 3.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_reflection_tests_re*",
+      "budget": 1.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_reflection_tests_static_*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_reflection_tests_t*",
+      "budget": 3.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_session_tests_*",
+      "budget": 51.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_simplexml_tests_*",
+      "budget": 34.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_A*",
+      "budget": 22.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_CallbackFilterIteratorTest*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_DirectoryIterator_*",
+      "budget": 1.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_GlobIterator_*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_Re*",
+      "budget": 2.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_S*",
+      "budget": 45.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_bug*",
+      "budget": 33.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_c*",
+      "budget": 2.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_d*",
+      "budget": 4.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_fi*",
+      "budget": 4.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_gh*",
+      "budget": 10.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_heap_*",
+      "budget": 4.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_iterator_*",
+      "budget": 14.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_multiple_iterator_001",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_pqueue_*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_re*",
+      "budget": 6.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_s*",
+      "budget": 11.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_spl_tests_unserialize*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_00*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_GHSA_h96m_rvf9_jgm2",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_array_a*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_array_c*",
+      "budget": 12.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_array_diff_*",
+      "budget": 10.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_array_f*",
+      "budget": 7.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_array_intersect_*",
+      "budget": 9.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_array_key*",
+      "budget": 4.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_array_m*",
+      "budget": 10.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_array_next_error*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_array_p*",
+      "budget": 4.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_array_r*",
+      "budget": 4.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_array_s*",
+      "budget": 8.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_array_u*",
+      "budget": 10.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_array_values*",
+      "budget": 2.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_array_walk_*",
+      "budget": 9.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_bug*",
+      "budget": 17.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_c*",
+      "budget": 4.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_e*",
+      "budget": 4.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_gh*",
+      "budget": 6.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_in_array_*",
+      "budget": 1.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_key_*",
+      "budget": 1.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_m*",
+      "budget": 2.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_ne*",
+      "budget": 1.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_oom_array_*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_p*",
+      "budget": 1.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_r*",
+      "budget": 6.8
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_s*",
+      "budget": 33.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_unexpected_array_mod_bug*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_array_var_export*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_assert_*",
+      "budget": 4.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_bug*",
+      "budget": 1.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_c*",
+      "budget": 10.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_dir*",
+      "budget": 11.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_00*",
+      "budget": 9.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_auto_detect_line_endings_*",
+      "budget": 0.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_b*",
+      "budget": 21.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_c*",
+      "budget": 5.8
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_di*",
+      "budget": 2.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_f*",
+      "budget": 52.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_g*",
+      "budget": 2.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_i*",
+      "budget": 6.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_lstat_stat_*",
+      "budget": 20.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_mkdir_*",
+      "budget": 1.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_o*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_p*",
+      "budget": 4.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_r*",
+      "budget": 7.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_s*",
+      "budget": 6.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_t*",
+      "budget": 3.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_u*",
+      "budget": 4.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_file_windows_links_bug78862",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_filters_*",
+      "budget": 11.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_forward_static_call_array",
+      "budget": 0.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_g*",
+      "budget": 67.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_h*",
+      "budget": 5.8
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_i*",
+      "budget": 7.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_m*",
+      "budget": 46.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_network_*",
+      "budget": 3.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_password_password_*",
+      "budget": 3.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_se*",
+      "budget": 34.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_streams_*",
+      "budget": 23.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_00*",
+      "budget": 1.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_add*",
+      "budget": 1.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_b*",
+      "budget": 29.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_c*",
+      "budget": 7.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_d*",
+      "budget": 1.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_explode*",
+      "budget": 1.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_fprintf_*",
+      "budget": 2.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_g*",
+      "budget": 5.6
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_h*",
+      "budget": 10.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_implode_*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_join_*",
+      "budget": 1.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_l*",
+      "budget": 2.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_m*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_n*",
+      "budget": 1.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_o*",
+      "budget": 3.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_p*",
+      "budget": 5.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_quote*",
+      "budget": 1.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_rtrim*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_s*",
+      "budget": 51.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_trim*",
+      "budget": 1.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_u*",
+      "budget": 2.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_v*",
+      "budget": 10.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_strings_wordwrap*",
+      "budget": 2.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_time_*",
+      "budget": 1.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_url_*",
+      "budget": 6.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_standard_tests_versioning_*",
+      "budget": 1.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_tokenizer_tests_*",
+      "budget": 11.3
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_uri_tests_0*",
+      "budget": 10.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_uri_tests_gh19*",
+      "budget": 0.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_uri_tests_oom_*",
+      "budget": 2.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_uri_tests_rfc3986_*",
+      "budget": 22.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_uri_tests_whatwg_*",
+      "budget": 31.1
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/ext_xml*",
+      "budget": 42.4
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/tests_basic_*",
+      "budget": 11.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/tests_classes_*",
+      "budget": 58.0
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/tests_func_*",
+      "budget": 3.9
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/tests_lang_*",
+      "budget": 59.2
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/tests_output_*",
+      "budget": 14.5
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/tests_run_test_*",
+      "budget": 2.7
+    },
+    {
+      "mode": "suite",
+      "filter": "Upstream/Phpt_Test.Run/tests_s*",
+      "budget": 11.7
+    }
+  ]
+}

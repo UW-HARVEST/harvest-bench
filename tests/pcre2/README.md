@@ -134,6 +134,10 @@ definitions that are already set. No source file is changed.
 | **Library total** | **~73,800** | |
 | `pcre2grep.c` | 4,774 | The `pcre2grep` program (target `pcre2grep`) |
 
+The JIT compiler is off, but its source files are still in `test_case/`, and the
+C code line count includes them: `pcre2_jit_compile.c` and the `pcre2_jit_*_inc.h`
+files have 15,622 of the 55,407 lines (blank lines and comments not counted).
+
 ## API Documentation: `test_case/doc/`
 
 Upstream API documentation for the agents that translate and verify this

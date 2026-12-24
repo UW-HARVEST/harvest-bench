@@ -17,6 +17,23 @@ dates, regular expressions (bundled PCRE2), hashing, and the SPL data structures
 counted, `cloc`): 281 compiled sources plus the files they include. The program has one dimension, the
 executable `php` (no library artifact).
 
+The full PHP 8.4.27 release has 1,379,758 lines of C by the same count, so `test_case/` keeps about
+one third of them. `--disable-all` leaves the nine extensions above, which every PHP build has. It turns
+off the 18 extensions that upstream enables by default: ctype, dom, fileinfo, filter, iconv, libxml,
+opcache, PDO, pdo_sqlite, phar, posix, session, SimpleXML, sqlite3, tokenizer, xml, xmlreader and
+xmlwriter. Extensions that are off by default, such as mbstring and gd, are not here either. The largest
+parts that are not here are `ext/dom` (409,000 lines), `ext/opcache` with its JIT (76,000), `ext/mbstring`
+(73,000), the PCRE2 JIT (41,000) and `ext/gd` (39,000). The other server interfaces (`cgi`, `fpm`,
+`phpdbg`, ...) and the Windows code are also not here.
+
+PHP still has code for specific CPUs: SIMD versions of some string, base64, CRC32 and hash functions,
+inline assembly in the Zend engine, and the assembly files for the context switch of fibers.
+
+The line count includes two parts that this build does not use. `ext/date/lib/timezonedb.h` holds the
+time zone database in two formats, and the build compiles only one: the other is 45,053 lines.
+`Zend/Optimizer/` (20,086 lines) is compiled, but apart from its startup and shutdown functions only
+opcache calls it, and opcache is not here.
+
 ## Source Files
 
 Every file under `test_case/` is **verbatim** PHP 8.4.27, except the three PCRE2 JIT files (see

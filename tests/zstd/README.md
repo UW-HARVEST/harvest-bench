@@ -63,6 +63,17 @@ upstream's CMake links a static library by default
 and the executable as one program, so the executable uses the library
 artifact that the library tests verify rather than a second copy of it.
 
+Two parts of the release that contain program code are not in `test_case/`:
+
+- `lib/decompress/huf_decompress_amd64.S`, the x86-64 BMI2 assembly version of
+  the Huffman decoder. `DYNAMIC_BMI2=0` turns it off, and the library uses the
+  C version. (With a compiler flag that enables BMI2, such as `-mbmi2`, the
+  headers select the assembly version, so do not build with such a flag.)
+- `zlibWrapper/`, a separate zlib-compatible interface to zstd.
+
+The C code still has SSE2 and NEON paths and some inline assembly, which the
+compiler selects for the CPU. They are not removed.
+
 ### Build switches of the executable
 
 - Single-threaded (no `ZSTD_MULTITHREAD`), like the library: a multi-threaded CLI sets `ZSTD_c_nbWorkers`, which this library rejects ("Unsupported parameter").

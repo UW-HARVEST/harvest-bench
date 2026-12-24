@@ -105,7 +105,8 @@ functions and data, with these changes:
 - Symbols with a `GLIBC_` version are left out. They are copies of glibc
   variables (`stdout`, `environ`, ...) that the linker puts into an
   executable. Only glibc copies are recognized: a copy of a data symbol of
-  another library would count. None of the programs here has one.
+  another library counts: `php-large` has four such copies of libxml2
+  variables, and no other program has one.
 - Version suffixes (`@VERSION`) are removed from the names.
 - The names that the linker and the C runtime start files define (`_start`,
   `main`, `_edata`, ...) are left out. `RUNTIME_SYMBOLS` in

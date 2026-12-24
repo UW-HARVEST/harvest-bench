@@ -45,6 +45,10 @@ No `HAVE_*` feature macros are defined, so every `#ifdef HAVE_*` selects the
 portable fallback — equivalent to `./configure --disable-asm`. This is the
 reference semantics; SIMD/hardware variants are not exercised.
 
+The source files of these variants are still in `test_case/`, and the C code
+line count includes them: 45 C files and headers that use SIMD intrinsics have
+9,913 of the 41,395 lines.
+
 The only non-upstream file is `test_case/CMakeLists.txt`, which builds the
 sources into a single shared library (`libsodium.so`).
 

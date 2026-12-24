@@ -1,0 +1,1255 @@
+# name<TAB>path<TAB>reason (tests in upstream/ that the suite does not run)
+Zend_tests_GHSA_wm6j_2649_pv75	Zend/tests/GHSA-wm6j-2649-pv75.phpt	skips on the C build: No mbregex support
+Zend_tests_attributes_016_custom_attribute_validation	Zend/tests/attributes/016_custom_attribute_validation.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_attributes_constants_ast_export	Zend/tests/attributes/constants/ast_export.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_attributes_constants_repeatable_internal	Zend/tests/attributes/constants/repeatable-internal.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_attributes_delayed_target_validation_opcache_validator_errors	Zend/tests/attributes/delayed_target_validation/opcache_validator_errors.phpt	needs an extension that the program does not have: opcache
+Zend_tests_attributes_nodiscard_006	Zend/tests/attributes/nodiscard/006.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_attributes_nodiscard_007	Zend/tests/attributes/nodiscard/007.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_attributes_nodiscard_009	Zend/tests/attributes/nodiscard/009.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_attributes_nodiscard_010	Zend/tests/attributes/nodiscard/010.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_backtrace_bug_debug_backtrace_replace_zend_execute_ex	Zend/tests/backtrace/bug_debug_backtrace_replace_zend_execute_ex.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_binary_32bit	Zend/tests/binary-32bit.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_bug46701	Zend/tests/bug46701.phpt	skips on the C build: this test is for 32bit platforms only
+Zend_tests_bug55509	Zend/tests/bug55509.phpt	skips on the C build: resource-heavy test
+Zend_tests_bug62097	Zend/tests/bug62097.phpt	skips on the C build: for system with 32-bit wide longs only
+Zend_tests_bug70173	Zend/tests/bug70173.phpt	skips on the C build: this test is for 32bit platforms only
+Zend_tests_bug70914	Zend/tests/bug70914.phpt	needs an extension that the program does not have: pdo_sqlite
+Zend_tests_bug71930	Zend/tests/bug71930.phpt	needs an extension that the program does not have: curl
+Zend_tests_bug74093	Zend/tests/bug74093.phpt	skips on the C build: resource-heavy test
+Zend_tests_bug78335_2	Zend/tests/bug78335_2.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_bug78770	Zend/tests/bug78770.phpt	needs an extension that the program does not have: intl
+Zend_tests_call_to_deprecated_function_args	Zend/tests/call_to_deprecated_function_args.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_clone_gh25788	Zend/tests/clone/gh25788.phpt	needs an extension that the program does not have: opcache
+Zend_tests_comparison_compare_001	Zend/tests/comparison/compare_001.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_comparison_compare_002	Zend/tests/comparison/compare_002.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_comparison_compare_003	Zend/tests/comparison/compare_003.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_comparison_compare_004	Zend/tests/comparison/compare_004.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_comparison_compare_005	Zend/tests/comparison/compare_005.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_comparison_compare_006	Zend/tests/comparison/compare_006.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_constants_const_deprecation	Zend/tests/constants/const_deprecation.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_constants_gh18463_class_constant	Zend/tests/constants/gh18463-class-constant.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_double_to_string	Zend/tests/double_to_string.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_enum_comparison_internal	Zend/tests/enum/comparison-internal.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_enum_gh10346	Zend/tests/enum/gh10346.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_enum_implements_internal	Zend/tests/enum/implements-internal.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_enum_instanceof_backed_enum	Zend/tests/enum/instanceof-backed-enum.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_enum_instanceof_unitenum	Zend/tests/enum/instanceof-unitenum.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_enum_internal_enums	Zend/tests/enum/internal_enums.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_enum_internal_enums_strict_types	Zend/tests/enum/internal_enums_strict_types.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_enum_no_clone_internal	Zend/tests/enum/no-clone-internal.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_enum_no_dynamic_properties_internal	Zend/tests/enum/no-dynamic-properties-internal.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_exceptions_bug78239	Zend/tests/exceptions/bug78239.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_exceptions_exception_011	Zend/tests/exceptions/exception_011.phpt	needs php-cgi, another executable
+Zend_tests_fibers_signal_async	Zend/tests/fibers/signal-async.phpt	needs an extension that the program does not have: pcntl, posix
+Zend_tests_fibers_signal_dispatch	Zend/tests/fibers/signal-dispatch.phpt	needs an extension that the program does not have: pcntl, posix
+Zend_tests_first_class_callable_constexpr_gh22782	Zend/tests/first_class_callable/constexpr/gh22782.phpt	needs an extension that the program does not have: opcache
+Zend_tests_gc_bug78010	Zend/tests/gc/bug78010.phpt	skips on the C build: resource-heavy test
+Zend_tests_gh10072_2	Zend/tests/gh10072-2.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_gh10072	Zend/tests/gh10072.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_gh10469	Zend/tests/gh10469.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_gh11138	Zend/tests/gh11138.phpt	needs php-cgi, another executable
+Zend_tests_gh12366	Zend/tests/gh12366.phpt	needs an extension that the program does not have: opcache
+Zend_tests_gh14626	Zend/tests/gh14626.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_gh18756	Zend/tests/gh18756.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_gh19543_001	Zend/tests/gh19543-001.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_gh19543_002	Zend/tests/gh19543-002.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_hex_overflow_32bit	Zend/tests/hex_overflow_32bit.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_in_de_crement_decrement_001	Zend/tests/in-de-crement/decrement_001.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_in_de_crement_decrement_with_castable_objects_no_subtraction	Zend/tests/in-de-crement/decrement_with_castable_objects_no_subtraction.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_in_de_crement_increment_001	Zend/tests/in-de-crement/increment_001.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_in_de_crement_increment_diagnostic_change_type_do_operator	Zend/tests/in-de-crement/increment_diagnostic_change_type_do_operator.phpt	needs an extension that the program does not have: gmp
+Zend_tests_in_de_crement_increment_with_castable_objects_no_addition	Zend/tests/in-de-crement/increment_with_castable_objects_no_addition.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_inheritance_bug71428_2	Zend/tests/inheritance/bug71428.2.phpt	needs an extension that the program does not have: pdo
+Zend_tests_inheritance_gh16508	Zend/tests/inheritance/gh16508.phpt	needs an extension that the program does not have: opcache
+Zend_tests_inheritance_inherit_internal_static	Zend/tests/inheritance/inherit_internal_static.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_inheritance_interface_constructor_prototype_002	Zend/tests/inheritance/interface_constructor_prototype_002.phpt	upstream expects it to fail (--XFAIL--)
+Zend_tests_int_overflow_32bit	Zend/tests/int_overflow_32bit.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_int_underflow_32bit	Zend/tests/int_underflow_32bit.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_internal_class_variance	Zend/tests/internal_class_variance.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_iterable_or_null	Zend/tests/iterable_or_null.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_lazy_objects_gh23842	Zend/tests/lazy_objects/gh23842.phpt	needs an extension that the program does not have: opcache
+Zend_tests_lazy_objects_oss_fuzz_536440507	Zend/tests/lazy_objects/oss_fuzz_536440507.phpt	needs an extension that the program does not have: opcache
+Zend_tests_magic_methods_bug68412	Zend/tests/magic_methods/bug68412.phpt	skips on the C build: Need Zend MM enabled
+Zend_tests_magic_methods_stringable_internal_class	Zend/tests/magic_methods/stringable_internal_class.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_multibyte_multibyte_encoding_006	Zend/tests/multibyte/multibyte_encoding_006.phpt	skips on the C build: The mbstring extension cannot be present for this test
+Zend_tests_name_collision_delayed_early_binding_redeclaration	Zend/tests/name_collision/delayed_early_binding_redeclaration.phpt	needs an extension that the program does not have: opcache
+Zend_tests_number_or_str_zpp	Zend/tests/number_or_str_zpp.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_offsets_internal_handlers	Zend/tests/offsets/internal_handlers.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_offsets_internal_handlers_extended	Zend/tests/offsets/internal_handlers_extended.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_oom_hard_limit_exceeded	Zend/tests/oom_hard_limit_exceeded.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_oom_interrupt	Zend/tests/oom_interrupt.phpt	needs an extension that the program does not have: pcntl, posix
+Zend_tests_oom_request_parsing	Zend/tests/oom_request_parsing.phpt	skips on the C build: php-cgi not available
+Zend_tests_oom_soft_limit_in_callback	Zend/tests/oom_soft_limit_in_callback.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_overloaded_func_001	Zend/tests/overloaded_func_001.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_overloaded_func_002	Zend/tests/overloaded_func_002.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_property_hooks_backed_delegated_read_write	Zend/tests/property_hooks/backed_delegated_read_write.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_property_hooks_read_sibling_backing_value	Zend/tests/property_hooks/read_sibling_backing_value.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_property_hooks_virtual_read_write	Zend/tests/property_hooks/virtual_read_write.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_return_types_internal_functions001	Zend/tests/return_types/internal_functions001.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_return_types_internal_functions002	Zend/tests/return_types/internal_functions002.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_return_types_internal_functions003	Zend/tests/return_types/internal_functions003.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_singleton_array	Zend/tests/singleton_array.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_gh16041_001	Zend/tests/stack_limit/gh16041_001.phpt	needs phpdbg, another executable
+Zend_tests_stack_limit_gh16041_002	Zend/tests/stack_limit/gh16041_002.phpt	needs phpdbg, another executable
+Zend_tests_stack_limit_stack_limit_001	Zend/tests/stack_limit/stack_limit_001.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_stack_limit_002	Zend/tests/stack_limit/stack_limit_002.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_stack_limit_003	Zend/tests/stack_limit/stack_limit_003.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_stack_limit_004	Zend/tests/stack_limit/stack_limit_004.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_stack_limit_005	Zend/tests/stack_limit/stack_limit_005.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_stack_limit_006	Zend/tests/stack_limit/stack_limit_006.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_stack_limit_007	Zend/tests/stack_limit/stack_limit_007.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_stack_limit_008	Zend/tests/stack_limit/stack_limit_008.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_stack_limit_009	Zend/tests/stack_limit/stack_limit_009.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_stack_limit_010	Zend/tests/stack_limit/stack_limit_010.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_stack_limit_011	Zend/tests/stack_limit/stack_limit_011.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_stack_limit_012	Zend/tests/stack_limit/stack_limit_012.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_stack_limit_013	Zend/tests/stack_limit/stack_limit_013.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_stack_limit_014	Zend/tests/stack_limit/stack_limit_014.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_stack_limit_stack_limit_015	Zend/tests/stack_limit/stack_limit_015.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_str_or_obj_of_class_zpp	Zend/tests/str_or_obj_of_class_zpp.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_str_or_obj_zpp	Zend/tests/str_or_obj_zpp.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_temporary_cleaning_temporary_cleaning_014	Zend/tests/temporary_cleaning/temporary_cleaning_014.phpt	needs an extension that the program does not have: gmp
+Zend_tests_traits_bug69579	Zend/tests/traits/bug69579.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_try_finally_interrupt_after_return	Zend/tests/try/finally_interrupt_after_return.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_try_finally_interrupt_after_return_generator	Zend/tests/try/finally_interrupt_after_return_generator.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_try_finally_interrupt_after_return_nested	Zend/tests/try/finally_interrupt_after_return_nested.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_type_coercion_float_to_int_dval_to_lval_32	Zend/tests/type_coercion/float_to_int/dval_to_lval_32.phpt	skips on the C build: for machines with 32-bit longs
+Zend_tests_type_coercion_float_to_int_explicit_casts_should_not_warn_32bit	Zend/tests/type_coercion/float_to_int/explicit_casts_should_not_warn_32bit.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_type_coercion_float_to_int_warning_float_does_not_fit_zend_long_strings_32bit	Zend/tests/type_coercion/float_to_int/warning_float_does_not_fit_zend_long_strings_32bit.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_type_declarations_scalar_return_basic	Zend/tests/type_declarations/scalar_return_basic.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_type_declarations_scalar_strict	Zend/tests/type_declarations/scalar_strict.phpt	skips on the C build: this test is for 32bit platform only
+Zend_tests_type_declarations_typed_properties_095	Zend/tests/type_declarations/typed_properties_095.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_type_declarations_union_types_inheritance_internal	Zend/tests/type_declarations/union_types/inheritance_internal.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_type_declarations_union_types_internal_trait_use_typed_union	Zend/tests/type_declarations/union_types/internal_trait_use_typed_union.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_vm_interrupt_rearm	Zend/tests/vm_interrupt_rearm.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_zend_alloc_realloc_shrink_boundary	Zend/tests/zend_alloc_realloc_shrink_boundary.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_zend_ini_gh11876	Zend/tests/zend_ini/gh11876.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_zend_ini_zend_ini_parse_quantity	Zend/tests/zend_ini/zend_ini_parse_quantity.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_zend_ini_zend_ini_parse_quantity_binary_prefixes	Zend/tests/zend_ini/zend_ini_parse_quantity_binary_prefixes.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_zend_ini_zend_ini_parse_quantity_error	Zend/tests/zend_ini/zend_ini_parse_quantity_error.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_zend_ini_zend_ini_parse_quantity_hex_prefixes	Zend/tests/zend_ini/zend_ini_parse_quantity_hex_prefixes.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_zend_ini_zend_ini_parse_quantity_ini_set_error	Zend/tests/zend_ini/zend_ini_parse_quantity_ini_set_error.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_zend_ini_zend_ini_parse_quantity_ini_setting_error	Zend/tests/zend_ini/zend_ini_parse_quantity_ini_setting_error.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_zend_ini_zend_ini_parse_quantity_octal_prefixes	Zend/tests/zend_ini/zend_ini_parse_quantity_octal_prefixes.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_zend_ini_zend_ini_parse_quantity_overflow	Zend/tests/zend_ini/zend_ini_parse_quantity_overflow.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_zend_ini_zend_ini_parse_quantity_zero	Zend/tests/zend_ini/zend_ini_parse_quantity_zero.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_zend_ini_zend_ini_parse_uquantity_overflow	Zend/tests/zend_ini/zend_ini_parse_uquantity_overflow.phpt	needs an extension that the program does not have: zend_test
+Zend_tests_zend_mm_chunk_alloc_mmap_failure	Zend/tests/zend_mm_chunk_alloc_mmap_failure.phpt	needs an extension that the program does not have: posix
+Zend_tests_zend_signed_multiply_32bit	Zend/tests/zend_signed_multiply-32bit.phpt	skips on the C build: Running on 64-bit target
+ext_bcmath_tests_number_construct_32bit	ext/bcmath/tests/number/construct_32bit.phpt	skips on the C build: only 32 bit
+ext_calendar_tests_bug53574_1	ext/calendar/tests/bug53574_1.phpt	skips on the C build: this test is for 32bit platform only
+ext_calendar_tests_bug55797_1	ext/calendar/tests/bug55797_1.phpt	skips on the C build: this test is for 32bit platform only
+ext_calendar_tests_bug80185_32bit	ext/calendar/tests/bug80185_32bit.phpt	skips on the C build: for 32bit platforms only
+ext_calendar_tests_easter_date_32bit	ext/calendar/tests/easter_date_32bit.phpt	skips on the C build: 32-bit only
+ext_calendar_tests_easter_date_checks_upper_bound_32bit	ext/calendar/tests/easter_date_checks_upper_bound_32bit.phpt	skips on the C build: 32-bit only
+ext_calendar_tests_jdtogregorian_overflow	ext/calendar/tests/jdtogregorian_overflow.phpt	skips on the C build: this test is for 32bit platforms only
+ext_ctype_tests_lc_ctype_inheritance	ext/ctype/tests/lc_ctype_inheritance.phpt	skips on the C build: requires de_DE locale
+ext_date_tests_009_win32	ext/date/tests/009_win32.phpt	skips on the C build: only windows test.
+ext_date_tests_GHSA_gr4f_wgx5_jpfv	ext/date/tests/GHSA-gr4f-wgx5-jpfv.phpt	needs php-cgi, another executable
+ext_date_tests_bug_gh11600	ext/date/tests/bug-gh11600.phpt	needs an extension that the program does not have: intl
+ext_date_tests_bug36988	ext/date/tests/bug36988.phpt	skips on the C build: this test is for 32-bit only
+ext_date_tests_bug41523	ext/date/tests/bug41523.phpt	skips on the C build: 32-bit only
+ext_date_tests_bug52062	ext/date/tests/bug52062.phpt	skips on the C build: 32-bit only
+ext_date_tests_bug53437_var3	ext/date/tests/bug53437_var3.phpt	skips on the C build: 32 bit only
+ext_date_tests_bug65184	ext/date/tests/bug65184.phpt	skips on the C build: Test is valid for Windows
+ext_date_tests_createFromTimestamp_32bit	ext/date/tests/createFromTimestamp_32bit.phpt	skips on the C build: this test is for 32bit platform only
+ext_date_tests_gmdate_variation12	ext/date/tests/gmdate_variation12.phpt	skips on the C build: 32 bit only
+ext_date_tests_mktime_3	ext/date/tests/mktime-3.phpt	skips on the C build: 32-bit only
+ext_date_tests_strtotime_mysql	ext/date/tests/strtotime-mysql.phpt	skips on the C build: 32-bit only
+ext_date_tests_strtotime3	ext/date/tests/strtotime3.phpt	skips on the C build: 32-bit only
+ext_dom_tests_DOMDocument_loadHTMLfile_variation1	ext/dom/tests/DOMDocument_loadHTMLfile_variation1.phpt	skips on the C build: libxml >= 2.14 no longer has this non-standard warning
+ext_dom_tests_DOMDocument_loadXML_error1	ext/dom/tests/DOMDocument_loadXML_error1.phpt	skips on the C build: libxml2 test variant for version < 2.12
+ext_dom_tests_DOMDocument_loadXML_error2_gte2_11	ext/dom/tests/DOMDocument_loadXML_error2_gte2_11.phpt	skips on the C build: libxml2 test variant for version >= 2.11 && <= 2.12
+ext_dom_tests_DOMDocument_loadXML_error2_pre2_11	ext/dom/tests/DOMDocument_loadXML_error2_pre2_11.phpt	skips on the C build: libxml2 test variant for version < 2.11
+ext_dom_tests_DOMDocument_load_error1	ext/dom/tests/DOMDocument_load_error1.phpt	skips on the C build: libxml2 test variant for version < 2.12
+ext_dom_tests_DOMDocument_load_error2_gte2_11	ext/dom/tests/DOMDocument_load_error2_gte2_11.phpt	skips on the C build: libxml2 test variant for version >= 2.11 && <= 2.12
+ext_dom_tests_DOMDocument_load_error2_pre2_11	ext/dom/tests/DOMDocument_load_error2_pre2_11.phpt	skips on the C build: libxml2 test variant for version < 2.11
+ext_dom_tests_DOMDocument_saveHTMLFile_basic	ext/dom/tests/DOMDocument_saveHTMLFile_basic.phpt	skips on the C build: see https://gitlab.gnome.org/GNOME/libxml2/-/issues/756
+ext_dom_tests_DOMDocument_saveHTMLFile_formatOutput	ext/dom/tests/DOMDocument_saveHTMLFile_formatOutput.phpt	skips on the C build: see https://gitlab.gnome.org/GNOME/libxml2/-/issues/756
+ext_dom_tests_bug80268	ext/dom/tests/bug80268.phpt	skips on the C build: For libxml2 < 2.9.12 only
+ext_dom_tests_dom004	ext/dom/tests/dom004.phpt	skips on the C build: compress.zlib wrapper is not available
+ext_dom_tests_dom_xinclude	ext/dom/tests/dom_xinclude.phpt	skips on the C build: compress.zlib wrapper is not available
+ext_dom_tests_ghsa_p3x9_6h7p_cgfc_001	ext/dom/tests/ghsa-p3x9-6h7p-cgfc_001.phpt	skips on the C build: pcntl_fork() not available
+ext_dom_tests_ghsa_p3x9_6h7p_cgfc_002	ext/dom/tests/ghsa-p3x9-6h7p-cgfc_002.phpt	skips on the C build: pcntl_fork() not available
+ext_dom_tests_ghsa_p3x9_6h7p_cgfc_003	ext/dom/tests/ghsa-p3x9-6h7p-cgfc_003.phpt	skips on the C build: pcntl_fork() not available
+ext_dom_tests_libxml_global_state_entity_loader_bypass	ext/dom/tests/libxml_global_state_entity_loader_bypass.phpt	needs an extension that the program does not have: zend_test
+ext_dom_tests_modern_common_template_indirect_removal	ext/dom/tests/modern/common/template_indirect_removal.phpt	skips on the C build: only for debug build
+ext_dom_tests_modern_common_template_simplexml	ext/dom/tests/modern/common/template_simplexml.phpt	skips on the C build: only for debug build
+ext_dom_tests_modern_html_encoding_HTMLDocument_createFromFile_http_header	ext/dom/tests/modern/html/encoding/HTMLDocument_createFromFile_http_header.phpt	skips on the C build: pcntl_fork() not available
+ext_dom_tests_modern_html_encoding_HTMLDocument_override_encoding_incompatible_charset	ext/dom/tests/modern/html/encoding/HTMLDocument_override_encoding_incompatible_charset.phpt	needs an extension that the program does not have: iconv
+ext_dom_tests_parentnode_childnode_too_long_text	ext/dom/tests/parentnode_childnode_too_long_text.phpt	skips on the C build: resource-heavy test
+ext_filter_tests_001	ext/filter/tests/001.phpt	needs php-cgi, another executable
+ext_filter_tests_002	ext/filter/tests/002.phpt	needs php-cgi, another executable
+ext_filter_tests_003	ext/filter/tests/003.phpt	needs php-cgi, another executable
+ext_filter_tests_004	ext/filter/tests/004.phpt	needs php-cgi, another executable
+ext_filter_tests_005	ext/filter/tests/005.phpt	needs php-cgi, another executable
+ext_filter_tests_006	ext/filter/tests/006.phpt	needs php-cgi, another executable
+ext_filter_tests_007	ext/filter/tests/007.phpt	needs php-cgi, another executable
+ext_filter_tests_011	ext/filter/tests/011.phpt	needs php-cgi, another executable
+ext_filter_tests_035	ext/filter/tests/035.phpt	needs php-cgi, another executable
+ext_filter_tests_037	ext/filter/tests/037.phpt	needs php-cgi, another executable
+ext_filter_tests_040	ext/filter/tests/040.phpt	needs php-cgi, another executable
+ext_filter_tests_041	ext/filter/tests/041.phpt	needs php-cgi, another executable
+ext_filter_tests_bug42718_2	ext/filter/tests/bug42718-2.phpt	needs php-cgi, another executable
+ext_filter_tests_bug42718	ext/filter/tests/bug42718.phpt	needs php-cgi, another executable
+ext_filter_tests_bug49184	ext/filter/tests/bug49184.phpt	upstream expects it to fail (--XFAIL--)
+ext_filter_tests_bug67167_02	ext/filter/tests/bug67167.02.phpt	upstream expects it to fail (--XFAIL--)
+ext_filter_tests_oom_filter_default_encoded	ext/filter/tests/oom_filter_default_encoded.phpt	skips on the C build: php-cgi not available
+ext_filter_tests_oom_filter_input	ext/filter/tests/oom_filter_input.phpt	skips on the C build: php-cgi not available
+ext_filter_tests_oom_filter_input_array	ext/filter/tests/oom_filter_input_array.phpt	skips on the C build: php-cgi not available
+ext_filter_tests_throw_on_failure_filter_input_array_failure	ext/filter/tests/throw-on-failure/filter_input_array_failure.phpt	needs php-cgi, another executable
+ext_filter_tests_throw_on_failure_filter_input_failure	ext/filter/tests/throw-on-failure/filter_input_failure.phpt	needs php-cgi, another executable
+ext_filter_tests_throw_on_failure_filter_success	ext/filter/tests/throw-on-failure/filter_success.phpt	needs php-cgi, another executable
+ext_filter_tests_throw_on_failure_throw_and_null_error	ext/filter/tests/throw-on-failure/throw-and-null-error.phpt	needs php-cgi, another executable
+ext_hash_tests_gh16711_1	ext/hash/tests/gh16711_1.phpt	skips on the C build: mhash compatibility layer not available
+ext_hash_tests_gh16711_2	ext/hash/tests/gh16711_2.phpt	skips on the C build: mhash compatibility layer not available
+ext_hash_tests_gost_snefru_512mib	ext/hash/tests/gost_snefru_512mib.phpt	skips on the C build: resource-heavy test
+ext_hash_tests_hash_update_stream_basic_001	ext/hash/tests/hash_update_stream_basic_001.phpt	needs an extension that the program does not have: openssl
+ext_hash_tests_mhash_001	ext/hash/tests/mhash_001.phpt	skips on the C build: mhash compatibility layer not available
+ext_hash_tests_mhash_002	ext/hash/tests/mhash_002.phpt	skips on the C build: mhash compatibility layer not available
+ext_hash_tests_mhash_003	ext/hash/tests/mhash_003.phpt	skips on the C build: mhash compatibility layer not available
+ext_hash_tests_mhash_004	ext/hash/tests/mhash_004.phpt	skips on the C build: mhash compatibility layer not available
+ext_json_tests_bug41403	ext/json/tests/bug41403.phpt	skips on the C build: no de_DE locale
+ext_json_tests_bug42785	ext/json/tests/bug42785.phpt	skips on the C build: locale needed for this test is not supported on this platform
+ext_libxml_tests_bug51903	ext/libxml/tests/bug51903.phpt	skips on the C build: pcntl_fork() not available
+ext_libxml_tests_bug54138_2	ext/libxml/tests/bug54138_2.phpt	skips on the C build: this test is for LIBXML_BIGLINES being undefined
+ext_libxml_tests_bug61367_read	ext/libxml/tests/bug61367-read.phpt	skips on the C build: For libxml2 < 2.9.12 only
+ext_libxml_tests_bug69753_mb	ext/libxml/tests/bug69753-mb.phpt	skips on the C build: this test is for Windows platforms only
+ext_libxml_tests_bug69753	ext/libxml/tests/bug69753.phpt	skips on the C build: this test is for Windows platforms only
+ext_libxml_tests_bug76777	ext/libxml/tests/bug76777.phpt	skips on the C build: online test
+ext_libxml_tests_bug79191	ext/libxml/tests/bug79191.phpt	needs an extension that the program does not have: soap
+ext_libxml_tests_libxml_disable_entity_loader	ext/libxml/tests/libxml_disable_entity_loader.phpt	skips on the C build: For libxml2 < 2.9.12 only
+ext_mbstring_tests_bug43994	ext/mbstring/tests/bug43994.phpt	skips on the C build: mb_ereg() is not available in this build
+ext_mbstring_tests_bug63447_001	ext/mbstring/tests/bug63447_001.phpt	needs php-cgi, another executable
+ext_mbstring_tests_bug63447_002	ext/mbstring/tests/bug63447_002.phpt	needs php-cgi, another executable
+ext_mbstring_tests_bug63447_003	ext/mbstring/tests/bug63447_003.phpt	needs php-cgi, another executable
+ext_mbstring_tests_bug69151	ext/mbstring/tests/bug69151.phpt	skips on the C build: mbregex support not available
+ext_mbstring_tests_bug72164	ext/mbstring/tests/bug72164.phpt	skips on the C build: mbregex support not available
+ext_mbstring_tests_bug72399	ext/mbstring/tests/bug72399.phpt	skips on the C build: mbregex support not available
+ext_mbstring_tests_bug72402	ext/mbstring/tests/bug72402.phpt	skips on the C build: mbregex support not available
+ext_mbstring_tests_bug72691	ext/mbstring/tests/bug72691.phpt	skips on the C build: mbregex support not available
+ext_mbstring_tests_bug72693	ext/mbstring/tests/bug72693.phpt	skips on the C build: mbregex support not available
+ext_mbstring_tests_bug72694	ext/mbstring/tests/bug72694.phpt	skips on the C build: mbregex support not available
+ext_mbstring_tests_bug72710	ext/mbstring/tests/bug72710.phpt	skips on the C build: mbregex support not available
+ext_mbstring_tests_bug73532	ext/mbstring/tests/bug73532.phpt	skips on the C build: mbregex support not available
+ext_mbstring_tests_bug73646	ext/mbstring/tests/bug73646.phpt	skips on the C build: mbregex support not available
+ext_mbstring_tests_bug76999	ext/mbstring/tests/bug76999.phpt	skips on the C build: mb_regex_set_options() not available
+ext_mbstring_tests_bug77367	ext/mbstring/tests/bug77367.phpt	skips on the C build: mb_split() not available
+ext_mbstring_tests_bug77370	ext/mbstring/tests/bug77370.phpt	skips on the C build: mb_split() not available
+ext_mbstring_tests_bug77371	ext/mbstring/tests/bug77371.phpt	skips on the C build: mb_ereg() not available
+ext_mbstring_tests_bug77381	ext/mbstring/tests/bug77381.phpt	skips on the C build: mb_ereg() not available
+ext_mbstring_tests_bug77418	ext/mbstring/tests/bug77418.phpt	skips on the C build: mb_split() not available
+ext_mbstring_tests_bug77428	ext/mbstring/tests/bug77428.phpt	skips on the C build: mb_ereg_replace() not available
+ext_mbstring_tests_bug77514	ext/mbstring/tests/bug77514.phpt	skips on the C build: mb_ereg_replace() not available
+ext_mbstring_tests_bug78559	ext/mbstring/tests/bug78559.phpt	skips on the C build: mb_ereg() not available
+ext_mbstring_tests_bug78633	ext/mbstring/tests/bug78633.phpt	skips on the C build: mb_eregi function not available
+ext_mbstring_tests_empty_pattern	ext/mbstring/tests/empty_pattern.phpt	skips on the C build: mbregex support not available
+ext_mbstring_tests_gh13123	ext/mbstring/tests/gh13123.phpt	needs php-cgi, another executable
+ext_mbstring_tests_gh18901	ext/mbstring/tests/gh18901.phpt	skips on the C build: mb_split() not available
+ext_mbstring_tests_gh21036	ext/mbstring/tests/gh21036.phpt	skips on the C build: mb_ereg() not available
+ext_mbstring_tests_jit_returned_input_refcount	ext/mbstring/tests/jit_returned_input_refcount.phpt	needs an extension that the program does not have: opcache
+ext_mbstring_tests_mb_ereg_compat_01	ext/mbstring/tests/mb_ereg-compat-01.phpt	skips on the C build: mb_ereg() is not available in this build
+ext_mbstring_tests_mb_ereg_compat_02	ext/mbstring/tests/mb_ereg-compat-02.phpt	skips on the C build: mb_ereg() is not available in this build
+ext_mbstring_tests_mb_ereg	ext/mbstring/tests/mb_ereg.phpt	skips on the C build: mb_ereg() is not available in this build
+ext_mbstring_tests_mb_ereg1	ext/mbstring/tests/mb_ereg1.phpt	skips on the C build without a message: needs mbregex
+ext_mbstring_tests_mb_ereg2	ext/mbstring/tests/mb_ereg2.phpt	skips on the C build: mb_ereg() not available
+ext_mbstring_tests_mb_ereg_basic	ext/mbstring/tests/mb_ereg_basic.phpt	skips on the C build: mb_ereg() is not available in this build
+ext_mbstring_tests_mb_ereg_dupnames	ext/mbstring/tests/mb_ereg_dupnames.phpt	skips on the C build: mb_ereg() is not available in this build
+ext_mbstring_tests_mb_ereg_match_basic	ext/mbstring/tests/mb_ereg_match_basic.phpt	skips on the C build: mb_ereg_match() is not available in this build
+ext_mbstring_tests_mb_ereg_named_subpatterns	ext/mbstring/tests/mb_ereg_named_subpatterns.phpt	skips on the C build: mb_ereg() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_compat_01	ext/mbstring/tests/mb_ereg_replace-compat-01.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_compat_02	ext/mbstring/tests/mb_ereg_replace-compat-02.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_compat_03	ext/mbstring/tests/mb_ereg_replace-compat-03.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_compat_04	ext/mbstring/tests/mb_ereg_replace-compat-04.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_compat_05	ext/mbstring/tests/mb_ereg_replace-compat-05.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_compat_06	ext/mbstring/tests/mb_ereg_replace-compat-06.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_compat_07	ext/mbstring/tests/mb_ereg_replace-compat-07.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_compat_08	ext/mbstring/tests/mb_ereg_replace-compat-08.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_compat_09	ext/mbstring/tests/mb_ereg_replace-compat-09.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_compat_10	ext/mbstring/tests/mb_ereg_replace-compat-10.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_compat_11	ext/mbstring/tests/mb_ereg_replace-compat-11.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_compat_12	ext/mbstring/tests/mb_ereg_replace-compat-12.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_compat_13	ext/mbstring/tests/mb_ereg_replace-compat-13.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace	ext/mbstring/tests/mb_ereg_replace.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_basic	ext/mbstring/tests/mb_ereg_replace_basic.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_callback	ext/mbstring/tests/mb_ereg_replace_callback.phpt	skips on the C build: mb_ereg_replace_callback() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_kname_unterminated_nul	ext/mbstring/tests/mb_ereg_replace_kname_unterminated_nul.phpt	skips on the C build: mbregex support not available
+ext_mbstring_tests_mb_ereg_replace_named_subpatterns	ext/mbstring/tests/mb_ereg_replace_named_subpatterns.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_replace_variation1	ext/mbstring/tests/mb_ereg_replace_variation1.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_mb_ereg_search	ext/mbstring/tests/mb_ereg_search.phpt	skips on the C build: mb_ereg_search() is not available in this build
+ext_mbstring_tests_mb_ereg_search_invalid_pattern	ext/mbstring/tests/mb_ereg_search_invalid_pattern.phpt	skips on the C build: requires mbregex
+ext_mbstring_tests_mb_ereg_search_named_subpatterns_1	ext/mbstring/tests/mb_ereg_search_named_subpatterns_1.phpt	skips on the C build: mb_ereg_search() is not available in this build
+ext_mbstring_tests_mb_ereg_search_named_subpatterns_2	ext/mbstring/tests/mb_ereg_search_named_subpatterns_2.phpt	skips on the C build: mb_ereg_search() is not available in this build
+ext_mbstring_tests_mb_ereg_search_pos	ext/mbstring/tests/mb_ereg_search_pos.phpt	skips on the C build: mb_regex_encoding() is not defined
+ext_mbstring_tests_mb_ereg_search_regs	ext/mbstring/tests/mb_ereg_search_regs.phpt	skips on the C build: mb_ereg_search_regs() not available
+ext_mbstring_tests_mb_ereg_search_setpos	ext/mbstring/tests/mb_ereg_search_setpos.phpt	skips on the C build: mb_regex_encoding() is not defined
+ext_mbstring_tests_mb_ereg_search_syntax	ext/mbstring/tests/mb_ereg_search_syntax.phpt	skips on the C build: mb_ereg_search() is not defined
+ext_mbstring_tests_mb_ereg_search_xxx	ext/mbstring/tests/mb_ereg_search_xxx.phpt	skips on the C build without a message: needs mbregex
+ext_mbstring_tests_mb_ereg_variation3	ext/mbstring/tests/mb_ereg_variation3.phpt	skips on the C build: mb_ereg() is not available in this build
+ext_mbstring_tests_mb_ereg_variation4	ext/mbstring/tests/mb_ereg_variation4.phpt	skips on the C build: mb_ereg() is not available in this build
+ext_mbstring_tests_mb_ereg_variation5	ext/mbstring/tests/mb_ereg_variation5.phpt	skips on the C build: mb_ereg() is not available in this build
+ext_mbstring_tests_mb_ereg_variation6	ext/mbstring/tests/mb_ereg_variation6.phpt	skips on the C build: mb_ereg() is not available in this build
+ext_mbstring_tests_mb_ereg_variation7	ext/mbstring/tests/mb_ereg_variation7.phpt	skips on the C build: mb_ereg() is not available in this build
+ext_mbstring_tests_mb_eregi	ext/mbstring/tests/mb_eregi.phpt	skips on the C build: mb_eregi() not available
+ext_mbstring_tests_mb_eregi_replace	ext/mbstring/tests/mb_eregi_replace.phpt	skips on the C build: mb_eregi_replace() is not available in this build
+ext_mbstring_tests_mb_http_input	ext/mbstring/tests/mb_http_input.phpt	needs php-cgi, another executable
+ext_mbstring_tests_mb_http_input_multi_post	ext/mbstring/tests/mb_http_input_multi_post.phpt	needs php-cgi, another executable
+ext_mbstring_tests_mb_http_input_pass	ext/mbstring/tests/mb_http_input_pass.phpt	needs php-cgi, another executable
+ext_mbstring_tests_mb_regex_encoding_basic	ext/mbstring/tests/mb_regex_encoding_basic.phpt	skips on the C build: mb_regex_encoding() is not available in this build
+ext_mbstring_tests_mb_regex_encoding_error2	ext/mbstring/tests/mb_regex_encoding_error2.phpt	skips on the C build: mb_regex_encoding() is not available in this build
+ext_mbstring_tests_mb_regex_encoding_variation2	ext/mbstring/tests/mb_regex_encoding_variation2.phpt	skips on the C build: mb_regex_encoding() is not available in this build
+ext_mbstring_tests_mb_regex_set_options	ext/mbstring/tests/mb_regex_set_options.phpt	skips on the C build without a message: needs mbregex
+ext_mbstring_tests_mb_rfc1867_getword_overread	ext/mbstring/tests/mb_rfc1867_getword_overread.phpt	needs php-cgi, another executable
+ext_mbstring_tests_mb_split_compat_01	ext/mbstring/tests/mb_split-compat-01.phpt	skips on the C build: mb_split() is not available in this build
+ext_mbstring_tests_mb_split	ext/mbstring/tests/mb_split.phpt	skips on the C build: mb_split() is not available in this build
+ext_mbstring_tests_mb_split_empty_match	ext/mbstring/tests/mb_split_empty_match.phpt	skips on the C build: mb_split() is not available in this build
+ext_mbstring_tests_mbregex_stack_limit	ext/mbstring/tests/mbregex_stack_limit.phpt	skips on the C build: mb_ereg not available
+ext_mbstring_tests_mbregex_stack_limit2	ext/mbstring/tests/mbregex_stack_limit2.phpt	needs an extension that the program does not have: iconv
+ext_mbstring_tests_oom_mb_ereg_replace	ext/mbstring/tests/oom_mb_ereg_replace.phpt	skips on the C build: mbregex support unavailable
+ext_mbstring_tests_oom_mb_eregi_replace	ext/mbstring/tests/oom_mb_eregi_replace.phpt	skips on the C build: mbregex support unavailable
+ext_mbstring_tests_oom_mb_split	ext/mbstring/tests/oom_mb_split.phpt	skips on the C build: mbregex support unavailable
+ext_mbstring_tests_php_gr_jp_10830	ext/mbstring/tests/php_gr_jp_10830.phpt	skips on the C build: mb_ereg() is not available in this build
+ext_mbstring_tests_php_gr_jp_dev_884_1	ext/mbstring/tests/php_gr_jp_dev_884-1.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_php_gr_jp_dev_884_2	ext/mbstring/tests/php_gr_jp_dev_884-2.phpt	skips on the C build: mb_ereg_replace() is not available in this build
+ext_mbstring_tests_retry_limit	ext/mbstring/tests/retry_limit.phpt	skips on the C build: mb_ereg not available
+ext_mbstring_tests_retry_limit_negative	ext/mbstring/tests/retry_limit_negative.phpt	skips on the C build: mb_ereg not available
+ext_pcre_tests_bug70345_old	ext/pcre/tests/bug70345_old.phpt	skips on the C build: new pcre version
+ext_pcre_tests_bug72463_2	ext/pcre/tests/bug72463_2.phpt	skips on the C build: windows only
+ext_pcre_tests_bug76909	ext/pcre/tests/bug76909.phpt	skips on the C build: JIT is disabled
+ext_pcre_tests_bug78272	ext/pcre/tests/bug78272.phpt	needs an extension that the program does not have: pcntl
+ext_pcre_tests_check_jit_enabled	ext/pcre/tests/check_jit_enabled.phpt	skips on the C build: no jit built
+ext_pcre_tests_ctype_back_to_c	ext/pcre/tests/ctype_back_to_c.phpt	skips on the C build: requires de_DE locale
+ext_pcre_tests_errors05	ext/pcre/tests/errors05.phpt	skips on the C build: no jit built
+ext_pcre_tests_gh11374	ext/pcre/tests/gh11374.phpt	needs an extension that the program does not have: zend_test
+ext_pcre_tests_grep2	ext/pcre/tests/grep2.phpt	skips on the C build: no pcre jit support
+ext_pcre_tests_locales	ext/pcre/tests/locales.phpt	skips on the C build: pt locale not available
+ext_pcre_tests_no_jit_bug70110	ext/pcre/tests/no_jit_bug70110.phpt	skips on the C build: pcre jit support required
+ext_pcre_tests_preg_match_error3	ext/pcre/tests/preg_match_error3.phpt	skips on the C build: no jit built
+ext_random_tests_03_randomizer_methods_nextInt_64_engine_on_32_platform	ext/random/tests/03_randomizer/methods/nextInt_64_engine_on_32_platform.phpt	skips on the C build: 32-bit only
+ext_reflection_tests_ReflectionConstant_dump	ext/reflection/tests/ReflectionConstant_dump.phpt	needs an extension that the program does not have: zend_test
+ext_reflection_tests_ReflectionConstant_getName	ext/reflection/tests/ReflectionConstant_getName.phpt	needs an extension that the program does not have: zend_test
+ext_reflection_tests_ReflectionConstant_getValue	ext/reflection/tests/ReflectionConstant_getValue.phpt	needs an extension that the program does not have: zend_test
+ext_reflection_tests_ReflectionConstant_isDeprecated	ext/reflection/tests/ReflectionConstant_isDeprecated.phpt	needs an extension that the program does not have: zend_test
+ext_reflection_tests_ReflectionZendExtension	ext/reflection/tests/ReflectionZendExtension.phpt	needs an extension that the program does not have: opcache
+ext_reflection_tests_ReflectionZendExtension_error	ext/reflection/tests/ReflectionZendExtension_error.phpt	needs an extension that the program does not have: opcache
+ext_reflection_tests_internal_property_union_type	ext/reflection/tests/internal_property_union_type.phpt	needs an extension that the program does not have: zend_test
+ext_reflection_tests_internal_static_property	ext/reflection/tests/internal_static_property.phpt	needs an extension that the program does not have: zend_test
+ext_session_tests_GHSA_8mvj_9vcm_2r68_cookie	ext/session/tests/GHSA-8mvj-9vcm-2r68-cookie.phpt	needs php-cgi, another executable
+ext_session_tests_bug71974	ext/session/tests/bug71974.phpt	needs php-cgi, another executable
+ext_session_tests_bug72940	ext/session/tests/bug72940.phpt	needs php-cgi, another executable
+ext_session_tests_bug79221	ext/session/tests/bug79221.phpt	needs php-cgi, another executable
+ext_session_tests_bug80774	ext/session/tests/bug80774.phpt	needs php-cgi, another executable
+ext_session_tests_gh9200	ext/session/tests/gh9200.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867	ext/session/tests/rfc1867.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_cleanup	ext/session/tests/rfc1867_cleanup.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_disabled	ext/session/tests/rfc1867_disabled.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_disabled_2	ext/session/tests/rfc1867_disabled_2.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_incomplete_class_reserved_props	ext/session/tests/rfc1867_incomplete_class_reserved_props.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_inter	ext/session/tests/rfc1867_inter.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_no_name	ext/session/tests/rfc1867_no_name.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_no_user_code	ext/session/tests/rfc1867_no_user_code.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_sid_cookie	ext/session/tests/rfc1867_sid_cookie.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_sid_get	ext/session/tests/rfc1867_sid_get.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_sid_get_2	ext/session/tests/rfc1867_sid_get_2.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_sid_invalid	ext/session/tests/rfc1867_sid_invalid.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_sid_only_cookie	ext/session/tests/rfc1867_sid_only_cookie.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_sid_only_cookie_2	ext/session/tests/rfc1867_sid_only_cookie_2.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_sid_post	ext/session/tests/rfc1867_sid_post.phpt	needs php-cgi, another executable
+ext_session_tests_rfc1867_sid_post_use_only_cookies	ext/session/tests/rfc1867_sid_post_use_only_cookies.phpt	needs php-cgi, another executable
+ext_session_tests_session_regenerate_id_cookie	ext/session/tests/session_regenerate_id_cookie.phpt	its --SKIPIF-- needs a file of the tests of a part that the program does not have (sapi/cgi, ext/dl_test)
+ext_session_tests_session_start_partitioned_headers	ext/session/tests/session_start_partitioned_headers.phpt	needs php-cgi, another executable
+ext_session_tests_user_session_module_bug71162	ext/session/tests/user_session_module/bug71162.phpt	upstream expects it to fail (--XFAIL--)
+ext_simplexml_tests_gh17153	ext/simplexml/tests/gh17153.phpt	needs an extension that the program does not have: xsl
+ext_simplexml_tests_libxml_global_state_entity_loader_bypass	ext/simplexml/tests/libxml_global_state_entity_loader_bypass.phpt	needs an extension that the program does not have: zend_test
+ext_spl_tests_ArrayObject_gh10519	ext/spl/tests/ArrayObject/gh10519.phpt	upstream expects it to fail (--XFAIL--)
+ext_spl_tests_DirectoryIterator_getGroup_basic	ext/spl/tests/DirectoryIterator_getGroup_basic.phpt	needs an extension that the program does not have: posix
+ext_spl_tests_DirectoryIterator_getOwner_basic	ext/spl/tests/DirectoryIterator_getOwner_basic.phpt	needs an extension that the program does not have: posix
+ext_spl_tests_SplFileInfo_getExtension_basic_win32	ext/spl/tests/SplFileInfo_getExtension_basic-win32.phpt	skips on the C build: only for Windows
+ext_spl_tests_dit_001_noglob	ext/spl/tests/dit_001_noglob.phpt	skips on the C build: GLOB_ERR defined
+ext_spl_tests_gh14687	ext/spl/tests/gh14687.phpt	needs an extension that the program does not have: phar
+ext_spl_tests_gh17225	ext/spl/tests/gh17225.phpt	needs an extension that the program does not have: phar
+ext_standard_tests_GHSA_96wq_48vp_hh57	ext/standard/tests/GHSA-96wq-48vp-hh57.phpt	skips on the C build: resource-heavy test
+ext_standard_tests_array_array_product_objects_operation_no_cast	ext/standard/tests/array/array_product_objects_operation_no_cast.phpt	needs an extension that the program does not have: zend_test
+ext_standard_tests_array_array_product_variation6	ext/standard/tests/array/array_product_variation6.phpt	needs an extension that the program does not have: gmp
+ext_standard_tests_array_array_sum_objects_operation_no_cast	ext/standard/tests/array/array_sum_objects_operation_no_cast.phpt	needs an extension that the program does not have: zend_test
+ext_standard_tests_array_array_sum_objects_operation_no_cast_FFI	ext/standard/tests/array/array_sum_objects_operation_no_cast_FFI.phpt	needs an extension that the program does not have: ffi
+ext_standard_tests_array_array_sum_variation9	ext/standard/tests/array/array_sum_variation9.phpt	needs an extension that the program does not have: gmp
+ext_standard_tests_array_array_values_variation	ext/standard/tests/array/array_values_variation.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_array_bug35014	ext/standard/tests/array/bug35014.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_array_end	ext/standard/tests/array/end.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_array_range_bug41121	ext/standard/tests/array/range/bug41121.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_array_range_range_variation1	ext/standard/tests/array/range/range_variation1.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_array_sort_locale_sort	ext/standard/tests/array/sort/locale_sort.phpt	skips on the C build: setlocale() failed
+ext_standard_tests_array_sort_natcasesort_variation3	ext/standard/tests/array/sort/natcasesort_variation3.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_array_sort_rsort_variation3	ext/standard/tests/array/sort/rsort_variation3.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_bug81727	ext/standard/tests/bug81727.phpt	needs php-cgi, another executable
+ext_standard_tests_dir_bug72625	ext/standard/tests/dir/bug72625.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_bug73877	ext/standard/tests/dir/bug73877.phpt	skips on the C build: no reason given
+ext_standard_tests_dir_bug78220	ext/standard/tests/dir/bug78220.phpt	skips on the C build: this test is for Windows platforms only
+ext_standard_tests_dir_bug80960	ext/standard/tests/dir/bug80960.phpt	skips on the C build: for Windows only
+ext_standard_tests_dir_chdir_basic_win32_mb	ext/standard/tests/dir/chdir_basic-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_chdir_error2_win32_mb	ext/standard/tests/dir/chdir_error2-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_chdir_variation2_win32_mb	ext/standard/tests/dir/chdir_variation2-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_closedir_basic_win32_mb	ext/standard/tests/dir/closedir_basic-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_closedir_variation2_win32_mb	ext/standard/tests/dir/closedir_variation2-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_dir_basic_win32_mb	ext/standard/tests/dir/dir_basic-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_dir_bug73971	ext/standard/tests/dir/dir_bug73971.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_dir_variation4_win32_mb	ext/standard/tests/dir/dir_variation4-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_getcwd_basic_win32_mb	ext/standard/tests/dir/getcwd_basic-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_opendir_basic_win32_mb	ext/standard/tests/dir/opendir_basic-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_opendir_variation3_win32_mb	ext/standard/tests/dir/opendir_variation3-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_opendir_variation4_win32_mb	ext/standard/tests/dir/opendir_variation4-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_opendir_variation6_win32	ext/standard/tests/dir/opendir_variation6-win32.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_readdir_basic_win32_mb	ext/standard/tests/dir/readdir_basic-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_readdir_variation2_win32_mb	ext/standard/tests/dir/readdir_variation2-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_readdir_variation3_win32_mb	ext/standard/tests/dir/readdir_variation3-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_readdir_variation4_win32_mb	ext/standard/tests/dir/readdir_variation4-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_readdir_variation6_win32_mb	ext/standard/tests/dir/readdir_variation6-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_rewinddir_basic_win32_mb	ext/standard/tests/dir/rewinddir_basic-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_rewinddir_variation2_win32_mb	ext/standard/tests/dir/rewinddir_variation2-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_scandir_basic_win32_mb	ext/standard/tests/dir/scandir_basic-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_scandir_variation10_win32_mb	ext/standard/tests/dir/scandir_variation10-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_scandir_variation4_win32_mb	ext/standard/tests/dir/scandir_variation4-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_scandir_variation8_win32_mb	ext/standard/tests/dir/scandir_variation8-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_dir_scandir_variation9_win32_mb	ext/standard/tests/dir/scandir_variation9-win32-mb.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_directory_directory_constants_win32	ext/standard/tests/directory/directory_constants-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_dns_checkdnsrr_basic	ext/standard/tests/dns/checkdnsrr_basic.phpt	skips on the C build: BIND test server is not running
+ext_standard_tests_dns_dns_get_record_basic	ext/standard/tests/dns/dns_get_record_basic.phpt	skips on the C build: BIND test server is not running
+ext_standard_tests_dns_dns_get_record_mx	ext/standard/tests/dns/dns_get_record_mx.phpt	skips on the C build: BIND test server is not running
+ext_standard_tests_dns_dns_get_record_nonexistent	ext/standard/tests/dns/dns_get_record_nonexistent.phpt	skips on the C build: BIND test server is not running
+ext_standard_tests_dns_dns_get_record_txt	ext/standard/tests/dns/dns_get_record_txt.phpt	skips on the C build: BIND test server is not running
+ext_standard_tests_dns_getmxrr_basic	ext/standard/tests/dns/getmxrr_basic.phpt	skips on the C build: BIND test server is not running
+ext_standard_tests_dns_getmxrr_multiple	ext/standard/tests/dns/getmxrr_multiple.phpt	skips on the C build: BIND test server is not running
+ext_standard_tests_file_001_win32_mb	ext/standard/tests/file/001-win32-mb.phpt	skips on the C build: only for Windows
+ext_standard_tests_file_001_win32	ext/standard/tests/file/001-win32.phpt	skips on the C build: only for Windows
+ext_standard_tests_file_005_variation_win32	ext/standard/tests/file/005_variation-win32.phpt	skips on the C build: Windows-only test
+ext_standard_tests_file_005_variation2_win32	ext/standard/tests/file/005_variation2-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_007_variation11_win32_mb	ext/standard/tests/file/007_variation11-win32-mb.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_file_007_variation11_win32	ext/standard/tests/file/007_variation11-win32.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_file_007_variation12_win32	ext/standard/tests/file/007_variation12-win32.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_file_007_variation13_win32	ext/standard/tests/file/007_variation13-win32.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_file_basename_win32	ext/standard/tests/file/basename-win32.phpt	skips on the C build: Windows only basename tests
+ext_standard_tests_file_basename_basic_win32	ext/standard/tests/file/basename_basic-win32.phpt	skips on the C build: Windows only basename tests
+ext_standard_tests_file_basename_bug66395_win32	ext/standard/tests/file/basename_bug66395-win32.phpt	skips on the C build: Windows only basename tests
+ext_standard_tests_file_basename_bug66395_variation2_win32	ext/standard/tests/file/basename_bug66395_variation2-win32.phpt	skips on the C build: Windows only basename tests
+ext_standard_tests_file_basename_variation1_win32	ext/standard/tests/file/basename_variation1-win32.phpt	skips on the C build: Windows only basename tests
+ext_standard_tests_file_basename_variation2_win32	ext/standard/tests/file/basename_variation2-win32.phpt	skips on the C build: Windows only basename tests
+ext_standard_tests_file_bug39367	ext/standard/tests/file/bug39367.phpt	writes files with fixed names in /tmp of the host: two runs at the same time disturb each other
+ext_standard_tests_file_bug41655_1_win32	ext/standard/tests/file/bug41655_1-win32.phpt	skips on the C build: only for Windows
+ext_standard_tests_file_bug41874	ext/standard/tests/file/bug41874.phpt	skips on the C build: windows only test
+ext_standard_tests_file_bug41874_1	ext/standard/tests/file/bug41874_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_bug41874_2	ext/standard/tests/file/bug41874_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_bug41874_3	ext/standard/tests/file/bug41874_3.phpt	skips on the C build: windows only test
+ext_standard_tests_file_bug43008	ext/standard/tests/file/bug43008.phpt	needs an extension that the program does not have: iconv
+ext_standard_tests_file_bug47517	ext/standard/tests/file/bug47517.phpt	skips on the C build: only for Windows
+ext_standard_tests_file_bug47767	ext/standard/tests/file/bug47767.phpt	skips on the C build: windows only test
+ext_standard_tests_file_bug52820	ext/standard/tests/file/bug52820.phpt	needs an extension that the program does not have: curl, zend_test
+ext_standard_tests_file_bug53241	ext/standard/tests/file/bug53241.phpt	needs an extension that the program does not have: curl
+ext_standard_tests_file_bug69442	ext/standard/tests/file/bug69442.phpt	upstream marks it as flaky (--FLAKY--)
+ext_standard_tests_file_bug72035	ext/standard/tests/file/bug72035.phpt	skips on the C build: windows only test
+ext_standard_tests_file_bug72330	ext/standard/tests/file/bug72330.phpt	depends on the locales of the host: needs a locale other than C.UTF-8
+ext_standard_tests_file_bug72666_variation2	ext/standard/tests/file/bug72666_variation2.phpt	skips on the C build: no posix_getgid()
+ext_standard_tests_file_bug74357	ext/standard/tests/file/bug74357.phpt	skips on the C build: no posix_getpwuid()
+ext_standard_tests_file_bug75679	ext/standard/tests/file/bug75679.phpt	depends on the path of the suite: the paths that it makes have a fixed length of 259 to 261 characters
+ext_standard_tests_file_bug77552	ext/standard/tests/file/bug77552.phpt	skips on the C build: windows only test
+ext_standard_tests_file_bug78241	ext/standard/tests/file/bug78241.phpt	skips on the C build: this test is for Windows platforms only
+ext_standard_tests_file_bug78386	ext/standard/tests/file/bug78386.phpt	skips on the C build: this test is for Windows platforms only
+ext_standard_tests_file_bug81223	ext/standard/tests/file/bug81223.phpt	skips on the C build: for Windows only
+ext_standard_tests_file_chmod_basic_win32_mb	ext/standard/tests/file/chmod_basic-win32-mb.phpt	skips on the C build: Windows only chmod test
+ext_standard_tests_file_chmod_basic_win32	ext/standard/tests/file/chmod_basic-win32.phpt	skips on the C build: Windows only chmod test
+ext_standard_tests_file_chmod_variation2_win32_mb	ext/standard/tests/file/chmod_variation2-win32-mb.phpt	skips on the C build: Windows only chmod test
+ext_standard_tests_file_chmod_variation2_win32	ext/standard/tests/file/chmod_variation2-win32.phpt	skips on the C build: Windows only chmod test
+ext_standard_tests_file_chown_user_name	ext/standard/tests/file/chown_user_name.phpt	skips on the C build: no posix_getpwuid()
+ext_standard_tests_file_chroot_001	ext/standard/tests/file/chroot_001.phpt	skips on the C build: Must be run as root
+ext_standard_tests_file_copy_variation12_win32	ext/standard/tests/file/copy_variation12-win32.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_file_copy_variation16_win32	ext/standard/tests/file/copy_variation16-win32.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_file_copy_variation2_win32_mb	ext/standard/tests/file/copy_variation2-win32-mb.phpt	skips on the C build: only run on Windows
+ext_standard_tests_file_copy_variation2_win32	ext/standard/tests/file/copy_variation2-win32.phpt	skips on the C build: only run on Windows
+ext_standard_tests_file_copy_variation3_win32	ext/standard/tests/file/copy_variation3-win32.phpt	skips on the C build: only run on Windows
+ext_standard_tests_file_copy_variation5_win32	ext/standard/tests/file/copy_variation5-win32.phpt	skips on the C build: only run on Windows
+ext_standard_tests_file_copy_variation6_win32	ext/standard/tests/file/copy_variation6-win32.phpt	skips on the C build: Only run on Windows
+ext_standard_tests_file_dirname_basic_win32	ext/standard/tests/file/dirname_basic-win32.phpt	skips on the C build: Only valid for Windows
+ext_standard_tests_file_dirname_no_path_normalization_win32	ext/standard/tests/file/dirname_no_path_normalization-win32.phpt	skips on the C build: Only valid for Windows
+ext_standard_tests_file_disk_free_space_error_win32	ext/standard/tests/file/disk_free_space_error-win32.phpt	skips on the C build: Valid only for Windows
+ext_standard_tests_file_disk_total_space_error_win32	ext/standard/tests/file/disk_total_space_error-win32.phpt	skips on the C build: Valid only for Windows
+ext_standard_tests_file_fflush_variation1_win32_mb	ext/standard/tests/file/fflush_variation1-win32-mb.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_fflush_variation1_win32	ext/standard/tests/file/fflush_variation1-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_fgets_socket_variation1	ext/standard/tests/file/fgets_socket_variation1.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_file_fgets_socket_variation2	ext/standard/tests/file/fgets_socket_variation2.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_file_fgets_variation4_win32_mb	ext/standard/tests/file/fgets_variation4-win32-mb.phpt	skips on the C build: only valid for Windows
+ext_standard_tests_file_fgets_variation4_win32	ext/standard/tests/file/fgets_variation4-win32.phpt	skips on the C build: only valid for Windows
+ext_standard_tests_file_fgets_variation6_win32	ext/standard/tests/file/fgets_variation6-win32.phpt	skips on the C build: only valid for Windows
+ext_standard_tests_file_file_get_contents_error_folder_win	ext/standard/tests/file/file_get_contents_error_folder-win.phpt	skips on the C build: - Windows only
+ext_standard_tests_file_file_get_contents_file_put_contents_5gb	ext/standard/tests/file/file_get_contents_file_put_contents_5gb.phpt	skips on the C build: resource-heavy test
+ext_standard_tests_file_file_get_contents_variation7_win32_mb	ext/standard/tests/file/file_get_contents_variation7-win32-mb.phpt	skips on the C build: Only run on Windows
+ext_standard_tests_file_file_get_contents_variation7_win32	ext/standard/tests/file/file_get_contents_variation7-win32.phpt	skips on the C build: Only run on Windows
+ext_standard_tests_file_file_get_contents_variation8_win32	ext/standard/tests/file/file_get_contents_variation8-win32.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_file_file_put_contents_variation7_win32	ext/standard/tests/file/file_put_contents_variation7-win32.phpt	skips on the C build: Only run on Windows
+ext_standard_tests_file_file_put_contents_variation8_win32	ext/standard/tests/file/file_put_contents_variation8-win32.phpt	skips on the C build: Only run on Windows
+ext_standard_tests_file_file_variation5_win32_mb	ext/standard/tests/file/file_variation5-win32-mb.phpt	skips on the C build: windows only test
+ext_standard_tests_file_file_variation5_win32	ext/standard/tests/file/file_variation5-win32.phpt	skips on the C build: windows only test
+ext_standard_tests_file_file_variation8_win32	ext/standard/tests/file/file_variation8-win32.phpt	skips on the C build: Only run on Windows
+ext_standard_tests_file_filesize_variation1_win32_mb	ext/standard/tests/file/filesize_variation1-win32-mb.phpt	skips on the C build: only valid for Windows
+ext_standard_tests_file_filesize_variation1_win32	ext/standard/tests/file/filesize_variation1-win32.phpt	skips on the C build: only valid for Windows
+ext_standard_tests_file_filesize_variation2_win32	ext/standard/tests/file/filesize_variation2-win32.phpt	skips on the C build: only valid for Windows
+ext_standard_tests_file_filesize_variation4_win32	ext/standard/tests/file/filesize_variation4-win32.phpt	skips on the C build: only valid for Windows
+ext_standard_tests_file_filetype_variation	ext/standard/tests/file/filetype_variation.phpt	skips on the C build: no posix_mkfifo()
+ext_standard_tests_file_filetype_variation3	ext/standard/tests/file/filetype_variation3.phpt	skips on the C build: /dev/ram0 not available
+ext_standard_tests_file_fopen_variation10_win32	ext/standard/tests/file/fopen_variation10-win32.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_file_fopen_variation11_win32	ext/standard/tests/file/fopen_variation11-win32.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_file_fopen_variation14_win32	ext/standard/tests/file/fopen_variation14-win32.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_file_fopen_variation15_win32	ext/standard/tests/file/fopen_variation15-win32.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_file_fread_socket_variation1	ext/standard/tests/file/fread_socket_variation1.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_file_fread_variation3_win32_mb	ext/standard/tests/file/fread_variation3-win32-mb.phpt	skips on the C build: ...only valid for Windows
+ext_standard_tests_file_fread_variation3_win32	ext/standard/tests/file/fread_variation3-win32.phpt	skips on the C build: ...only valid for Windows
+ext_standard_tests_file_fscanf_variation3	ext/standard/tests/file/fscanf_variation3.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_file_fscanf_variation33	ext/standard/tests/file/fscanf_variation33.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_file_fscanf_variation34	ext/standard/tests/file/fscanf_variation34.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_file_fscanf_variation39	ext/standard/tests/file/fscanf_variation39.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_file_fscanf_variation40	ext/standard/tests/file/fscanf_variation40.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_file_fscanf_variation55	ext/standard/tests/file/fscanf_variation55.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_file_fscanf_variation9	ext/standard/tests/file/fscanf_variation9.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_file_fseek_ftell_rewind_basic2_win32_mb	ext/standard/tests/file/fseek_ftell_rewind_basic2-win32-mb.phpt	skips on the C build: .. only valid for Windows
+ext_standard_tests_file_fseek_ftell_rewind_basic2_win32	ext/standard/tests/file/fseek_ftell_rewind_basic2-win32.phpt	skips on the C build: .. only valid for Windows
+ext_standard_tests_file_fseek_ftell_rewind_variation2_win32	ext/standard/tests/file/fseek_ftell_rewind_variation2-win32.phpt	skips on the C build: .. only valid for Windows
+ext_standard_tests_file_fseek_ftell_rewind_variation4_win32	ext/standard/tests/file/fseek_ftell_rewind_variation4-win32.phpt	skips on the C build: .. only valid for Windows
+ext_standard_tests_file_fseek_ftell_rewind_variation6_win32	ext/standard/tests/file/fseek_ftell_rewind_variation6-win32.phpt	skips on the C build: .. only valid for Windows
+ext_standard_tests_file_fseek_ftell_rewind_variation8_win32	ext/standard/tests/file/fseek_ftell_rewind_variation8-win32.phpt	skips on the C build: .. only valid for Windows
+ext_standard_tests_file_ftruncate_variation1_win32_mb	ext/standard/tests/file/ftruncate_variation1-win32-mb.phpt	skips on the C build: .. only valid for Windows
+ext_standard_tests_file_ftruncate_variation1_win32	ext/standard/tests/file/ftruncate_variation1-win32.phpt	skips on the C build: .. only valid for Windows
+ext_standard_tests_file_ftruncate_variation2_win32	ext/standard/tests/file/ftruncate_variation2-win32.phpt	skips on the C build: .. only valid for Windows
+ext_standard_tests_file_ftruncate_variation3_win32	ext/standard/tests/file/ftruncate_variation3-win32.phpt	skips on the C build: .. only valid for Windows
+ext_standard_tests_file_ftruncate_variation5_win32	ext/standard/tests/file/ftruncate_variation5-win32.phpt	skips on the C build: .. only valid for Windows
+ext_standard_tests_file_ftruncate_variation6_win32	ext/standard/tests/file/ftruncate_variation6-win32.phpt	skips on the C build: .. only valid for Windows
+ext_standard_tests_file_ftruncate_variation7_win32	ext/standard/tests/file/ftruncate_variation7-win32.phpt	skips on the C build: .. only valid for Windows
+ext_standard_tests_file_fwrite_basic_win32_mb	ext/standard/tests/file/fwrite_basic-win32-mb.phpt	skips on the C build: ...Valid for Windows only
+ext_standard_tests_file_fwrite_basic_win32	ext/standard/tests/file/fwrite_basic-win32.phpt	skips on the C build: ...Valid for Windows only
+ext_standard_tests_file_fwrite_variation1_win32_mb	ext/standard/tests/file/fwrite_variation1-win32-mb.phpt	skips on the C build: ...Not valid for Linux
+ext_standard_tests_file_fwrite_variation2_win32	ext/standard/tests/file/fwrite_variation2-win32.phpt	skips on the C build: ...Not valid for Linux
+ext_standard_tests_file_fwrite_variation3_win32	ext/standard/tests/file/fwrite_variation3-win32.phpt	skips on the C build: ...Not valid for Linux
+ext_standard_tests_file_fwrite_variation4_win32	ext/standard/tests/file/fwrite_variation4-win32.phpt	skips on the C build: ...Not valid for Linux
+ext_standard_tests_file_gh9227	ext/standard/tests/file/gh9227.phpt	skips on the C build: for Windows only
+ext_standard_tests_file_gh9441	ext/standard/tests/file/gh9441.phpt	needs php-cgi, another executable
+ext_standard_tests_file_ghsa_9f67_6fw4_hpfp_win32	ext/standard/tests/file/ghsa-9f67-6fw4-hpfp-win32.phpt	skips on the C build: Windows only
+ext_standard_tests_file_glob_error_002_win32	ext/standard/tests/file/glob_error_002-win32.phpt	skips on the C build: Only valid for Windows
+ext_standard_tests_file_glob_variation_win32_mb	ext/standard/tests/file/glob_variation-win32-mb.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_glob_variation_win32	ext/standard/tests/file/glob_variation-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_glob_variation6	ext/standard/tests/file/glob_variation6.phpt	skips on the C build: only valid directory on Windows
+ext_standard_tests_file_is_executable_basic_win32_mb	ext/standard/tests/file/is_executable_basic-win32-mb.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_is_executable_basic_win32	ext/standard/tests/file/is_executable_basic-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_is_readable_basic_win32_mb	ext/standard/tests/file/is_readable_basic-win32-mb.phpt	skips on the C build: only for Windows
+ext_standard_tests_file_is_readable_basic_win32	ext/standard/tests/file/is_readable_basic-win32.phpt	skips on the C build: only for Windows
+ext_standard_tests_file_is_uploaded_file_basic	ext/standard/tests/file/is_uploaded_file_basic.phpt	needs php-cgi, another executable
+ext_standard_tests_file_lchgrp_basic	ext/standard/tests/file/lchgrp_basic.phpt	skips on the C build: no posix_getgid()
+ext_standard_tests_file_lchown_basic	ext/standard/tests/file/lchown_basic.phpt	skips on the C build: no posix_getuid()
+ext_standard_tests_file_lchown_error	ext/standard/tests/file/lchown_error.phpt	skips on the C build: no posix_getuid()
+ext_standard_tests_file_link_win32	ext/standard/tests/file/link_win32.phpt	skips on the C build: windows only test
+ext_standard_tests_file_lstat_stat_variation6	ext/standard/tests/file/lstat_stat_variation6.phpt	depends on when the file system updates access times
+ext_standard_tests_file_mkdir_rmdir_variation_win32_mb	ext/standard/tests/file/mkdir_rmdir_variation-win32-mb.phpt	skips on the C build: only for Windows
+ext_standard_tests_file_mkdir_rmdir_variation_win32	ext/standard/tests/file/mkdir_rmdir_variation-win32.phpt	skips on the C build: only for Windows
+ext_standard_tests_file_mkdir_variation5_win32	ext/standard/tests/file/mkdir_variation5-win32.phpt	skips on the C build: Only valid for Windows
+ext_standard_tests_file_move_uploaded_file_basic	ext/standard/tests/file/move_uploaded_file_basic.phpt	needs php-cgi, another executable
+ext_standard_tests_file_parse_ini_file_variation6_win32_mb	ext/standard/tests/file/parse_ini_file_variation6-win32-mb.phpt	skips on the C build: Only run on Windows
+ext_standard_tests_file_parse_ini_file_variation6_win32	ext/standard/tests/file/parse_ini_file_variation6-win32.phpt	skips on the C build: Only run on Windows
+ext_standard_tests_file_pathinfo_basic1_win32	ext/standard/tests/file/pathinfo_basic1-win32.phpt	skips on the C build: Only valid for Windows
+ext_standard_tests_file_pathinfo_basic2_win32	ext/standard/tests/file/pathinfo_basic2-win32.phpt	skips on the C build: Only valid for Windows
+ext_standard_tests_file_popen_pclose_basic_win32_mb	ext/standard/tests/file/popen_pclose_basic-win32-mb.phpt	skips on the C build: Not Valid for Linux
+ext_standard_tests_file_popen_pclose_basic_win32	ext/standard/tests/file/popen_pclose_basic-win32.phpt	skips on the C build: Not Valid for Linux
+ext_standard_tests_file_popen_pclose_error_sunos	ext/standard/tests/file/popen_pclose_error-sunos.phpt	skips on the C build: Only valid for Sun Solaris
+ext_standard_tests_file_readfile_basic_win32	ext/standard/tests/file/readfile_basic-win32.phpt	skips on the C build: .. only on Windows
+ext_standard_tests_file_readfile_variation10_win32	ext/standard/tests/file/readfile_variation10-win32.phpt	skips on the C build: run only on Windows
+ext_standard_tests_file_readfile_variation8_win32_mb	ext/standard/tests/file/readfile_variation8-win32-mb.phpt	skips on the C build: Only valid for Windows
+ext_standard_tests_file_readfile_variation8_win32	ext/standard/tests/file/readfile_variation8-win32.phpt	skips on the C build: Only valid for Windows
+ext_standard_tests_file_readlink_realpath_basic2_win32	ext/standard/tests/file/readlink_realpath_basic2-win32.phpt	skips on the C build: only for Windows
+ext_standard_tests_file_readlink_realpath_error_win32	ext/standard/tests/file/readlink_realpath_error-win32.phpt	skips on the C build: only for Windows
+ext_standard_tests_file_readlink_realpath_variation1_win32	ext/standard/tests/file/readlink_realpath_variation1-win32.phpt	skips on the C build: only for Windows
+ext_standard_tests_file_readlink_realpath_variation2_win32	ext/standard/tests/file/readlink_realpath_variation2-win32.phpt	skips on the C build: only for Windows
+ext_standard_tests_file_realpath_basic_win32_mb	ext/standard/tests/file/realpath_basic-win32-mb.phpt	skips on the C build: only on Windows
+ext_standard_tests_file_realpath_basic_win32	ext/standard/tests/file/realpath_basic-win32.phpt	skips on the C build: only on Windows
+ext_standard_tests_file_realpath_cache_win32	ext/standard/tests/file/realpath_cache_win32.phpt	skips on the C build: only on Windows
+ext_standard_tests_file_realpath_variation_win32_mb	ext/standard/tests/file/realpath_variation-win32-mb.phpt	skips on the C build: only on Windows
+ext_standard_tests_file_realpath_variation_win32	ext/standard/tests/file/realpath_variation-win32.phpt	skips on the C build: only on Windows
+ext_standard_tests_file_rename_variation_win32	ext/standard/tests/file/rename_variation-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_rename_variation1_win32	ext/standard/tests/file/rename_variation1-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_rename_variation11_win32	ext/standard/tests/file/rename_variation11-win32.phpt	skips on the C build: Only valid for Windows
+ext_standard_tests_file_rename_variation12_win32	ext/standard/tests/file/rename_variation12-win32.phpt	skips on the C build: ..  for Windows
+ext_standard_tests_file_rename_variation13_win32	ext/standard/tests/file/rename_variation13-win32.phpt	skips on the C build: run only on Windows
+ext_standard_tests_file_rename_variation2_win32	ext/standard/tests/file/rename_variation2-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_rename_variation3_win32	ext/standard/tests/file/rename_variation3-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_rename_variation6_win32	ext/standard/tests/file/rename_variation6-win32.phpt	skips on the C build: ..  for Windows
+ext_standard_tests_file_rename_variation7_win32	ext/standard/tests/file/rename_variation7-win32.phpt	skips on the C build: .. for Windows
+ext_standard_tests_file_rename_variation8_win32	ext/standard/tests/file/rename_variation8-win32.phpt	skips on the C build: ..  for Windows
+ext_standard_tests_file_rmdir_variation3_win32	ext/standard/tests/file/rmdir_variation3-win32.phpt	skips on the C build: Only valid for Windows
+ext_standard_tests_file_stat_basic_win32_mb	ext/standard/tests/file/stat_basic-win32-mb.phpt	skips on the C build: .. valid only for Windows
+ext_standard_tests_file_stat_basic_win32	ext/standard/tests/file/stat_basic-win32.phpt	skips on the C build: .. valid only for Windows
+ext_standard_tests_file_stat_error_win32	ext/standard/tests/file/stat_error-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_stat_variation1_win32_mb	ext/standard/tests/file/stat_variation1-win32-mb.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_stat_variation1_win32	ext/standard/tests/file/stat_variation1-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_stat_variation2_win32	ext/standard/tests/file/stat_variation2-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_stat_variation3_win32	ext/standard/tests/file/stat_variation3-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_stat_variation4_win32	ext/standard/tests/file/stat_variation4-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_stat_variation5_win32	ext/standard/tests/file/stat_variation5-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_stat_variation6_win32	ext/standard/tests/file/stat_variation6-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_stat_variation7_win32	ext/standard/tests/file/stat_variation7-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_stat_variation8_win32	ext/standard/tests/file/stat_variation8-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_stream_002	ext/standard/tests/file/stream_002.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_file_stream_enclosed	ext/standard/tests/file/stream_enclosed.phpt	needs an extension that the program does not have: zend_test
+ext_standard_tests_file_tempnam_variation1_win32_mb	ext/standard/tests/file/tempnam_variation1-win32-mb.phpt	skips on the C build: Only valid for Windows
+ext_standard_tests_file_tempnam_variation1_win32	ext/standard/tests/file/tempnam_variation1-win32.phpt	skips on the C build: Only valid for Windows
+ext_standard_tests_file_tempnam_variation2_win32	ext/standard/tests/file/tempnam_variation2-win32.phpt	skips on the C build: Only valid for Windows
+ext_standard_tests_file_tempnam_variation3_win32	ext/standard/tests/file/tempnam_variation3-win32.phpt	skips on the C build: run only on Windows
+ext_standard_tests_file_tempnam_variation5_win32	ext/standard/tests/file/tempnam_variation5-win32.phpt	skips on the C build: Windows only
+ext_standard_tests_file_tempnam_variation6_win32	ext/standard/tests/file/tempnam_variation6-win32.phpt	skips on the C build: Windows Only
+ext_standard_tests_file_tempnam_variation7_win32	ext/standard/tests/file/tempnam_variation7-win32.phpt	skips on the C build: Only run on Windows
+ext_standard_tests_file_tempnam_variation8_win32	ext/standard/tests/file/tempnam_variation8-win32.phpt	skips on the C build: Only valid for Windows
+ext_standard_tests_file_touch_basic_win32_mb	ext/standard/tests/file/touch_basic-win32-mb.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_touch_basic_win32	ext/standard/tests/file/touch_basic-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_touch_variation5_win32	ext/standard/tests/file/touch_variation5-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_touch_variation5	ext/standard/tests/file/touch_variation5.phpt	depends on when the file system updates access times
+ext_standard_tests_file_touch_variation6_win32	ext/standard/tests/file/touch_variation6-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_unlink_error_win32_mb	ext/standard/tests/file/unlink_error-win32-mb.phpt	skips on the C build: .. only on Windows
+ext_standard_tests_file_unlink_error_win32	ext/standard/tests/file/unlink_error-win32.phpt	skips on the C build: .. only on Windows
+ext_standard_tests_file_unlink_variation1_win32_mb	ext/standard/tests/file/unlink_variation1-win32-mb.phpt	skips on the C build: only on Windows
+ext_standard_tests_file_unlink_variation1_win32	ext/standard/tests/file/unlink_variation1-win32.phpt	skips on the C build: only on Windows
+ext_standard_tests_file_unlink_variation8_win32	ext/standard/tests/file/unlink_variation8-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_unlink_variation9_win32	ext/standard/tests/file/unlink_variation9-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_file_windows_acls_bug44859	ext/standard/tests/file/windows_acls/bug44859.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_acls_bug44859_2	ext/standard/tests/file/windows_acls/bug44859_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_acls_bug44859_3	ext/standard/tests/file/windows_acls/bug44859_3.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_acls_bug44859_4	ext/standard/tests/file/windows_acls/bug44859_4.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_links_bug48746	ext/standard/tests/file/windows_links/bug48746.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_links_bug48746_1	ext/standard/tests/file/windows_links/bug48746_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_links_bug48746_2	ext/standard/tests/file/windows_links/bug48746_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_links_bug48746_3	ext/standard/tests/file/windows_links/bug48746_3.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_links_bug73962	ext/standard/tests/file/windows_links/bug73962.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_links_bug76335	ext/standard/tests/file/windows_links/bug76335.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_links_readlink_compat	ext/standard/tests/file/windows_links/readlink_compat.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_bug54028	ext/standard/tests/file/windows_mb_path/bug54028.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_bug54028_2	ext/standard/tests/file/windows_mb_path/bug54028_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_bug54977	ext/standard/tests/file/windows_mb_path/bug54977.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_bug61315	ext/standard/tests/file/windows_mb_path/bug61315.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_bug64506	ext/standard/tests/file/windows_mb_path/bug64506.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_bug64699	ext/standard/tests/file/windows_mb_path/bug64699.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_bug70903	ext/standard/tests/file/windows_mb_path/bug70903.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_bug71509	ext/standard/tests/file/windows_mb_path/bug71509.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_bug74923	ext/standard/tests/file/windows_mb_path/bug74923.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_bug75063_cp1251	ext/standard/tests/file/windows_mb_path/bug75063_cp1251.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_bug75063_utf8	ext/standard/tests/file/windows_mb_path/bug75063_utf8.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_recursive_it	ext/standard/tests/file/windows_mb_path/recursive_it.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_big5_0	ext/standard/tests/file/windows_mb_path/test_big5_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_big5_1	ext/standard/tests/file/windows_mb_path/test_big5_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_big5_2	ext/standard/tests/file/windows_mb_path/test_big5_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_big5_to_utf8_0	ext/standard/tests/file/windows_mb_path/test_big5_to_utf8_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_big5_to_utf8_1	ext/standard/tests/file/windows_mb_path/test_big5_to_utf8_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_big5_to_utf8_2	ext/standard/tests/file/windows_mb_path/test_big5_to_utf8_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1250_to_utf8_0	ext/standard/tests/file/windows_mb_path/test_cp1250_to_utf8_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1250_to_utf8_1	ext/standard/tests/file/windows_mb_path/test_cp1250_to_utf8_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1250_to_utf8_2	ext/standard/tests/file/windows_mb_path/test_cp1250_to_utf8_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1250_to_utf8_3	ext/standard/tests/file/windows_mb_path/test_cp1250_to_utf8_3.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1250_to_utf8_4	ext/standard/tests/file/windows_mb_path/test_cp1250_to_utf8_4.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1250_to_utf8_5	ext/standard/tests/file/windows_mb_path/test_cp1250_to_utf8_5.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1251_0	ext/standard/tests/file/windows_mb_path/test_cp1251_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1251_1	ext/standard/tests/file/windows_mb_path/test_cp1251_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1251_2	ext/standard/tests/file/windows_mb_path/test_cp1251_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1251_to_utf8_0	ext/standard/tests/file/windows_mb_path/test_cp1251_to_utf8_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1251_to_utf8_1	ext/standard/tests/file/windows_mb_path/test_cp1251_to_utf8_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1251_to_utf8_2	ext/standard/tests/file/windows_mb_path/test_cp1251_to_utf8_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1251_zend_multibyte_0	ext/standard/tests/file/windows_mb_path/test_cp1251_zend_multibyte_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1251_zend_multibyte_1	ext/standard/tests/file/windows_mb_path/test_cp1251_zend_multibyte_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1251_zend_multibyte_2	ext/standard/tests/file/windows_mb_path/test_cp1251_zend_multibyte_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1252_0	ext/standard/tests/file/windows_mb_path/test_cp1252_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1252_to_utf8_0	ext/standard/tests/file/windows_mb_path/test_cp1252_to_utf8_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1252_to_utf8_1	ext/standard/tests/file/windows_mb_path/test_cp1252_to_utf8_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1252_to_utf8_2	ext/standard/tests/file/windows_mb_path/test_cp1252_to_utf8_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1252_to_utf8_3	ext/standard/tests/file/windows_mb_path/test_cp1252_to_utf8_3.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1252_to_utf8_4	ext/standard/tests/file/windows_mb_path/test_cp1252_to_utf8_4.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1252_to_utf8_5	ext/standard/tests/file/windows_mb_path/test_cp1252_to_utf8_5.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1253_0	ext/standard/tests/file/windows_mb_path/test_cp1253_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1253_1	ext/standard/tests/file/windows_mb_path/test_cp1253_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1253_2	ext/standard/tests/file/windows_mb_path/test_cp1253_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1253_to_utf8_0	ext/standard/tests/file/windows_mb_path/test_cp1253_to_utf8_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1253_to_utf8_1	ext/standard/tests/file/windows_mb_path/test_cp1253_to_utf8_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1253_to_utf8_2	ext/standard/tests/file/windows_mb_path/test_cp1253_to_utf8_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1254_0	ext/standard/tests/file/windows_mb_path/test_cp1254_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1254_1	ext/standard/tests/file/windows_mb_path/test_cp1254_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1254_2	ext/standard/tests/file/windows_mb_path/test_cp1254_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1254_3	ext/standard/tests/file/windows_mb_path/test_cp1254_3.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1254_to_utf8_0	ext/standard/tests/file/windows_mb_path/test_cp1254_to_utf8_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1254_to_utf8_1	ext/standard/tests/file/windows_mb_path/test_cp1254_to_utf8_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1254_to_utf8_2	ext/standard/tests/file/windows_mb_path/test_cp1254_to_utf8_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1254_to_utf8_3	ext/standard/tests/file/windows_mb_path/test_cp1254_to_utf8_3.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1255_0	ext/standard/tests/file/windows_mb_path/test_cp1255_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1255_1	ext/standard/tests/file/windows_mb_path/test_cp1255_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1255_2	ext/standard/tests/file/windows_mb_path/test_cp1255_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1255_to_utf8_0	ext/standard/tests/file/windows_mb_path/test_cp1255_to_utf8_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1255_to_utf8_1	ext/standard/tests/file/windows_mb_path/test_cp1255_to_utf8_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1255_to_utf8_2	ext/standard/tests/file/windows_mb_path/test_cp1255_to_utf8_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1256_0	ext/standard/tests/file/windows_mb_path/test_cp1256_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1256_1	ext/standard/tests/file/windows_mb_path/test_cp1256_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1256_2	ext/standard/tests/file/windows_mb_path/test_cp1256_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1256_to_utf8_0	ext/standard/tests/file/windows_mb_path/test_cp1256_to_utf8_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1256_to_utf8_1	ext/standard/tests/file/windows_mb_path/test_cp1256_to_utf8_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp1256_to_utf8_2	ext/standard/tests/file/windows_mb_path/test_cp1256_to_utf8_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp874_0	ext/standard/tests/file/windows_mb_path/test_cp874_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp874_1	ext/standard/tests/file/windows_mb_path/test_cp874_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp874_to_utf8_0	ext/standard/tests/file/windows_mb_path/test_cp874_to_utf8_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp874_to_utf8_1	ext/standard/tests/file/windows_mb_path/test_cp874_to_utf8_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp932_0	ext/standard/tests/file/windows_mb_path/test_cp932_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp932_1	ext/standard/tests/file/windows_mb_path/test_cp932_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp932_2	ext/standard/tests/file/windows_mb_path/test_cp932_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp932_3	ext/standard/tests/file/windows_mb_path/test_cp932_3.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp932_to_utf8_0	ext/standard/tests/file/windows_mb_path/test_cp932_to_utf8_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp932_to_utf8_1	ext/standard/tests/file/windows_mb_path/test_cp932_to_utf8_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp932_to_utf8_2	ext/standard/tests/file/windows_mb_path/test_cp932_to_utf8_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp936_0	ext/standard/tests/file/windows_mb_path/test_cp936_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp936_1	ext/standard/tests/file/windows_mb_path/test_cp936_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp936_2	ext/standard/tests/file/windows_mb_path/test_cp936_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp936_to_utf8_0	ext/standard/tests/file/windows_mb_path/test_cp936_to_utf8_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp936_to_utf8_1	ext/standard/tests/file/windows_mb_path/test_cp936_to_utf8_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cp936_to_utf8_2	ext/standard/tests/file/windows_mb_path/test_cp936_to_utf8_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_cwd_mb_names	ext/standard/tests/file/windows_mb_path/test_cwd_mb_names.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_eucjp_to_utf8_0	ext/standard/tests/file/windows_mb_path/test_eucjp_to_utf8_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_eucjp_to_utf8_1	ext/standard/tests/file/windows_mb_path/test_eucjp_to_utf8_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_eucjp_to_utf8_2	ext/standard/tests/file/windows_mb_path/test_eucjp_to_utf8_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_kartuli_utf8_0	ext/standard/tests/file/windows_mb_path/test_kartuli_utf8_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_kartuli_utf8_1	ext/standard/tests/file/windows_mb_path/test_kartuli_utf8_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_kartuli_utf8_2	ext/standard/tests/file/windows_mb_path/test_kartuli_utf8_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_kartuli_utf8_3	ext/standard/tests/file/windows_mb_path/test_kartuli_utf8_3.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_long_path_0	ext/standard/tests/file/windows_mb_path/test_long_path_0.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_long_path_1	ext/standard/tests/file/windows_mb_path/test_long_path_1.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_long_path_2	ext/standard/tests/file/windows_mb_path/test_long_path_2.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_long_path_bug30730	ext/standard/tests/file/windows_mb_path/test_long_path_bug30730.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_long_path_bug70943	ext/standard/tests/file/windows_mb_path/test_long_path_bug70943.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_long_path_bug71103	ext/standard/tests/file/windows_mb_path/test_long_path_bug71103.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_long_path_mkdir	ext/standard/tests/file/windows_mb_path/test_long_path_mkdir.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_readdir_mb_names	ext/standard/tests/file/windows_mb_path/test_readdir_mb_names.phpt	skips on the C build: windows only test
+ext_standard_tests_file_windows_mb_path_test_rename_mb_names	ext/standard/tests/file/windows_mb_path/test_rename_mb_names.phpt	skips on the C build: windows only test
+ext_standard_tests_filters_bug81294	ext/standard/tests/filters/bug81294.phpt	needs an extension that the program does not have: zlib
+ext_standard_tests_filters_bug81302	ext/standard/tests/filters/bug81302.phpt	needs an extension that the program does not have: zlib
+ext_standard_tests_filters_filter_errors_zlib_inflate	ext/standard/tests/filters/filter_errors_zlib_inflate.phpt	skips on the C build: zlib.inflate not available
+ext_standard_tests_filters_gh13264	ext/standard/tests/filters/gh13264.phpt	skips on the C build: zlib.inflate not available
+ext_standard_tests_filters_gh25464	ext/standard/tests/filters/gh25464.phpt	needs an extension that the program does not have: zlib
+ext_standard_tests_general_functions_bug44295_win	ext/standard/tests/general_functions/bug44295-win.phpt	skips on the C build: Windows only
+ext_standard_tests_general_functions_bug60227_1	ext/standard/tests/general_functions/bug60227_1.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_bug60227_2	ext/standard/tests/general_functions/bug60227_2.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_bug60227_3	ext/standard/tests/general_functions/bug60227_3.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_bug60227_4	ext/standard/tests/general_functions/bug60227_4.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_bug69646	ext/standard/tests/general_functions/bug69646.phpt	skips on the C build: .. Windows only
+ext_standard_tests_general_functions_bug77638_1	ext/standard/tests/general_functions/bug77638_1.phpt	needs an extension that the program does not have: com_dotnet
+ext_standard_tests_general_functions_bug77638_2	ext/standard/tests/general_functions/bug77638_2.phpt	needs an extension that the program does not have: ffi
+ext_standard_tests_general_functions_bug78569	ext/standard/tests/general_functions/bug78569.phpt	skips on the C build: this test is for Windows platforms only
+ext_standard_tests_general_functions_dl_001	ext/standard/tests/general_functions/dl-001.phpt	its --SKIPIF-- needs a file of the tests of a part that the program does not have (sapi/cgi, ext/dl_test)
+ext_standard_tests_general_functions_dl_002	ext/standard/tests/general_functions/dl-002.phpt	its --SKIPIF-- needs a file of the tests of a part that the program does not have (sapi/cgi, ext/dl_test)
+ext_standard_tests_general_functions_dl_003	ext/standard/tests/general_functions/dl-003.phpt	its --SKIPIF-- needs a file of the tests of a part that the program does not have (sapi/cgi, ext/dl_test)
+ext_standard_tests_general_functions_dl_use_register_functions_directly	ext/standard/tests/general_functions/dl-use_register_functions_directly.phpt	its --SKIPIF-- needs a file of the tests of a part that the program does not have (sapi/cgi, ext/dl_test)
+ext_standard_tests_general_functions_escapeshellarg_basic_win32_mb	ext/standard/tests/general_functions/escapeshellarg_basic-win32-mb.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_general_functions_escapeshellarg_basic_win32	ext/standard/tests/general_functions/escapeshellarg_basic-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_general_functions_escapeshellarg_variation1_win32	ext/standard/tests/general_functions/escapeshellarg_variation1-win32.phpt	skips on the C build: .. only for Windows
+ext_standard_tests_general_functions_escapeshellcmd_win32	ext/standard/tests/general_functions/escapeshellcmd-win32.phpt	skips on the C build: ...Valid for Windows only
+ext_standard_tests_general_functions_getservbyname_basic	ext/standard/tests/general_functions/getservbyname_basic.phpt	reads /etc/services or /etc/protocols of the host
+ext_standard_tests_general_functions_getservbyport_basic	ext/standard/tests/general_functions/getservbyport_basic.phpt	reads /etc/services or /etc/protocols of the host
+ext_standard_tests_general_functions_getservbyport_variation1	ext/standard/tests/general_functions/getservbyport_variation1.phpt	reads /etc/services or /etc/protocols of the host
+ext_standard_tests_general_functions_gettype_settype_variation1	ext/standard/tests/general_functions/gettype_settype_variation1.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_general_functions_gettype_settype_variation2	ext/standard/tests/general_functions/gettype_settype_variation2.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_general_functions_gettype_settype_variation3	ext/standard/tests/general_functions/gettype_settype_variation3.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_general_functions_gettype_settype_variation4	ext/standard/tests/general_functions/gettype_settype_variation4.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_general_functions_gettype_settype_variation5	ext/standard/tests/general_functions/gettype_settype_variation5.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_general_functions_gettype_settype_variation6	ext/standard/tests/general_functions/gettype_settype_variation6.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_general_functions_gettype_settype_variation7	ext/standard/tests/general_functions/gettype_settype_variation7.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_general_functions_gettype_settype_variation8	ext/standard/tests/general_functions/gettype_settype_variation8.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_general_functions_gh17211	ext/standard/tests/general_functions/gh17211.phpt	needs an extension that the program does not have: zend_test
+ext_standard_tests_general_functions_gh21018	ext/standard/tests/general_functions/gh21018.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_gh9589	ext/standard/tests/general_functions/gh9589.phpt	needs an extension that the program does not have: dl_test
+ext_standard_tests_general_functions_ghsa_9fcc_425m_g385_001	ext/standard/tests/general_functions/ghsa-9fcc-425m-g385_001.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_general_functions_ghsa_9fcc_425m_g385_002	ext/standard/tests/general_functions/ghsa-9fcc-425m-g385_002.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_general_functions_ghsa_9fcc_425m_g385_003	ext/standard/tests/general_functions/ghsa-9fcc-425m-g385_003.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_general_functions_ghsa_m3cg_vcm6_v2vc_hang	ext/standard/tests/general_functions/ghsa-m3cg-vcm6-v2vc-hang.phpt	skips on the C build: zh_CN.GBK locale not available
+ext_standard_tests_general_functions_ghsa_pc52_254m_w9w7_1	ext/standard/tests/general_functions/ghsa-pc52-254m-w9w7_1.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_general_functions_ghsa_pc52_254m_w9w7_2	ext/standard/tests/general_functions/ghsa-pc52-254m-w9w7_2.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_general_functions_ghsa_pc52_254m_w9w7_3	ext/standard/tests/general_functions/ghsa-pc52-254m-w9w7_3.phpt	skips on the C build: Run only on Windows
+ext_standard_tests_general_functions_ghsa_wxf2_5vpc_9r32_bash	ext/standard/tests/general_functions/ghsa-wxf2-5vpc-9r32-bash.phpt	skips on the C build: zh_CN.GBK locale not available
+ext_standard_tests_general_functions_ghsa_wxf2_5vpc_9r32_bsd	ext/standard/tests/general_functions/ghsa-wxf2-5vpc-9r32-bsd.phpt	skips on the C build: ja_JP.eucJP locale not available
+ext_standard_tests_general_functions_ghsa_wxf2_5vpc_9r32_output	ext/standard/tests/general_functions/ghsa-wxf2-5vpc-9r32-output.phpt	skips on the C build: GBK locale not available
+ext_standard_tests_general_functions_ghsa_wxf2_5vpc_9r32_reverse_gb18030	ext/standard/tests/general_functions/ghsa-wxf2-5vpc-9r32-reverse-gb18030.phpt	skips on the C build: zh_CN.GB18030 locale not available
+ext_standard_tests_general_functions_ghsa_wxf2_5vpc_9r32_reverse	ext/standard/tests/general_functions/ghsa-wxf2-5vpc-9r32-reverse.phpt	skips on the C build: zh_CN.GBK locale not available
+ext_standard_tests_general_functions_ghsa_wxf2_5vpc_9r32_win32_dbcs	ext/standard/tests/general_functions/ghsa-wxf2-5vpc-9r32-win32-dbcs.phpt	skips on the C build: only for Windows
+ext_standard_tests_general_functions_ghsa_wxf2_5vpc_9r32_win32	ext/standard/tests/general_functions/ghsa-wxf2-5vpc-9r32-win32.phpt	skips on the C build: only for Windows
+ext_standard_tests_general_functions_ghsa_wxf2_5vpc_9r32	ext/standard/tests/general_functions/ghsa-wxf2-5vpc-9r32.phpt	skips on the C build: zh_CN.GBK locale not available
+ext_standard_tests_general_functions_header_over_4gib	ext/standard/tests/general_functions/header_over_4gib.phpt	skips on the C build: resource-heavy test
+ext_standard_tests_general_functions_header_redirection_001	ext/standard/tests/general_functions/header_redirection_001.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_header_redirection_002	ext/standard/tests/general_functions/header_redirection_002.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_header_redirection_003	ext/standard/tests/general_functions/header_redirection_003.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_header_redirection_005	ext/standard/tests/general_functions/header_redirection_005.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_header_redirection_006	ext/standard/tests/general_functions/header_redirection_006.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_header_redirection_007	ext/standard/tests/general_functions/header_redirection_007.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_header_redirection_008	ext/standard/tests/general_functions/header_redirection_008.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_header_redirection_009	ext/standard/tests/general_functions/header_redirection_009.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_header_redirection_010	ext/standard/tests/general_functions/header_redirection_010.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_header_redirection_011	ext/standard/tests/general_functions/header_redirection_011.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_header_redirection_012	ext/standard/tests/general_functions/header_redirection_012.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_header_redirection_013	ext/standard/tests/general_functions/header_redirection_013.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_header_redirection_014	ext/standard/tests/general_functions/header_redirection_014.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_ini_get_all	ext/standard/tests/general_functions/ini_get_all.phpt	skips on the C build: no pcre jit support
+ext_standard_tests_general_functions_intval	ext/standard/tests/general_functions/intval.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_general_functions_is_float	ext/standard/tests/general_functions/is_float.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_general_functions_is_int	ext/standard/tests/general_functions/is_int.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_general_functions_phpcredits2	ext/standard/tests/general_functions/phpcredits2.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_phpinfo_header_anchors	ext/standard/tests/general_functions/phpinfo-header-anchors.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_phpinfo2	ext/standard/tests/general_functions/phpinfo2.phpt	needs php-cgi, another executable
+ext_standard_tests_general_functions_proc_nice_basic_win	ext/standard/tests/general_functions/proc_nice_basic-win.phpt	skips on the C build: : Only for Windows
+ext_standard_tests_general_functions_proc_nice_basic	ext/standard/tests/general_functions/proc_nice_basic.phpt	runs `ps` of the host
+ext_standard_tests_general_functions_proc_nice_variation5	ext/standard/tests/general_functions/proc_nice_variation5.phpt	skips on the C build: . posix_geteuid not available
+ext_standard_tests_general_functions_proc_open_cmd	ext/standard/tests/general_functions/proc_open_cmd.phpt	skips on the C build: only for Windows
+ext_standard_tests_general_functions_putenv_bug75574_cp936_win	ext/standard/tests/general_functions/putenv_bug75574_cp936_win.phpt	skips on the C build: Valid only on Windows
+ext_standard_tests_general_functions_sleep_alertable_win32	ext/standard/tests/general_functions/sleep_alertable_win32.phpt	needs an extension that the program does not have: ffi
+ext_standard_tests_general_functions_var_dump_ints_32bit	ext/standard/tests/general_functions/var_dump_ints_32bit.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_general_functions_var_export_locale	ext/standard/tests/general_functions/var_export-locale.phpt	skips on the C build: locale needed for this test is not supported on this platform
+ext_standard_tests_general_functions_var_export_locale_32	ext/standard/tests/general_functions/var_export-locale_32.phpt	skips on the C build: locale needed for this test is not supported on this platform
+ext_standard_tests_general_functions_var_export_basic1_32	ext/standard/tests/general_functions/var_export_basic1_32.phpt	skips on the C build: 32-bit only
+ext_standard_tests_gh10885	ext/standard/tests/gh10885.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_ghsa_wpj3_hf5j_x4v4	ext/standard/tests/ghsa-wpj3-hf5j-x4v4.phpt	needs php-cgi, another executable
+ext_standard_tests_hrtime_hrtime	ext/standard/tests/hrtime/hrtime.phpt	upstream marks it as flaky (--FLAKY--)
+ext_standard_tests_http_bug38802	ext/standard/tests/http/bug38802.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug43510	ext/standard/tests/http/bug43510.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug47021	ext/standard/tests/http/bug47021.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug48929	ext/standard/tests/http/bug48929.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug53198	ext/standard/tests/http/bug53198.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug60570	ext/standard/tests/http/bug60570.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug61548	ext/standard/tests/http/bug61548.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug65634	ext/standard/tests/http/bug65634.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug67430	ext/standard/tests/http/bug67430.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug69337	ext/standard/tests/http/bug69337.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug73297	ext/standard/tests/http/bug73297.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug75535	ext/standard/tests/http/bug75535.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug75981	ext/standard/tests/http/bug75981.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug76342	ext/standard/tests/http/bug76342.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug78719	ext/standard/tests/http/bug78719.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug79265	ext/standard/tests/http/bug79265.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug79265_2	ext/standard/tests/http/bug79265_2.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug80256	ext/standard/tests/http/bug80256.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_bug80838	ext/standard/tests/http/bug80838.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_gh11274	ext/standard/tests/http/gh11274.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_gh15034	ext/standard/tests/http/gh15034.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_gh16810	ext/standard/tests/http/gh16810.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_gh22171	ext/standard/tests/http/gh22171.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_gh24508	ext/standard/tests/http/gh24508.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_gh24509	ext/standard/tests/http/gh24509.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_gh25693	ext/standard/tests/http/gh25693.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_gh8641	ext/standard/tests/http/gh8641.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_gh9316	ext/standard/tests/http/gh9316.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_ghsa_52jp_hrpf_2jff_001	ext/standard/tests/http/ghsa-52jp-hrpf-2jff-001.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_ghsa_52jp_hrpf_2jff_002	ext/standard/tests/http/ghsa-52jp-hrpf-2jff-002.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_ghsa_c5f2_jwm7_mmq2	ext/standard/tests/http/ghsa-c5f2-jwm7-mmq2.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_ghsa_f6gg_rchx_xw8j	ext/standard/tests/http/ghsa-f6gg-rchx-xw8j.phpt	needs an extension that the program does not have: openssl
+ext_standard_tests_http_ghsa_fpwc_w8rq_cr92_002	ext/standard/tests/http/ghsa-fpwc-w8rq-cr92-002.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_ghsa_fpwc_w8rq_cr92	ext/standard/tests/http/ghsa-fpwc-w8rq-cr92.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_ghsa_hgf5_96fm_v528_001	ext/standard/tests/http/ghsa-hgf5-96fm-v528-001.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_ghsa_hgf5_96fm_v528_002	ext/standard/tests/http/ghsa-hgf5-96fm-v528-002.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_ghsa_hgf5_96fm_v528_003	ext/standard/tests/http/ghsa-hgf5-96fm-v528-003.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_ghsa_pcmh_g36c_qc44_001	ext/standard/tests/http/ghsa-pcmh-g36c-qc44-001.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_ghsa_pcmh_g36c_qc44_002	ext/standard/tests/http/ghsa-pcmh-g36c-qc44-002.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_ghsa_v8xr_gpvj_cx9g_001	ext/standard/tests/http/ghsa-v8xr-gpvj-cx9g-001.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_ghsa_v8xr_gpvj_cx9g_002	ext/standard/tests/http/ghsa-v8xr-gpvj-cx9g-002.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_ghsa_v8xr_gpvj_cx9g_003	ext/standard/tests/http/ghsa-v8xr-gpvj-cx9g-003.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_ghsa_v8xr_gpvj_cx9g_004	ext/standard/tests/http/ghsa-v8xr-gpvj-cx9g-004.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_ghsa_v8xr_gpvj_cx9g_005	ext/standard/tests/http/ghsa-v8xr-gpvj-cx9g-005.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_http_clear_last_response_headers	ext/standard/tests/http/http_clear_last_response_headers.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_http_empty_location_redirect	ext/standard/tests/http/http_empty_location_redirect.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_http_redirect_userinfo_whatwg_decode	ext/standard/tests/http/http_redirect_userinfo_whatwg_decode.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_http_response_header_01	ext/standard/tests/http/http_response_header_01.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_http_response_header_02	ext/standard/tests/http/http_response_header_02.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_http_response_header_03	ext/standard/tests/http/http_response_header_03.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_http_response_header_04	ext/standard/tests/http/http_response_header_04.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_http_response_header_deprecated_bypass	ext/standard/tests/http/http_response_header_deprecated_bypass.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_http_response_header_deprecated_multiple_files	ext/standard/tests/http/http_response_header_deprecated_multiple_files.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_http_response_header_nested_request	ext/standard/tests/http/http_response_header_nested_request.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_http_single_char_location_redirect	ext/standard/tests/http/http_single_char_location_redirect.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_http_ignore_errors	ext/standard/tests/http/ignore_errors.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_http_request_parse_body_invalid_boundary	ext/standard/tests/http/request_parse_body/invalid_boundary.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_multipart	ext/standard/tests/http/request_parse_body/multipart.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_multipart_after_startup_parse	ext/standard/tests/http/request_parse_body/multipart_after_startup_parse.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_multipart_garbled	ext/standard/tests/http/request_parse_body/multipart_garbled.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_multipart_max_files	ext/standard/tests/http/request_parse_body/multipart_max_files.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_multipart_max_input_vars	ext/standard/tests/http/request_parse_body/multipart_max_input_vars.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_multipart_max_parts	ext/standard/tests/http/request_parse_body/multipart_max_parts.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_multipart_missing_boundary	ext/standard/tests/http/request_parse_body/multipart_missing_boundary.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_multipart_options_max_files	ext/standard/tests/http/request_parse_body/multipart_options_max_files.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_multipart_options_max_input_vars	ext/standard/tests/http/request_parse_body/multipart_options_max_input_vars.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_multipart_options_max_parts	ext/standard/tests/http/request_parse_body/multipart_options_max_parts.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_multipart_options_post_max_size	ext/standard/tests/http/request_parse_body/multipart_options_post_max_size.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_multipart_options_upload_max_filesize	ext/standard/tests/http/request_parse_body/multipart_options_upload_max_filesize.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_multipart_twice	ext/standard/tests/http/request_parse_body/multipart_twice.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_unsupported_content_type	ext/standard/tests/http/request_parse_body/unsupported_content_type.phpt	needs php-cgi, another executable
+ext_standard_tests_http_request_parse_body_urlencoded	ext/standard/tests/http/request_parse_body/urlencoded.phpt	needs php-cgi, another executable
+ext_standard_tests_image_bug70096	ext/standard/tests/image/bug70096.phpt	needs an extension that the program does not have: gd
+ext_standard_tests_image_getimagesize_swc	ext/standard/tests/image/getimagesize_swc.phpt	needs an extension that the program does not have: zlib
+ext_standard_tests_image_getimagesize_variation4	ext/standard/tests/image/getimagesize_variation4.phpt	needs an extension that the program does not have: zlib
+ext_standard_tests_image_getimagesize_variation_005	ext/standard/tests/image/getimagesize_variation_005.phpt	needs an extension that the program does not have: zlib
+ext_standard_tests_image_gh20582	ext/standard/tests/image/gh20582.phpt	skips on the C build: no posix_mkfifo()
+ext_standard_tests_image_image_type_to_mime_type_variation4	ext/standard/tests/image/image_type_to_mime_type_variation4.phpt	needs an extension that the program does not have: zlib
+ext_standard_tests_image_oom_getimagesize_cws	ext/standard/tests/image/oom_getimagesize_cws.phpt	skips on the C build: built-in zlib not available
+ext_standard_tests_image_oom_getimagesizefromstring_cws	ext/standard/tests/image/oom_getimagesizefromstring_cws.phpt	skips on the C build: built-in zlib not available
+ext_standard_tests_mail_bug69115	ext/standard/tests/mail/bug69115.phpt	skips on the C build: Windows only test, as in Unix builds it sends an email
+ext_standard_tests_mail_bug72964	ext/standard/tests/mail/bug72964.phpt	skips on the C build: windows only test
+ext_standard_tests_mail_bug80706	ext/standard/tests/mail/bug80706.phpt	skips on the C build: windows only test
+ext_standard_tests_mail_bug80751	ext/standard/tests/mail/bug80751.phpt	skips on the C build: windows only test
+ext_standard_tests_mail_gh19188_os_mode_windows	ext/standard/tests/mail/gh19188_os_mode_windows.phpt	skips on the C build: Windows only
+ext_standard_tests_mail_gh7875	ext/standard/tests/mail/gh7875.phpt	skips on the C build: POSIX extension not loaded
+ext_standard_tests_mail_mail_basic2	ext/standard/tests/mail/mail_basic2.phpt	writes files with fixed names in /tmp of the host: two runs at the same time disturb each other
+ext_standard_tests_mail_mail_basic_win	ext/standard/tests/mail/mail_basic_win.phpt	skips on the C build: windows only test
+ext_standard_tests_mail_mail_variation2	ext/standard/tests/mail/mail_variation2.phpt	writes files with fixed names in /tmp of the host: two runs at the same time disturb each other
+ext_standard_tests_mail_mail_variation_win	ext/standard/tests/mail/mail_variation_win.phpt	skips on the C build: test
+ext_standard_tests_math_bindec_basic	ext/standard/tests/math/bindec_basic.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_math_bindec_variation1	ext/standard/tests/math/bindec_variation1.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_math_bug30695	ext/standard/tests/math/bug30695.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_math_decbin_variation1	ext/standard/tests/math/decbin_variation1.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_math_dechex_variation1	ext/standard/tests/math/dechex_variation1.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_math_decoct_variation1	ext/standard/tests/math/decoct_variation1.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_math_hexdec_basic	ext/standard/tests/math/hexdec_basic.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_math_hexdec_variation1	ext/standard/tests/math/hexdec_variation1.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_math_octdec_basic	ext/standard/tests/math/octdec_basic.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_math_pow_basic	ext/standard/tests/math/pow_basic.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_math_pow_variation1	ext/standard/tests/math/pow_variation1.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_network_bindto	ext/standard/tests/network/bindto.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_bug20134	ext/standard/tests/network/bug20134.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_bug64330	ext/standard/tests/network/bug64330.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_bug68925	ext/standard/tests/network/bug68925.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_bug72071	ext/standard/tests/network/bug72071.phpt	needs php-cgi, another executable
+ext_standard_tests_network_bug73594	ext/standard/tests/network/bug73594.phpt	skips on the C build: test requiring internet connection
+ext_standard_tests_network_bug73594a	ext/standard/tests/network/bug73594a.phpt	skips on the C build: test requiring internet connection
+ext_standard_tests_network_bug74764	ext/standard/tests/network/bug74764.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_bug79405	ext/standard/tests/network/bug79405.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_bug80067	ext/standard/tests/network/bug80067.phpt	skips on the C build: online test
+ext_standard_tests_network_bug81618	ext/standard/tests/network/bug81618.phpt	skips on the C build: online test
+ext_standard_tests_network_dns_check_record_error_conditions	ext/standard/tests/network/dns_check_record_error_conditions.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_dns_get_record_error_conditions	ext/standard/tests/network/dns_get_record_error_conditions.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_fsockopen_basic	ext/standard/tests/network/fsockopen_basic.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_fsockopen_error	ext/standard/tests/network/fsockopen_error.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_fsockopen_timeout_out_of_range	ext/standard/tests/network/fsockopen_timeout_out_of_range.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_fsockopen_variation1	ext/standard/tests/network/fsockopen_variation1.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_fsockopen_variation2	ext/standard/tests/network/fsockopen_variation2.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_gethostbyaddr_basic1	ext/standard/tests/network/gethostbyaddr_basic1.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_gethostbyaddr_error	ext/standard/tests/network/gethostbyaddr_error.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_gethostbyname_basic001	ext/standard/tests/network/gethostbyname_basic001.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_gethostbyname_basic003	ext/standard/tests/network/gethostbyname_basic003.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_gethostbyname_error001	ext/standard/tests/network/gethostbyname_error001.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_gethostbyname_error002	ext/standard/tests/network/gethostbyname_error002.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_gethostbyname_error003	ext/standard/tests/network/gethostbyname_error003.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_gethostbyname_error004	ext/standard/tests/network/gethostbyname_error004.phpt	skips on the C build: test requiring internet connection
+ext_standard_tests_network_gethostbyname_error006	ext/standard/tests/network/gethostbyname_error006.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_gethostbynamel_basic1	ext/standard/tests/network/gethostbynamel_basic1.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_getmxrr	ext/standard/tests/network/getmxrr.phpt	skips on the C build: test requiring internet connection
+ext_standard_tests_network_getprotobyname_basic	ext/standard/tests/network/getprotobyname_basic.phpt	reads /etc/services or /etc/protocols of the host
+ext_standard_tests_network_getprotobynumber_basic	ext/standard/tests/network/getprotobynumber_basic.phpt	reads /etc/services or /etc/protocols of the host
+ext_standard_tests_network_gh12190	ext/standard/tests/network/gh12190.phpt	skips on the C build: online test
+ext_standard_tests_network_gh24308	ext/standard/tests/network/gh24308.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_gh24616	ext/standard/tests/network/gh24616.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_ghsa_3cr5_j632_f35r	ext/standard/tests/network/ghsa-3cr5-j632-f35r.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_ghsa_www2_q4fc_65wf	ext/standard/tests/network/ghsa-www2-q4fc-65wf.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_http_stream	ext/standard/tests/network/http-stream.phpt	skips on the C build: pcntl_fork() not available
+ext_standard_tests_network_ip	ext/standard/tests/network/ip.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_network_ip2long_variation2	ext/standard/tests/network/ip2long_variation2.phpt	skips on the C build: 32 bit only
+ext_standard_tests_network_setcookie	ext/standard/tests/network/setcookie.phpt	needs php-cgi, another executable
+ext_standard_tests_network_setcookie_array_option_error	ext/standard/tests/network/setcookie_array_option_error.phpt	needs php-cgi, another executable
+ext_standard_tests_network_setcookie_error	ext/standard/tests/network/setcookie_error.phpt	needs php-cgi, another executable
+ext_standard_tests_network_setrawcookie_error	ext/standard/tests/network/setrawcookie_error.phpt	needs php-cgi, another executable
+ext_standard_tests_network_shutdown	ext/standard/tests/network/shutdown.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_socket_bug74429	ext/standard/tests/network/socket_bug74429.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_socket_get_status_basic	ext/standard/tests/network/socket_get_status_basic.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_tcp4loop	ext/standard/tests/network/tcp4loop.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_tcp6loop	ext/standard/tests/network/tcp6loop.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_udgloop	ext/standard/tests/network/udgloop.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_udp4loop	ext/standard/tests/network/udp4loop.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_udp6loop	ext/standard/tests/network/udp6loop.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_unix_peername_unnamed	ext/standard/tests/network/unix_peername_unnamed.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_network_unixloop	ext/standard/tests/network/unixloop.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_password_bug75221	ext/standard/tests/password/bug75221.phpt	skips on the C build: password_hash not built with Argon2
+ext_standard_tests_password_password_get_info_argon2	ext/standard/tests/password/password_get_info_argon2.phpt	skips on the C build: password_get_info not built with Argon2
+ext_standard_tests_password_password_hash_argon2	ext/standard/tests/password/password_hash_argon2.phpt	skips on the C build: password_hash not built with Argon2
+ext_standard_tests_password_password_hash_error_argon2	ext/standard/tests/password/password_hash_error_argon2.phpt	skips on the C build: password_hash not built with Argon2
+ext_standard_tests_password_password_needs_rehash_argon2	ext/standard/tests/password/password_needs_rehash_argon2.phpt	skips on the C build: password_needs_rehash not built with Argon2
+ext_standard_tests_password_password_verify_argon2	ext/standard/tests/password/password_verify_argon2.phpt	skips on the C build: password_verify not built with Argon2
+ext_standard_tests_php_version_win_const	ext/standard/tests/php_version_win_const.phpt	skips on the C build: .. Windows only
+ext_standard_tests_serialize_bug70513	ext/standard/tests/serialize/bug70513.phpt	needs an extension that the program does not have: gmp
+ext_standard_tests_serialize_serialization_miscTypes_001	ext/standard/tests/serialize/serialization_miscTypes_001.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_streams_bug49936_win32	ext/standard/tests/streams/bug49936_win32.phpt	skips on the C build: . Do run on Windows only
+ext_standard_tests_streams_bug51056	ext/standard/tests/streams/bug51056.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_bug54623	ext/standard/tests/streams/bug54623.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_bug60106_001	ext/standard/tests/streams/bug60106-001.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_bug60106_002	ext/standard/tests/streams/bug60106-002.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_bug61115_2	ext/standard/tests/streams/bug61115-2.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_bug64433	ext/standard/tests/streams/bug64433.phpt	skips on the C build: could not found cli server script
+ext_standard_tests_streams_bug69521	ext/standard/tests/streams/bug69521.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_bug70198	ext/standard/tests/streams/bug70198.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_bug72075	ext/standard/tests/streams/bug72075.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_bug72771	ext/standard/tests/streams/bug72771.phpt	needs an extension that the program does not have: openssl
+ext_standard_tests_streams_bug73457	ext/standard/tests/streams/bug73457.phpt	skips on the C build: pcntl_fork() not available.
+ext_standard_tests_streams_bug74090	ext/standard/tests/streams/bug74090.phpt	skips on the C build: : online test
+ext_standard_tests_streams_bug74556	ext/standard/tests/streams/bug74556.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_bug75776	ext/standard/tests/streams/bug75776.phpt	needs an extension that the program does not have: zlib, bz2
+ext_standard_tests_streams_bug76136	ext/standard/tests/streams/bug76136.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_bug76943	ext/standard/tests/streams/bug76943.phpt	skips on the C build: phar wrapper not registered
+ext_standard_tests_streams_bug77080	ext/standard/tests/streams/bug77080.phpt	needs an extension that the program does not have: zlib
+ext_standard_tests_streams_bug77680	ext/standard/tests/streams/bug77680.phpt	skips on the C build: pcntl_fork() not available.
+ext_standard_tests_streams_bug77765	ext/standard/tests/streams/bug77765.phpt	skips on the C build: pcntl_fork() not available.
+ext_standard_tests_streams_bug78883	ext/standard/tests/streams/bug78883.phpt	skips on the C build: this test is for Windows platforms only
+ext_standard_tests_streams_bug81346	ext/standard/tests/streams/bug81346.phpt	needs an extension that the program does not have: bz2
+ext_standard_tests_streams_ftp_dirstream_oob	ext/standard/tests/streams/ftp_dirstream_oob.phpt	skips on the C build: pcntl_fork() not available.
+ext_standard_tests_streams_ftp_fopen_do_pasv_reply_bounds	ext/standard/tests/streams/ftp_fopen_do_pasv_reply_bounds.phpt	skips on the C build: pcntl_fork() not available.
+ext_standard_tests_streams_ftp_url_stat_mdtm_no_digits	ext/standard/tests/streams/ftp_url_stat_mdtm_no_digits.phpt	skips on the C build: pcntl_fork() not available.
+ext_standard_tests_streams_gh10031	ext/standard/tests/streams/gh10031.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_gh10406	ext/standard/tests/streams/gh10406.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_gh11418	ext/standard/tests/streams/gh11418.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_gh14780	ext/standard/tests/streams/gh14780.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_gh19705	ext/standard/tests/streams/gh19705.phpt	needs an extension that the program does not have: zlib
+ext_standard_tests_streams_gh22617	ext/standard/tests/streams/gh22617.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_gh8409	ext/standard/tests/streams/gh8409.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_gh8472	ext/standard/tests/streams/gh8472.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_gh9590_001	ext/standard/tests/streams/gh9590-001.phpt	needs an extension that the program does not have: posix
+ext_standard_tests_streams_gh9590_002	ext/standard/tests/streams/gh9590-002.phpt	needs an extension that the program does not have: posix
+ext_standard_tests_streams_ghsa_3cr5_j632_f35r	ext/standard/tests/streams/ghsa-3cr5-j632-f35r.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_ghsa_f6gg_rchx_xw8j	ext/standard/tests/streams/ghsa-f6gg-rchx-xw8j.phpt	needs an extension that the program does not have: openssl
+ext_standard_tests_streams_non_finite_values	ext/standard/tests/streams/non_finite_values.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_opendir_001	ext/standard/tests/streams/opendir-001.phpt	skips on the C build: pcntl_fork() not available.
+ext_standard_tests_streams_opendir_002	ext/standard/tests/streams/opendir-002.phpt	skips on the C build: pcntl_fork() not available.
+ext_standard_tests_streams_opendir_003	ext/standard/tests/streams/opendir-003.phpt	needs an extension that the program does not have: openssl
+ext_standard_tests_streams_opendir_004	ext/standard/tests/streams/opendir-004.phpt	needs an extension that the program does not have: openssl
+ext_standard_tests_streams_persistent_stream_context_shutdown	ext/standard/tests/streams/persistent_stream_context_shutdown.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_stream_context_tcp_nodelay	ext/standard/tests/streams/stream_context_tcp_nodelay.phpt	needs an extension that the program does not have: sockets
+ext_standard_tests_streams_stream_context_tcp_nodelay_fopen	ext/standard/tests/streams/stream_context_tcp_nodelay_fopen.phpt	needs an extension that the program does not have: sockets
+ext_standard_tests_streams_stream_context_tcp_nodelay_server	ext/standard/tests/streams/stream_context_tcp_nodelay_server.phpt	needs an extension that the program does not have: sockets
+ext_standard_tests_streams_stream_get_meta_data_socket_basic	ext/standard/tests/streams/stream_get_meta_data_socket_basic.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_stream_get_meta_data_socket_variation1	ext/standard/tests/streams/stream_get_meta_data_socket_variation1.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_stream_get_meta_data_socket_variation2	ext/standard/tests/streams/stream_get_meta_data_socket_variation2.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_stream_get_meta_data_socket_variation3	ext/standard/tests/streams/stream_get_meta_data_socket_variation3.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_stream_get_meta_data_socket_variation4	ext/standard/tests/streams/stream_get_meta_data_socket_variation4.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_stream_set_timeout_error	ext/standard/tests/streams/stream_set_timeout_error.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_stream_socket_get_name	ext/standard/tests/streams/stream_socket_get_name.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_stream_socket_recvfrom	ext/standard/tests/streams/stream_socket_recvfrom.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_streams_user_stream_dir_open_bailout	ext/standard/tests/streams/user-stream-dir-open-bailout.phpt	needs an extension that the program does not have: zend_test
+ext_standard_tests_streams_user_stream_open_bailout	ext/standard/tests/streams/user-stream-open-bailout.phpt	needs an extension that the program does not have: zend_test
+ext_standard_tests_strings_007_win32	ext/standard/tests/strings/007-win32.phpt	skips on the C build: Windows only test
+ext_standard_tests_strings_basename_invalid_path_win	ext/standard/tests/strings/basename_invalid_path_win.phpt	skips on the C build: Run only on Windows"
+ext_standard_tests_strings_bug23894_32bit	ext/standard/tests/strings/bug23894_32bit.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_bug39873	ext/standard/tests/strings/bug39873.phpt	skips on the C build: locale needed for this test is not supported on this platform
+ext_standard_tests_strings_bug65230	ext/standard/tests/strings/bug65230.phpt	skips on the C build: Windows only test
+ext_standard_tests_strings_bug65769	ext/standard/tests/strings/bug65769.phpt	skips on the C build: Windows only
+ext_standard_tests_strings_bug68636	ext/standard/tests/strings/bug68636.phpt	depends on the locales of the host: needs a locale other than C.UTF-8
+ext_standard_tests_strings_chunk_split_variation1_32bit	ext/standard/tests/strings/chunk_split_variation1_32bit.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_chunk_split_variation2_32bit	ext/standard/tests/strings/chunk_split_variation2_32bit.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_crc32_variation2	ext/standard/tests/strings/crc32_variation2.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_crc32_variation3	ext/standard/tests/strings/crc32_variation3.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_crc32_variation4	ext/standard/tests/strings/crc32_variation4.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_dirname_multi_win	ext/standard/tests/strings/dirname_multi_win.phpt	skips on the C build: Windows only
+ext_standard_tests_strings_fprintf_variation_003	ext/standard/tests/strings/fprintf_variation_003.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_fprintf_variation_006	ext/standard/tests/strings/fprintf_variation_006.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_fprintf_variation_007	ext/standard/tests/strings/fprintf_variation_007.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_fprintf_variation_008	ext/standard/tests/strings/fprintf_variation_008.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_gh15613	ext/standard/tests/strings/gh15613.phpt	skips on the C build: resource-heavy test
+ext_standard_tests_strings_gh18976	ext/standard/tests/strings/gh18976.phpt	skips on the C build: resource-heavy test
+ext_standard_tests_strings_gh24552	ext/standard/tests/strings/gh24552.phpt	skips on the C build: de_DE locale not available
+ext_standard_tests_strings_htmlentities02	ext/standard/tests/strings/htmlentities02.phpt	skips on the C build: setlocale() failed
+ext_standard_tests_strings_htmlentities03	ext/standard/tests/strings/htmlentities03.phpt	skips on the C build: setlocale() failed
+ext_standard_tests_strings_locale_independent_float_to_string	ext/standard/tests/strings/locale_independent_float_to_string.phpt	skips on the C build: - locale needed for this test is not supported on this platform
+ext_standard_tests_strings_pack	ext/standard/tests/strings/pack.phpt	skips on the C build: 32bit test only
+ext_standard_tests_strings_pack64_32	ext/standard/tests/strings/pack64_32.phpt	skips on the C build: 32bit test only
+ext_standard_tests_strings_printf	ext/standard/tests/strings/printf.phpt	skips on the C build: 32bit test only
+ext_standard_tests_strings_printf_basic7	ext/standard/tests/strings/printf_basic7.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_printf_basic8	ext/standard/tests/strings/printf_basic8.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_printf_h_H	ext/standard/tests/strings/printf_h_H.phpt	skips on the C build: de_DE.utf8 locale not available
+ext_standard_tests_strings_sapi_windows_cp_conv	ext/standard/tests/strings/sapi_windows_cp_conv.phpt	skips on the C build: for Windows only
+ext_standard_tests_strings_sapi_windows_cp_negative_codepage	ext/standard/tests/strings/sapi_windows_cp_negative_codepage.phpt	skips on the C build: for Windows only
+ext_standard_tests_strings_setlocale_win32	ext/standard/tests/strings/setlocale-win32.phpt	skips on the C build: this test is for Windows platforms only
+ext_standard_tests_strings_setlocale_basic1	ext/standard/tests/strings/setlocale_basic1.phpt	depends on the locales of the host: runs `locale -a`
+ext_standard_tests_strings_setlocale_basic2	ext/standard/tests/strings/setlocale_basic2.phpt	depends on the locales of the host: runs `locale -a`
+ext_standard_tests_strings_setlocale_basic3	ext/standard/tests/strings/setlocale_basic3.phpt	depends on the locales of the host: runs `locale -a`
+ext_standard_tests_strings_setlocale_variation1	ext/standard/tests/strings/setlocale_variation1.phpt	depends on the locales of the host: runs `locale -a`
+ext_standard_tests_strings_setlocale_variation2	ext/standard/tests/strings/setlocale_variation2.phpt	depends on the locales of the host: runs `locale -a`
+ext_standard_tests_strings_setlocale_variation3	ext/standard/tests/strings/setlocale_variation3.phpt	depends on the locales of the host: runs `locale -a`
+ext_standard_tests_strings_setlocale_variation4	ext/standard/tests/strings/setlocale_variation4.phpt	skips on the C build: en_US.utf8/en_AU.utf8 locales not available
+ext_standard_tests_strings_setlocale_variation5	ext/standard/tests/strings/setlocale_variation5.phpt	skips on the C build: en_AU.utf8/en_US.utf8 locales not available
+ext_standard_tests_strings_sprintf_basic7	ext/standard/tests/strings/sprintf_basic7.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_sprintf_basic8	ext/standard/tests/strings/sprintf_basic8.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_sprintf_f_3	ext/standard/tests/strings/sprintf_f_3.phpt	skips on the C build: icelandic locale not supported
+ext_standard_tests_strings_sprintf_rope_optimization_004	ext/standard/tests/strings/sprintf_rope_optimization_004.phpt	needs an extension that the program does not have: gmp
+ext_standard_tests_strings_sprintf_variation28	ext/standard/tests/strings/sprintf_variation28.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_sprintf_variation34	ext/standard/tests/strings/sprintf_variation34.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_sprintf_variation4	ext/standard/tests/strings/sprintf_variation4.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_sprintf_variation40	ext/standard/tests/strings/sprintf_variation40.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_sscanf_basic6	ext/standard/tests/strings/sscanf_basic6.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_str_pad_variation5	ext/standard/tests/strings/str_pad_variation5.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_strcmp_unterminated	ext/standard/tests/strings/strcmp_unterminated.phpt	needs an extension that the program does not have: zend_test
+ext_standard_tests_strings_vfprintf_basic7	ext/standard/tests/strings/vfprintf_basic7.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_vprintf_basic7	ext/standard/tests/strings/vprintf_basic7.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_vprintf_variation11	ext/standard/tests/strings/vprintf_variation11.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_vprintf_variation12	ext/standard/tests/strings/vprintf_variation12.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_vprintf_variation13	ext/standard/tests/strings/vprintf_variation13.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_vprintf_variation14	ext/standard/tests/strings/vprintf_variation14.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_vprintf_variation15	ext/standard/tests/strings/vprintf_variation15.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_vprintf_variation16	ext/standard/tests/strings/vprintf_variation16.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_vprintf_variation19	ext/standard/tests/strings/vprintf_variation19.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_vprintf_variation4	ext/standard/tests/strings/vprintf_variation4.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_vsprintf_basic7	ext/standard/tests/strings/vsprintf_basic7.phpt	skips on the C build: this test is for 32bit platform only
+ext_standard_tests_strings_wordwrap_memory_limit_32bit	ext/standard/tests/strings/wordwrap_memory_limit_32bit.phpt	skips on the C build: this test is for 32bit platforms only
+ext_standard_tests_url_get_headers_error_003	ext/standard/tests/url/get_headers_error_003.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+ext_standard_tests_url_parse_url_unterminated	ext/standard/tests/url/parse_url_unterminated.phpt	needs an extension that the program does not have: zend_test
+ext_standard_tests_versioning_php_sapi_name_variation001	ext/standard/tests/versioning/php_sapi_name_variation001.phpt	needs php-cgi, another executable
+ext_uri_tests_100	ext/uri/tests/100.phpt	needs an extension that the program does not have: zend_test
+ext_uri_tests_101	ext/uri/tests/101.phpt	needs an extension that the program does not have: zend_test
+ext_uri_tests_102	ext/uri/tests/102.phpt	needs an extension that the program does not have: zend_test
+ext_uri_tests_rfc3986_general_GHSA_mg3p_mxj9_g2mm_1	ext/uri/tests/rfc3986/general/GHSA-mg3p-mxj9-g2mm-1.phpt	skips on the C build: resource-heavy test
+ext_uri_tests_rfc3986_general_GHSA_mg3p_mxj9_g2mm_2	ext/uri/tests/rfc3986/general/GHSA-mg3p-mxj9-g2mm-2.phpt	skips on the C build: resource-heavy test
+ext_uri_tests_rfc3986_general_GHSA_mg3p_mxj9_g2mm_3	ext/uri/tests/rfc3986/general/GHSA-mg3p-mxj9-g2mm-3.phpt	skips on the C build: resource-heavy test
+ext_xml_tests_bug26614	ext/xml/tests/bug26614.phpt	skips on the C build: test is for Expat
+ext_xml_tests_bug26614_libxml_pre2_11	ext/xml/tests/bug26614_libxml_pre2_11.phpt	skips on the C build: libxml2 test variant for version < 2.11
+ext_xml_tests_bug32001	ext/xml/tests/bug32001.phpt	needs an extension that the program does not have: iconv
+ext_xml_tests_bug32001b	ext/xml/tests/bug32001b.phpt	needs an extension that the program does not have: iconv
+ext_xml_tests_bug81481	ext/xml/tests/bug81481.phpt	skips on the C build: resource-heavy test
+ext_xml_tests_xml001	ext/xml/tests/xml001.phpt	skips on the C build: this test is not intended for libxml SAX parser
+ext_xml_tests_xml002	ext/xml/tests/xml002.phpt	skips on the C build: this test is not intended for libxml SAX parser
+ext_xml_tests_xml003	ext/xml/tests/xml003.phpt	skips on the C build: this test is not intended for libxml SAX parser
+ext_xml_tests_xml007	ext/xml/tests/xml007.phpt	skips on the C build: strtoupper on non-ascii not supported on this platform
+ext_xml_tests_xml_error_string_basic_expat	ext/xml/tests/xml_error_string_basic_expat.phpt	skips on the C build: test is for Expat
+ext_xml_tests_xml_set_start_namespace_decl_handler_basic_expat	ext/xml/tests/xml_set_start_namespace_decl_handler_basic_expat.phpt	skips on the C build: test is for Expat
+ext_xmlreader_tests_bug70309	ext/xmlreader/tests/bug70309.phpt	skips on the C build: .. only for Windows
+ext_xmlreader_tests_libxml_global_state_entity_loader_bypass	ext/xmlreader/tests/libxml_global_state_entity_loader_bypass.phpt	needs an extension that the program does not have: zend_test
+tests_basic_002	tests/basic/002.phpt	needs php-cgi, another executable
+tests_basic_003	tests/basic/003.phpt	needs php-cgi, another executable
+tests_basic_004	tests/basic/004.phpt	needs php-cgi, another executable
+tests_basic_005	tests/basic/005.phpt	needs php-cgi, another executable
+tests_basic_011	tests/basic/011.phpt	needs php-cgi, another executable
+tests_basic_011_empty_query	tests/basic/011_empty_query.phpt	needs php-cgi, another executable
+tests_basic_011_register_argc_argv_disabled	tests/basic/011_register_argc_argv_disabled.phpt	needs php-cgi, another executable
+tests_basic_011_windows	tests/basic/011_windows.phpt	needs php-cgi, another executable
+tests_basic_013	tests/basic/013.phpt	needs php-cgi, another executable
+tests_basic_014	tests/basic/014.phpt	needs php-cgi, another executable
+tests_basic_015	tests/basic/015.phpt	needs php-cgi, another executable
+tests_basic_016	tests/basic/016.phpt	needs php-cgi, another executable
+tests_basic_017	tests/basic/017.phpt	needs php-cgi, another executable
+tests_basic_018	tests/basic/018.phpt	needs php-cgi, another executable
+tests_basic_019	tests/basic/019.phpt	needs php-cgi, another executable
+tests_basic_020	tests/basic/020.phpt	needs php-cgi, another executable
+tests_basic_021	tests/basic/021.phpt	needs php-cgi, another executable
+tests_basic_022	tests/basic/022.phpt	needs php-cgi, another executable
+tests_basic_023	tests/basic/023.phpt	needs php-cgi, another executable
+tests_basic_025	tests/basic/025.phpt	needs php-cgi, another executable
+tests_basic_028	tests/basic/028.phpt	needs php-cgi, another executable
+tests_basic_029	tests/basic/029.phpt	needs php-cgi, another executable
+tests_basic_030	tests/basic/030.phpt	needs php-cgi, another executable
+tests_basic_031	tests/basic/031.phpt	needs php-cgi, another executable
+tests_basic_032	tests/basic/032.phpt	needs php-cgi, another executable
+tests_basic_GHSA_2cv3_554h_jpmh_multipart	tests/basic/GHSA-2cv3-554h-jpmh_multipart.phpt	needs an extension that the program does not have: zend_test
+tests_basic_GHSA_2cv3_554h_jpmh_urlencoded	tests/basic/GHSA-2cv3-554h-jpmh_urlencoded.phpt	needs an extension that the program does not have: zend_test
+tests_basic_GHSA_626f_5vcj_8h2p	tests/basic/GHSA-626f-5vcj-8h2p.phpt	skips on the C build: php-cgi not available
+tests_basic_GHSA_626f_5vcj_8h2p_hard_memory_limit	tests/basic/GHSA-626f-5vcj-8h2p_hard_memory_limit.phpt	skips on the C build: php-cgi not available
+tests_basic_GHSA_626f_5vcj_8h2p_hard_timeout	tests/basic/GHSA-626f-5vcj-8h2p_hard_timeout.phpt	skips on the C build: php-cgi not available
+tests_basic_GHSA_9pqp_7h25_4f32	tests/basic/GHSA-9pqp-7h25-4f32.phpt	skips on the C build: php-cgi not available
+tests_basic_GHSA_f883_x959_3vr9_001	tests/basic/GHSA-f883-x959-3vr9_001.phpt	needs php-cgi, another executable
+tests_basic_GHSA_f883_x959_3vr9_002	tests/basic/GHSA-f883-x959-3vr9_002.phpt	needs php-cgi, another executable
+tests_basic_GHSA_f883_x959_3vr9_003	tests/basic/GHSA-f883-x959-3vr9_003.phpt	needs php-cgi, another executable
+tests_basic_GHSA_f883_x959_3vr9_004	tests/basic/GHSA-f883-x959-3vr9_004.phpt	needs php-cgi, another executable
+tests_basic_GHSA_f883_x959_3vr9_005	tests/basic/GHSA-f883-x959-3vr9_005.phpt	needs php-cgi, another executable
+tests_basic_GHSA_f883_x959_3vr9_006	tests/basic/GHSA-f883-x959-3vr9_006.phpt	needs php-cgi, another executable
+tests_basic_GHSA_f883_x959_3vr9_007	tests/basic/GHSA-f883-x959-3vr9_007.phpt	skips on the C build: php-cgi not available
+tests_basic_GHSA_f883_x959_3vr9_008	tests/basic/GHSA-f883-x959-3vr9_008.phpt	needs php-cgi, another executable
+tests_basic_GHSA_f883_x959_3vr9_009	tests/basic/GHSA-f883-x959-3vr9_009.phpt	needs php-cgi, another executable
+tests_basic_GHSA_f883_x959_3vr9_010	tests/basic/GHSA-f883-x959-3vr9_010.phpt	needs php-cgi, another executable
+tests_basic_GHSA_f883_x959_3vr9_011	tests/basic/GHSA-f883-x959-3vr9_011.phpt	needs php-cgi, another executable
+tests_basic_bug53180	tests/basic/bug53180.phpt	needs php-cgi, another executable
+tests_basic_bug55500	tests/basic/bug55500.phpt	needs php-cgi, another executable
+tests_basic_bug61000	tests/basic/bug61000.phpt	needs php-cgi, another executable
+tests_basic_bug67198	tests/basic/bug67198.phpt	network: calls functions that open a client or server socket or look up a host name, or needs the web server of php
+tests_basic_bug78236	tests/basic/bug78236.phpt	needs php-cgi, another executable
+tests_basic_bug78929	tests/basic/bug78929.phpt	needs php-cgi, another executable
+tests_basic_bug79699	tests/basic/bug79699.phpt	needs php-cgi, another executable
+tests_basic_consistent_float_string_casts	tests/basic/consistent_float_string_casts.phpt	skips on the C build: locale needed for this test is not supported on this platform
+tests_basic_enable_post_data_reading_01	tests/basic/enable_post_data_reading_01.phpt	needs php-cgi, another executable
+tests_basic_enable_post_data_reading_02	tests/basic/enable_post_data_reading_02.phpt	needs php-cgi, another executable
+tests_basic_enable_post_data_reading_03	tests/basic/enable_post_data_reading_03.phpt	needs php-cgi, another executable
+tests_basic_enable_post_data_reading_04	tests/basic/enable_post_data_reading_04.phpt	needs php-cgi, another executable
+tests_basic_enable_post_data_reading_05	tests/basic/enable_post_data_reading_05.phpt	needs php-cgi, another executable
+tests_basic_enable_post_data_reading_06	tests/basic/enable_post_data_reading_06.phpt	needs php-cgi, another executable
+tests_basic_enable_post_data_reading_07	tests/basic/enable_post_data_reading_07.phpt	needs php-cgi, another executable
+tests_basic_gh16998	tests/basic/gh16998.phpt	skips on the C build: php-cgi not available
+tests_basic_gh7896	tests/basic/gh7896.phpt	skips on the C build: for Windows only
+tests_basic_oom_rfc1867_array_upload_name	tests/basic/oom_rfc1867_array_upload_name.phpt	skips on the C build: php-cgi not available
+tests_basic_oom_rfc1867_early_report	tests/basic/oom_rfc1867_early_report.phpt	skips on the C build: php-cgi not available
+tests_basic_oom_rfc1867_field_name	tests/basic/oom_rfc1867_field_name.phpt	skips on the C build: php-cgi not available
+tests_basic_oom_rfc1867_files	tests/basic/oom_rfc1867_files.phpt	skips on the C build: php-cgi not available
+tests_basic_oom_rfc1867_files_registration	tests/basic/oom_rfc1867_files_registration.phpt	skips on the C build: php-cgi not available
+tests_basic_oom_rfc1867_files_registration_full_path	tests/basic/oom_rfc1867_files_registration_full_path.phpt	skips on the C build: php-cgi not available
+tests_basic_oom_rfc1867_form_value	tests/basic/oom_rfc1867_form_value.phpt	skips on the C build: php-cgi not available
+tests_basic_oom_rfc1867_header_continuation	tests/basic/oom_rfc1867_header_continuation.phpt	skips on the C build: php-cgi not available
+tests_basic_oom_rfc1867_header_count	tests/basic/oom_rfc1867_header_count.phpt	skips on the C build: php-cgi not available
+tests_basic_oom_rfc1867_long_header_line	tests/basic/oom_rfc1867_long_header_line.phpt	skips on the C build: php-cgi not available
+tests_basic_oom_rfc1867_mb_encoding	tests/basic/oom_rfc1867_mb_encoding.phpt	skips on the C build: php-cgi not available
+tests_basic_oom_rfc1867_post_vars	tests/basic/oom_rfc1867_post_vars.phpt	skips on the C build: php-cgi not available
+tests_basic_oom_rfc1867_upload_progress	tests/basic/oom_rfc1867_upload_progress.phpt	skips on the C build: php-cgi not available
+tests_basic_req44164	tests/basic/req44164.phpt	needs an extension that the program does not have: zlib
+tests_basic_req60524_win	tests/basic/req60524-win.phpt	skips on the C build: Run only on Windows
+tests_basic_rfc1867_anonymous_upload	tests/basic/rfc1867_anonymous_upload.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_array_upload	tests/basic/rfc1867_array_upload.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_boundary_1	tests/basic/rfc1867_boundary_1.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_boundary_2	tests/basic/rfc1867_boundary_2.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_empty_upload	tests/basic/rfc1867_empty_upload.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_file_upload_disabled	tests/basic/rfc1867_file_upload_disabled.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_garbled_mime_headers	tests/basic/rfc1867_garbled_mime_headers.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_invalid_boundary	tests/basic/rfc1867_invalid_boundary.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_malicious_input	tests/basic/rfc1867_malicious_input.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_max_file_size	tests/basic/rfc1867_max_file_size.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_max_file_uploads_empty_files	tests/basic/rfc1867_max_file_uploads_empty_files.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_missing_boundary	tests/basic/rfc1867_missing_boundary.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_missing_boundary_2	tests/basic/rfc1867_missing_boundary_2.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_multiple_webkitdirectory	tests/basic/rfc1867_multiple_webkitdirectory.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_post_max_filesize	tests/basic/rfc1867_post_max_filesize.phpt	needs php-cgi, another executable
+tests_basic_rfc1867_post_max_size	tests/basic/rfc1867_post_max_size.phpt	needs php-cgi, another executable
+tests_basic_timeout_variation_1	tests/basic/timeout_variation_1.phpt	skips on the C build: Windows only test
+tests_basic_timeout_variation_10	tests/basic/timeout_variation_10.phpt	skips on the C build: Windows only test
+tests_basic_timeout_variation_2	tests/basic/timeout_variation_2.phpt	skips on the C build: Windows only test
+tests_basic_timeout_variation_4	tests/basic/timeout_variation_4.phpt	skips on the C build: Windows only test
+tests_basic_timeout_variation_9	tests/basic/timeout_variation_9.phpt	skips on the C build: Windows only test
+tests_lang_034	tests/lang/034.phpt	skips on the C build: Can't find german locale
+tests_lang_bug25145	tests/lang/bug25145.phpt	needs php-cgi, another executable
+tests_lang_bug30638	tests/lang/bug30638.phpt	skips on the C build: setlocale() failed
+tests_lang_bug38579	tests/lang/bug38579.phpt	skips on the C build: only for Windows
+tests_lang_constants_PHP_INT_32bit	tests/lang/constants/PHP_INT_32bit.phpt	skips on the C build: this test is for 32-bit platforms only
+tests_lang_integer_literals_binary_32bit	tests/lang/integer_literals/binary_32bit.phpt	skips on the C build: this test is for 32bit platform only
+tests_lang_integer_literals_hexadecimal_32bit	tests/lang/integer_literals/hexadecimal_32bit.phpt	skips on the C build: this test is for 32bit platform only
+tests_lang_integer_literals_octal_32bit	tests/lang/integer_literals/octal_32bit.phpt	skips on the C build: this test is for 32bit platform only
+tests_lang_operators_operator_equals_variation	tests/lang/operators/operator_equals_variation.phpt	skips on the C build: this test is for 32bit platform only
+tests_lang_operators_operator_gt_or_equal_variation	tests/lang/operators/operator_gt_or_equal_variation.phpt	skips on the C build: this test is for 32bit platform only
+tests_lang_operators_operator_identical_variation	tests/lang/operators/operator_identical_variation.phpt	skips on the C build: this test is for 32bit platform only
+tests_lang_operators_operator_lt_or_equal_variation	tests/lang/operators/operator_lt_or_equal_variation.phpt	skips on the C build: this test is for 32bit platform only
+tests_lang_operators_operator_notequals_variation	tests/lang/operators/operator_notequals_variation.phpt	skips on the C build: this test is for 32bit platform only
+tests_lang_operators_operator_notidentical_variation	tests/lang/operators/operator_notidentical_variation.phpt	skips on the C build: this test is for 32bit platform only
+tests_output_bug60282	tests/output/bug60282.phpt	needs an extension that the program does not have: zlib
+tests_output_gh14808	tests/output/gh14808.phpt	needs an extension that the program does not have: iconv
+tests_output_gh20352	tests/output/gh20352.phpt	its %r pattern must match about 100 kB of output, more than the regular expressions of tests.cc can do
+tests_output_ob_018	tests/output/ob_018.phpt	needs an extension that the program does not have: zlib
+tests_output_sapi_windows_vt100_support_no_warning_on_cast	tests/output/sapi_windows_vt100_support_no_warning_on_cast.phpt	skips on the C build: Only for Windows systems
+tests_output_sapi_windows_vt100_support_non_castable_user_stream	tests/output/sapi_windows_vt100_support_non_castable_user_stream.phpt	skips on the C build: Only for Windows systems
+tests_output_sapi_windows_vt100_support_winko_err	tests/output/sapi_windows_vt100_support_winko_err.phpt	skips on the C build: I/O capture test
+tests_output_sapi_windows_vt100_support_winko_in_err	tests/output/sapi_windows_vt100_support_winko_in-err.phpt	skips on the C build: I/O capture test
+tests_output_sapi_windows_vt100_support_winko_in_out_err	tests/output/sapi_windows_vt100_support_winko_in-out-err.phpt	skips on the C build: I/O capture test
+tests_output_sapi_windows_vt100_support_winko_in_out	tests/output/sapi_windows_vt100_support_winko_in-out.phpt	skips on the C build: I/O capture test
+tests_output_sapi_windows_vt100_support_winko_out_err	tests/output/sapi_windows_vt100_support_winko_out-err.phpt	skips on the C build: I/O capture test
+tests_output_sapi_windows_vt100_support_winko_out	tests/output/sapi_windows_vt100_support_winko_out.phpt	skips on the C build: I/O capture test
+tests_output_sapi_windows_vt100_support_winok_err	tests/output/sapi_windows_vt100_support_winok_err.phpt	skips on the C build: I/O capture test
+tests_output_sapi_windows_vt100_support_winok_in_err	tests/output/sapi_windows_vt100_support_winok_in-err.phpt	skips on the C build: I/O capture test
+tests_output_sapi_windows_vt100_support_winok_in_out_err	tests/output/sapi_windows_vt100_support_winok_in-out-err.phpt	skips on the C build: I/O capture test
+tests_output_sapi_windows_vt100_support_winok_in_out	tests/output/sapi_windows_vt100_support_winok_in-out.phpt	skips on the C build: I/O capture test
+tests_output_sapi_windows_vt100_support_winok_out_err	tests/output/sapi_windows_vt100_support_winok_out-err.phpt	skips on the C build: I/O capture test
+tests_output_sapi_windows_vt100_support_winok_out	tests/output/sapi_windows_vt100_support_winok_out.phpt	skips on the C build: I/O capture test
+tests_output_stream_isatty_err	tests/output/stream_isatty_err.phpt	skips on the C build: I/O capture test
+tests_output_stream_isatty_in_err	tests/output/stream_isatty_in-err.phpt	skips on the C build: I/O capture test
+tests_output_stream_isatty_in_out_err	tests/output/stream_isatty_in-out-err.phpt	skips on the C build: I/O capture test
+tests_output_stream_isatty_in_out	tests/output/stream_isatty_in-out.phpt	skips on the C build: I/O capture test
+tests_output_stream_isatty_no_warning_on_cast	tests/output/stream_isatty_no_warning_on_cast.phpt	skips on the C build: pcntl_fork() not available
+tests_output_stream_isatty_out_err	tests/output/stream_isatty_out-err.phpt	skips on the C build: I/O capture test
+tests_output_stream_isatty_out	tests/output/stream_isatty_out.phpt	skips on the C build: I/O capture test
+tests_run_test_extensions_shared	tests/run-test/extensions-shared.phpt	needs an extension that the program does not have: openssl
+tests_security_open_basedir_linkinfo	tests/security/open_basedir_linkinfo.phpt	upstream expects it to fail (--XFAIL--)
+tests_security_open_basedir_nul_win32	tests/security/open_basedir_nul_win32.phpt	skips on the C build: Windows only
+tests_security_open_basedir_parse_ini_file	tests/security/open_basedir_parse_ini_file.phpt	skips on the C build: Windows only variation
+tests_security_open_basedir_realpath	tests/security/open_basedir_realpath.phpt	skips on the C build: only run on Windows

@@ -36,6 +36,11 @@ generate the linker version script (see Exported Symbols). The only
 non-upstream file is `test_case/CMakeLists.txt`, which builds
 the sources into one shared library (`libpng.so`, linked against zlib).
 
+The upstream directories with SIMD code for one CPU family (`arm/`, `intel/`,
+`loongarch/`, `mips/`, `powerpc/`, `riscv/`: 3,166 lines of C, blank lines and
+comments not counted) are not in `test_case/`. The build uses the portable C
+code of libpng on every CPU.
+
 ## Exported Symbols
 
 `libpng.so` exports 256 symbols: the functions that `png.h` declares with

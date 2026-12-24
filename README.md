@@ -53,6 +53,7 @@ GoogleTest at configure time and needs no files outside its directory.
 | tcl | 9.1.0 | 218.6 | bin | - | 4 | 46,812 | 0 | 46,812 |
 | php | 8.4.27 | 453.1 | bin | - | 2,320 | 11,073 | 0 | 11,073 |
 | ruby | 3.2.8 | 648.9 | bin | - | 2,010 | 34,889 | 0 | 34,889 |
+| php-large | 8.5.14 | 1,236.3 | bin | - | 4,497 | 14,458 | 0 | 14,458 |
 
 Version: the upstream release of the sources of `test_case/`; for sources that
 are not a release, the version that they report (the version macros or strings
@@ -218,6 +219,8 @@ the executable in its own directory with a timeout.
 - zlib development files (`zlib.h` and `libz.so`) for `pcre2` (`pcre2grep`)
   and `libpng`.
 - GCC as the C compiler, an x86_64 CPU and the `C.UTF-8` locale for `ruby`.
+- libxml2 development files (headers and `libxml2.so`), an x86_64 CPU and the `C.UTF-8` locale
+  for `php-large`. Its lists were made with libxml2 2.15.2.
 - Linux. The aggregate suites and `harvest_bin.h` use `fork`, and the runner
   assumes ELF shared libraries.
 
